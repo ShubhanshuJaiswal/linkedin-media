@@ -23,6 +23,9 @@ Domains to rotate through:
 - Cloud network design scenarios: AWS (e.g. Transit Gateway / Cloud WAN, VPC Lattice, PrivateLink, Direct Connect, inspection VPCs),
   Azure (hub-and-spoke vs Virtual WAN, Route Server, Private Link / Private DNS, ExpressRoute, Azure Firewall placement),
   GCP (Shared VPC, Network Connectivity Center, Private Service Connect, Cloud Interconnect, Cloud NGFW / hierarchical policies).
+- Zero Trust (vendor-neutral and multi-vendor): NIST SP 800-207 architecture (PE/PA/PEP), CISA Zero Trust Maturity Model,
+  ZTNA vs VPN, identity- and device-posture-based access, microsegmentation (e.g. NSX DFW, ACI contracts / ESGs, cloud
+  security groups), SASE / SSE, continuous verification. Ground it in NIST / CISA documents or vendor reference designs.
 - Zscaler / SSE design scenarios: ZIA, ZPA, Zero Trust Branch / Cloud Connector, GRE/IPsec tunnel design, app-connector placement,
   coexistence with SD-WAN.
 A "design scenario" post walks one concrete requirement (e.g. "inspect all spoke-to-spoke traffic in Azure") through the documented
@@ -32,7 +35,7 @@ Cloud Adoption Framework, Google Cloud Architecture Center, Zscaler help / refer
 ~4 weeks if there is one.
 Check `topics.md` and never repeat a topic or angle from the last 60 days. Prefer a current angle (vendor release, advisory,
 RFC, design shift from the last ~4 weeks) explained with durable fundamentals. Rotate domains day to day; across any 7 days,
-include at least two cloud (AWS / Azure / GCP) or Zscaler scenarios, and don't use the same cloud vendor two days running.
+include at least two cloud (AWS / Azure / GCP) or Zscaler scenarios and at least one Zero Trust post, and don't use the same cloud vendor two days running.
 
 ## Diagrams from design documents
 Vendor diagrams are copyrighted and the workspace cannot download them (the shell can't reach vendor sites; WebFetch returns text).
