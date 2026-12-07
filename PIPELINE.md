@@ -53,6 +53,21 @@ Build a builder when a scenario needs it and commit it to pipeline/web/render.js
 (regions / VPCs / VNets around a hub, with attachments and a highlighted path) and `sse` (users and branches -> SSE cloud -> apps,
 with tunnels and connectors).
 
+## The first 5 seconds (most important part of the video)
+LinkedIn autoplays videos muted in the feed and people decide in about 2-3 seconds whether to stay. Every video must:
+- Set `HOOK = {"tag": "...", "line1": "...", "line2": "...", "dur": 5}` in script.py. render.js shows it as a big headline over the
+  first 5 s (tag = short coral label such as "VCF 9.1" / "CVE" / "AZURE"; line1 white, line2 gold; max ~22 characters per line,
+  ALL CAPS). It must make sense with the sound off and name a concrete stake for a network engineer: a bottleneck, an outage risk,
+  a cost, a limit, a change they must act on, or a common mistake. Never a topic label ("EVPN EXPLAINED") or a question with an obvious answer.
+- First spoken sentence: max 12 words, starts at 0.15 s, says the same stake in other words (no greeting, no "in this video",
+  no name, no "today we'll look at", no slow scene-setting). Second sentence opens a loop the video pays off later.
+- First scene: the most dynamic visual of the video, moving from frame one: flows / highlights with "at": 0 (packets already
+  travelling, the problem node already glowing), not a static diagram that comes alive after 5 s.
+- Check frames at 0.0, 1.0, 2.5 and 4.5 s before the full render: headline readable, diagram visible under it, something moving,
+  nothing covered by the caption box.
+- Video post text: the first line (before LinkedIn's "...see more") restates the hook in plain words. In Buffer set the video
+  `metadata.thumbnailOffset` to 2500 so the cover frame shows the hook headline.
+
 ## Accuracy rules (posts go out under his name, unreviewed)
 - Every fact comes from a source you fetched today: vendor docs, release notes, vendor blogs, RFCs, PSIRT advisories, reputable press.
 - No invented CLI output, version numbers, scale numbers or performance figures. If a number isn't in a source, leave it out.

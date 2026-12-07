@@ -812,21 +812,37 @@ window.frame = (t) => {
   if (!handled) { const [px, py, pz] = cur.cam.pos, [tx, ty, tz] = cur.cam.target; const k = lt / dur;
     if (PORT) { const D = pz * 1.4 * (1 - .1 * k), sh = .2 * D * Math.tan(36 * Math.PI / 180);   // vertical: pull back to fit the width, lift content above the captions
       camera.position.set(px + Math.sin(lt * .17 + i) * .5, py + Math.sin(lt * .13) * .2 - sh, D); camera.lookAt(tx, ty - sh, tz); }
-    else { camera.position.set(px + Math.sin(lt * .17 + i) * .5, py + Math.sin(lt * .13) * .2, pz * (1 - .1 * k)); camera.lookAt(tx, ty, tz); } }
+    else { // during the hook, pull back and look higher so the diagram sits below the headline, then glide in
+      const hk = (i === 0 && DATA.hook && !window.NOHUD) ? 1 - ease(clamp((t - (DATA.hook.dur || 5) + .2) / 1.0)) : 0;
+      camera.position.set(px + Math.sin(lt * .17 + i) * .5, py + Math.sin(lt * .13) * .2 + 1.35 * hk, pz * (1 - .1 * k) * (1 + .42 * hk)); camera.lookAt(tx, ty + 1.35 * hk, tz); } }
   gl.render(cur.scene, camera);
   ctx.drawImage(gl.domElement, 0, 0);
   ctx.save(); ctx.setTransform(U, 0, 0, U, 0, 0);
   // vignette
   const vg = ctx.createRadialGradient(LW / 2, LH / 2, LH * .35, LW / 2, LH / 2, LH * .95); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = vg; ctx.fillRect(0, 0, LW, LH);
   const raw = window.NOHUD ? {} : (DATA.meta[s.id] || {});
-  if (cur.hud && !window.NOHUD) cur.hud(ctx, lt, dur, S);
-  if (raw.badge) { const k = ease((lt - .15) / .5); ctx.save(); ctx.font = '800 34px M'; const tw = ctx.measureText(raw.badge).width; const x = lerp(-tw - 80, 40, k);
+  const HK = window.NOHUD ? null : DATA.hook, hookOn = HK && t < (HK.dur || 5);
+  if (cur.hud && !window.NOHUD && !hookOn) cur.hud(ctx, lt, dur, S);
+  if (raw.badge && !hookOn) { const k = ease((lt - .15) / .5); ctx.save(); ctx.font = '800 34px M'; const tw = ctx.measureText(raw.badge).width; const x = lerp(-tw - 80, 40, k);
     ctx.fillStyle = (raw.warn || coralIds.has(s.id)) ? CORAL : TEAL; roundRect(ctx, x, 40, tw + 44, 62, 12); ctx.fill(); ctx.fillStyle = (raw.warn || coralIds.has(s.id)) ? '#fff' : '#04201b'; ctx.textBaseline = 'middle'; ctx.fillText(raw.badge, x + 22, 73); ctx.restore(); }
   // bullets
   (raw.bullets || []).forEach(([si, txt], j) => { const st = S[Math.min(si, S.length - 1)].t + j * .12; const k = ease((lt - st) / .5); if (k <= 0) return;
     ctx.save(); ctx.font = '700 25px M'; const tw = ctx.measureText(txt).width; const x = LW - 40 - tw - 50 + (1 - k) * 120, y = (PORT ? 200 : 140) + j * 64; ctx.globalAlpha = k;
     ctx.fillStyle = 'rgba(8,12,26,.72)'; roundRect(ctx, x, y, tw + 50, 50, 10); ctx.fill(); ctx.fillStyle = (raw.warn || coralIds.has(s.id)) ? CORAL : TEAL; roundRect(ctx, x, y, 8, 50, 4); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x + 30, y + 26); ctx.restore(); });
+  // hook: the first ~5 s carry a big headline (LinkedIn autoplays muted, so the text must work without sound)
+  if (hookOn) { const hd = HK.dur || 5, out = clamp((hd - t) / .4), pop = (d) => ease(clamp((t - d) / .28));
+    ctx.save(); ctx.globalAlpha = out; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const band = ctx.createLinearGradient(0, 0, 0, LH * .62); band.addColorStop(0, 'rgba(4,6,16,.82)'); band.addColorStop(1, 'rgba(4,6,16,0)');
+    ctx.fillStyle = band; ctx.fillRect(0, 0, LW, LH * .5);
+    const big = (txt, y, size, col, d) => { const k = pop(d); if (k <= 0) return; ctx.save(); ctx.translate(LW / 2, y); ctx.scale(.86 + .14 * k, .86 + .14 * k); ctx.globalAlpha = out * k;
+      ctx.font = `900 ${size}px M`; let w = ctx.measureText(txt).width; if (w > LW - 120) { ctx.font = `900 ${Math.floor(size * (LW - 120) / w)}px M`; }
+      ctx.lineJoin = 'round'; ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(txt, 0, 0); ctx.fillStyle = col; ctx.fillText(txt, 0, 0); ctx.restore(); };
+    if (HK.tag) { const k = pop(0); ctx.font = '800 26px M'; const w = ctx.measureText(HK.tag).width + 40; ctx.globalAlpha = out * k;
+      ctx.fillStyle = CORAL; roundRect(ctx, LW / 2 - w / 2, LH * .1 - 22, w, 44, 10); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(HK.tag, LW / 2, LH * .1 + 1); ctx.globalAlpha = out; }
+    big(HK.line1, LH * .22, 70, '#ffffff', .05); if (HK.line2) big(HK.line2, LH * .33, 70, '#f5b942', .55);
+    const pb = clamp(t / hd); ctx.globalAlpha = out * .9; ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(0, 0, LW, 6); ctx.fillStyle = '#f5b942'; ctx.fillRect(0, 0, LW * pb, 6);
+    ctx.restore(); }
   // captions
   const CAPFIX = [[/M P B G P E V P N/g, 'MP-BGP EVPN'], [/nine point one/g, '9.1'], [/twenty twenty six/g, '2026'], [/slash thirty two/g, '/32'], [/forty seven eighty nine/g, '4789'], [/twenty four bit/g, '24-bit'], [/sixteen million/g, '16 million'], [/fifty bytes/g, '50 bytes'], [/eight byte/g, '8-byte'], [/one to one/g, '1:1'], [/layer three VNI/g, 'Layer 3 VNI'], [/type five/g, 'Type 5'], [/five minutes/g, '5 minutes'], [/five minute/g, '5-minute']];
   const capText = t => CAPFIX.reduce((x, [r, v]) => x.replace(r, v), t);
@@ -835,7 +851,7 @@ window.frame = (t) => {
     const mw = Math.max(...lines.map(l => ctx.measureText(l).width)); ctx.fillStyle = 'rgba(5,8,18,.62)'; roundRect(ctx, LW / 2 - mw / 2 - 22, y0, mw + 44, bh, 12); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; lines.forEach((l, k) => ctx.fillText(l, LW / 2, y0 + 11 + lh / 2 + k * lh)); ctx.restore(); }
   // fades
-  const f = Math.max(clamp(1 - lt / .3), clamp(1 - (dur - lt) / .3)) * (i === 0 && lt < .3 ? 1 : .85);
+  const f = Math.max(i === 0 ? 0 : clamp(1 - lt / .3), clamp(1 - (dur - lt) / .3)) * .85;   // first scene starts on a full frame, no fade from black
   if (f > 0) { ctx.fillStyle = `rgba(0,0,0,${f})`; ctx.fillRect(0, 0, LW, LH); }
   ctx.restore();
   return out.toDataURL('image/jpeg', .9);

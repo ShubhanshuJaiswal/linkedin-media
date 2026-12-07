@@ -17,8 +17,8 @@ NEW_LINKS = [l for l in OLD_LINKS if "e1" not in l]
 
 SCENES = [
  dict(id="hook1", visual="net", params={"nodes": OLD_NODES, "links": OLD_LINKS, "theme": "split",
-      "flows": [{"path": ["h1", "l2", "s1", "l1", "e1", "l1", "s2", "l4", "bm"], "color": "coral", "at": 1}],
-      "hl": {"e1": 2}}, badge=None, bullets=[], lines=[
+      "flows": [{"path": ["h1", "l2", "s1", "l1", "e1", "l1", "s2", "l4", "bm"], "color": "coral", "at": 0}],
+      "hl": {"e1": 0}}, badge=None, bullets=[], lines=[
   "Most data centers run two networks on the same cables, and they barely talk to each other.",
   "When a virtual machine wants to reach a bare metal server one rack away, the packet often takes a detour through a box in the middle.",
   "That box is the NSX edge. And for years, it's been the bottleneck nobody wanted to talk about.",
@@ -109,3 +109,5 @@ THUMB = {"left": {"visual": "net", "params": {"nodes": OLD_NODES, "links": OLD_L
 
 if __name__ == "__main__":
     print("words", sum(len(l.split()) for s in SCENES for l in s["lines"]), "scenes", len(SCENES))
+
+HOOK = {"tag": "VCF 9.1", "line1": "YOUR NSX EDGE", "line2": "IS THE BOTTLENECK", "dur": 5}

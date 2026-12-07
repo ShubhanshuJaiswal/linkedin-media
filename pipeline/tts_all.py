@@ -6,7 +6,7 @@ SCENES = __import__('script_short' if SHORT else 'script').SCENES
 from kokoro_onnx import Kokoro
 k = Kokoro("/home/claude/tts/kokoro-v1.0.onnx", "/home/claude/tts/voices-v1.0.bin")
 SR = 24000; VOICE = "am_michael"; SPEED = 1.05 if SHORT else 0.95
-GAP, SCENE_PAD, LEAD = (0.22, 0.45, 0.25) if SHORT else (0.42, 1.2, 0.6)
+GAP, SCENE_PAD, LEAD = (0.22, 0.45, 0.25) if SHORT else (0.42, 1.2, 0.15)
 SFX = "_short" if SHORT else ""
 audio = [np.zeros(int(LEAD*SR), np.float32)]; t = LEAD; timing = []
 for s in SCENES:
