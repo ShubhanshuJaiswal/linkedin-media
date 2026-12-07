@@ -26,6 +26,11 @@ Domains to rotate through:
 - Zero Trust (vendor-neutral and multi-vendor): NIST SP 800-207 architecture (PE/PA/PEP), CISA Zero Trust Maturity Model,
   ZTNA vs VPN, identity- and device-posture-based access, microsegmentation (e.g. NSX DFW, ACI contracts / ESGs, cloud
   security groups), SASE / SSE, continuous verification. Ground it in NIST / CISA documents or vendor reference designs.
+- Cisco DevNet / network automation: Cisco platform APIs (SD-WAN Manager, Catalyst Center, ACI / APIC, Nexus Dashboard,
+  Meraki), NETCONF / RESTCONF / YANG and gNMI, model-driven telemetry, Ansible and Terraform providers for Cisco, pyATS / Genie
+  testing, Python, NetDevOps / CI-CD for network changes, DevNet sandboxes and learning paths. Any code or API call shown must match
+  the vendor's published docs or examples exactly (endpoint paths, module names, YANG paths); keep snippets short; never invent
+  output.
 - Zscaler / SSE design scenarios: ZIA, ZPA, Branch Connector (branch deployment, traffic forwarding to ZIA/ZPA,
   HA, coexistence with SD-WAN edges), Zero Trust Branch, Cloud Connector, GRE/IPsec tunnel design, app-connector placement,
   coexistence with SD-WAN.
