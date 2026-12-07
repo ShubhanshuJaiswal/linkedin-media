@@ -17,6 +17,7 @@ async def main():
         pg.on('console', lambda m: print('console:', m.text) if m.type in ('error', 'warning') else None)
         pg.on('pageerror', lambda e: print('pageerror:', e))
         await pg.goto('http://127.0.0.1:8765/index.html'); await pg.wait_for_function('window.READY === true', timeout=60000)
+        await pg.evaluate('window.frame(0)'); await pg.wait_for_timeout(500)   # warm-up: fonts/textures ready before frame 0
         if stills:
             for t in stills:
                 d = await pg.evaluate(f'window.frame({t})'); open(f"/home/claude/work/{os.environ.get('SD','stills')}/s_{t:07.2f}.jpg", 'wb').write(base64.b64decode(d.split(',')[1]))

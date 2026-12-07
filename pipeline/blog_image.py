@@ -17,5 +17,6 @@ def pill(t,x,y,bg,fg):
     w=d.textlength(t,font=f3)+40; d.rounded_rectangle((x,y,x+w,y+54),12,fill=bg); d.text((x+20,y+28),t,font=f3,fill=fg,anchor='lm')
 d.line((0,745,W,745),fill=(255,255,255),width=4)
 pill(B["before"],30,220,(255,90,78),'white'); pill(B["after"],30,790,(25,195,166),(4,32,27))
+if B.get('credit'): d.text((W-24,H-22),B['credit'],font=font(22,b'SemiBold'),fill=(190,198,215),anchor='rs')
 im.save('/home/claude/work/final/blog_image.jpg',quality=90)
 print('blog image ok')

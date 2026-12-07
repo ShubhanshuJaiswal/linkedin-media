@@ -17,6 +17,7 @@ for s, x in zip(T['scenes'], SCENES):
     s['visual'], s['params'] = x['visual'], x['params']
 T['meta'] = {x['id']: {'badge': x['badge'], 'bullets': x['bullets'], 'warn': x.get('warn', False)} for x in SCENES}
 T['thumb'] = getattr(SCRIPT, 'THUMB', None)
+T['credit'] = getattr(SCRIPT, 'CREDIT', None); T['creditScenes'] = getattr(SCRIPT, 'CREDIT_SCENES', [])   # 'Based on: <doc>, <vendor>' on redrawn diagrams
 T['hook'] = None if SHORT else getattr(SCRIPT, 'HOOK', None)   # {'line1','line2','tag'?,'dur'?}: big on-screen hook for the first ~5 s
 if SHORT: T['size'] = [1080, 1920]
 json.dump(T, open('web/data.json', 'w'))

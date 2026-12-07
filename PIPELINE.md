@@ -83,12 +83,15 @@ pip install --break-system-packages -q kokoro-onnx soundfile soxr playwright pil
 cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx \
   && curl -sL -o voices-v1.0.bin https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 ```
-1. Write `/home/claude/work/script.py` (SCENES, BLOG, optional THUMB), using `examples/` as the format reference.
+1. Write `/home/claude/work/script.py` (SCENES, BLOG, HOOK, optional THUMB), using `examples/` as the format reference.
+   For redrawn design-doc diagrams set `CREDIT = "Based on: <doc>, <vendor>"` and `CREDIT_SCENES = [scene ids]` (small line
+   bottom-left of those frames) and `BLOG["credit"]` (bottom of the blog image).
    - Long: 680-760 spoken words, 10-12 scenes, hook in the first 3 sentences, ends with a question for comments.
    - Write lines for the ear: spell numbers and acronyms the way they should be spoken ("M P B G P", "nine point one").
      Captions are cleaned by the CAPFIX list in web/render.js; add entries there for new spoken forms (e.g. "B G P" -> "BGP").
 2. Visual builders (web/render.js): `net` (topology with nodes/links/flows/hl/bgp), `encap` (two overlays or a header stack),
-   `routes` (route cards between two routers), `ctanet`, plus `checklist`, `loop`, `stats`, `timeline`, `linechart`, `globe`.
+   `routes` (route cards; `hud` sets the caption), `sse` (zones + users/branches/SSE/TGW/VPC nodes with flows; see
+   examples/script_sse.py), `ctanet`, plus `checklist`, `loop`, `stats`, `timeline`, `linechart`, `globe`.
    Add or extend a builder when a topic needs it (e.g. SD-WAN overlay with controllers, ACI EPG/contract view, cloud hub/spoke).
    Keep everything deterministic (no Math.random / Date).
 3. `python3 -I tts_all.py` (voice am_michael), then `python3 -I build_data.py`.

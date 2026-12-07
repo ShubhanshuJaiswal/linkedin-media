@@ -711,6 +711,64 @@ B.net = (p) => {
   };
 };
 
+
+// sse {zones:[{x,y,w,h,color,label}], nodes:[{id,label,kind,x,y}], links:[[a,b,'tunnel'?]], flows:[{path,color,at,tunnel}], hl:{id:sentence},
+//      tags:[[text,color]], still}: generic cloud / SSE topology (users and branches -> SSE provider -> AWS network -> apps).
+const SKIND = {
+  user: { c: 0x4f6fd0, w: 2.3, h: .62 }, branch: { c: 0x3d5aa8, w: 2.0, h: .62 }, sse: { c: 0x7a4fc9, w: 2.6, h: .72 },
+  ssec: { c: 0xb07d1c, w: 2.5, h: .7 }, tgw: { c: 0x1d8f7e, w: 2.4, h: .7 }, vpc: { c: 0x2a3552, w: 2.2, h: .62 },
+  conn: { c: 0xc2413a, w: 2.0, h: .56 }, app: { c: 0x34405e, w: 2.2, h: .62 }
+};
+B.sse = (p) => {
+  const scene = baseScene(0x08111d); dust(scene, 200, 28, 0x9fc6ff, .1);
+  const pos = {}; const nodes = {};
+  (p.zones || []).forEach(z => {
+    const col = NCOL[z.color] || z.color || 0x18264f;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(z.w, z.h), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .2 })); m.position.set(z.x, z.y, -.6); scene.add(m);
+    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(z.w, z.h)), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: .7 })); edge.position.copy(m.position); scene.add(edge);
+    if (z.label) { const l = labelSprite(z.label, .34, { size: 70, w: 900, h: 120, weight: 800, color: '#' + col.toString(16).padStart(6, '0') }); l.position.set(z.x - z.w / 2 + 1.25, z.y + z.h / 2 + .2, -.4); scene.add(l); }
+  });
+  p.nodes.forEach(n => {
+    const k = SKIND[n.kind] || KIND[n.kind] || SKIND.vpc; const g = new THREE.Group(); g.position.set(n.x, n.y, 0); pos[n.id] = g.position.clone();
+    const geo = n.kind === 'sse' ? new THREE.CapsuleGeometry(k.h / 2, k.w - k.h, 6, 16) : new THREE.BoxGeometry(k.w, k.h, .55);
+    if (n.kind === 'sse') geo.rotateZ(Math.PI / 2);
+    const box = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: k.c, emissive: k.c, emissiveIntensity: .28, roughness: .35, metalness: .2 })); g.add(box);
+    const lab = labelSprite(n.label, .42, { size: 80, w: 800, h: 130, weight: 800 }); lab.position.z = .6; lab.material.depthTest = false; lab.renderOrder = 10; g.add(lab);
+    const halo = glow(n.kind === 'conn' ? 0xff5a4e : 0xf5b942, 3.4); halo.material.opacity = 0; halo.position.z = -.2; g.add(halo);
+    scene.add(g); nodes[n.id] = { g, box, halo, n };
+  });
+  const lmat = new THREE.MeshStandardMaterial({ color: 0x5a6f9e, emissive: 0x1a2550, roughness: .6 });
+  const tmat = new THREE.MeshBasicMaterial({ color: 0x8a7ad8, transparent: true, opacity: .6 });
+  (p.links || []).forEach(([a, b, st]) => { const A = pos[a].clone(), Bp = pos[b].clone(); A.z = Bp.z = -.1; scene.add(tubeBetween(A, Bp, st === 'tunnel' ? .06 : .025, st === 'tunnel' ? tmat : lmat)); });
+  const flows = (p.flows || []).map(f => {
+    const pts = f.path.map(id => pos[id].clone().add(new THREE.Vector3(0, 0, .45)));
+    const cv = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', .05); const col = NCOL[f.color] || NCOL.teal;
+    const trail = new THREE.Mesh(new THREE.TubeGeometry(cv, 300, f.tunnel ? .09 : .055, 8), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: f.tunnel ? .55 : .75 })); scene.add(trail);
+    const pk = [0, 1, 2].map(() => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.SphereGeometry(.13, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }))); g.add(glow(col, 1.2)); scene.add(g); return g; });
+    return { f, cv, trail, pk };
+  });
+  return {
+    scene, cam: { pos: [p.cx ?? 1.0, .4, 11.6], target: [p.cx ?? 1.0, .35, 0] },
+    update(lt, dur, S) {
+      if (p.still) lt = 30;
+      Object.values(nodes).forEach(o => { const at = p.hl && p.hl[o.n.id] !== undefined ? SI(S, p.hl[o.n.id]).t - .1 : null;
+        const on = at !== null && lt >= at; o.halo.material.opacity = on ? .55 + .25 * Math.sin(lt * 4) : 0; o.box.material.emissiveIntensity = on ? .75 : .28;
+        o.g.rotation.y = Math.sin(lt * .4 + o.n.x) * .08; });
+      flows.forEach(fl => { const at = p.still ? -10 : (fl.f.at === 0 ? -0.6 : SI(S, fl.f.at ?? 0).t - .1); const k = clamp((lt - at) / 2.2);
+        fl.trail.geometry.setDrawRange(0, Math.floor(fl.trail.geometry.index.count * ease(k)));
+        fl.pk.forEach((g, j) => { const ph = (lt - at) / 3.2 - j / 3; g.visible = ph > 0 && !p.still; if (g.visible) g.position.copy(fl.cv.getPointAt(((ph % 1) + 1) % 1)); });
+      });
+      scene.rotation.y = p.still ? 0 : Math.sin(lt * .15) * .05; scene.rotation.x = p.still ? 0 : -.04 + Math.sin(lt * .11) * .025;
+    },
+    hud(c, lt) {
+      if (p.still || !p.tags) return; c.save(); c.globalAlpha = clamp(lt / .6) * .9; c.font = '800 19px M'; c.textAlign = 'left';
+      p.tags.forEach(([t, col], i) => { const w = c.measureText(t).width + 26; const y = 120 + i * 44; c.fillStyle = 'rgba(8,10,20,.65)'; roundRect(c, 40, y, w, 34, 8); c.fill();
+        c.fillStyle = { coral: CORAL, teal: TEAL, gold: GOLD, blue: '#9fc6ff' }[col] || col; c.fillText(t, 53, y + 23); });
+      c.restore();
+    }
+  };
+};
+
 // encap {left,right,lsub,rsub}: two overlays side by side (tunnels with packets), or {stack:[labels outer->inner]}: VXLAN headers attach one by one.
 B.encap = (p) => {
   const scene = baseScene(0x0a0d1d); dust(scene, 200, 26, 0xb8c8ff, .1);
@@ -767,7 +825,7 @@ B.routes = (p) => {
         const y = (c.dir > 0 ? 1.3 : -.55) - c.i * .62 - (PORT ? 0 : 0); c.s.position.set(c.dir * lerp(-X, X * .05, k) * 1 + (c.dir < 0 ? 0 : 0), y, .5); c.s.material.opacity = clamp(k * 3); c.s.visible = k > 0; });
       scene.rotation.y = Math.sin(lt * .2) * .08;
     },
-    hud(c, lt) { c.save(); c.globalAlpha = clamp(lt / .6) * .9; c.font = '800 19px M'; c.textAlign = 'left'; c.fillStyle = '#cfd6e6'; c.fillText('EVPN ROUTE TYPE 5 · IP PREFIX', 42, PORT ? 300 : 140); c.restore(); }
+    hud(c, lt) { c.save(); c.globalAlpha = clamp(lt / .6) * .9; c.font = '800 19px M'; c.textAlign = 'left'; c.fillStyle = '#cfd6e6'; c.fillText(p.hud || 'EVPN ROUTE TYPE 5 · IP PREFIX', 42, PORT ? 300 : 140); c.restore(); }
   };
 };
 
@@ -831,7 +889,7 @@ window.frame = (t) => {
     ctx.fillStyle = 'rgba(8,12,26,.72)'; roundRect(ctx, x, y, tw + 50, 50, 10); ctx.fill(); ctx.fillStyle = (raw.warn || coralIds.has(s.id)) ? CORAL : TEAL; roundRect(ctx, x, y, 8, 50, 4); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x + 30, y + 26); ctx.restore(); });
   // hook: the first ~5 s carry a big headline (LinkedIn autoplays muted, so the text must work without sound)
-  if (hookOn) { const hd = HK.dur || 5, out = clamp((hd - t) / .4), pop = (d) => ease(clamp((t - d) / .28));
+  if (hookOn) { const hd = HK.dur || 5, out = clamp((hd - t) / .4), pop = (d) => (d <= 0 ? 1 : ease(clamp((t - d) / .28)));   // tag + line1 are on screen from frame 0
     ctx.save(); ctx.globalAlpha = out; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const band = ctx.createLinearGradient(0, 0, 0, LH * .62); band.addColorStop(0, 'rgba(4,6,16,.82)'); band.addColorStop(1, 'rgba(4,6,16,0)');
     ctx.fillStyle = band; ctx.fillRect(0, 0, LW, LH * .5);
@@ -840,16 +898,17 @@ window.frame = (t) => {
       ctx.lineJoin = 'round'; ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(txt, 0, 0); ctx.fillStyle = col; ctx.fillText(txt, 0, 0); ctx.restore(); };
     if (HK.tag) { const k = pop(0); ctx.font = '800 26px M'; const w = ctx.measureText(HK.tag).width + 40; ctx.globalAlpha = out * k;
       ctx.fillStyle = CORAL; roundRect(ctx, LW / 2 - w / 2, LH * .1 - 22, w, 44, 10); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(HK.tag, LW / 2, LH * .1 + 1); ctx.globalAlpha = out; }
-    big(HK.line1, LH * .22, 70, '#ffffff', .05); if (HK.line2) big(HK.line2, LH * .33, 70, '#f5b942', .55);
+    big(HK.line1, LH * .22, 70, '#ffffff', 0); if (HK.line2) big(HK.line2, LH * .33, 70, '#f5b942', .35);
     const pb = clamp(t / hd); ctx.globalAlpha = out * .9; ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(0, 0, LW, 6); ctx.fillStyle = '#f5b942'; ctx.fillRect(0, 0, LW * pb, 6);
     ctx.restore(); }
   // captions
-  const CAPFIX = [[/M P B G P E V P N/g, 'MP-BGP EVPN'], [/nine point one/g, '9.1'], [/twenty twenty six/g, '2026'], [/slash thirty two/g, '/32'], [/forty seven eighty nine/g, '4789'], [/twenty four bit/g, '24-bit'], [/sixteen million/g, '16 million'], [/fifty bytes/g, '50 bytes'], [/eight byte/g, '8-byte'], [/one to one/g, '1:1'], [/layer three VNI/g, 'Layer 3 VNI'], [/type five/g, 'Type 5'], [/five minutes/g, '5 minutes'], [/five minute/g, '5-minute']];
+  const CAPFIX = [[/M P B G P E V P N/g, 'MP-BGP EVPN'], [/nine point one/g, '9.1'], [/twenty twenty six/g, '2026'], [/slash thirty two/g, '/32'], [/forty seven eighty nine/g, '4789'], [/twenty four bit/g, '24-bit'], [/sixteen million/g, '16 million'], [/fifty bytes/g, '50 bytes'], [/eight byte/g, '8-byte'], [/one to one/g, '1:1'], [/layer three VNI/g, 'Layer 3 VNI'], [/type five/g, 'Type 5'], [/five minutes/g, '5 minutes'], [/five minute/g, '5-minute'], [/Get S S E Connect Routes/g, 'GetSseConnectRoutes'], [/S S E/g, 'SSE'], [/A W S/g, 'AWS'], [/V P C/g, 'VPC'], [/I P v four/g, 'IPv4'], [/I P v six/g, 'IPv6'], [/I P/g, 'IP'], [/twenty nine/g, '29'], [/S D-WAN/g, 'SD-WAN'], [/S NAT/g, 'SNAT']];
   const capText = t => CAPFIX.reduce((x, [r, v]) => x.replace(r, v), t);
   const cs = window.NOHUD ? null : S.find(x => lt >= x.t - .05 && lt < x.t + x.dur + .25);
   if (cs) { ctx.save(); ctx.font = '600 28px M'; const lines = wrap(capText(cs.text), PORT ? 620 : 980); const lh = 40, bh = lines.length * lh + 22, y0 = PORT ? LH * .64 : LH - 40 - bh;
     const mw = Math.max(...lines.map(l => ctx.measureText(l).width)); ctx.fillStyle = 'rgba(5,8,18,.62)'; roundRect(ctx, LW / 2 - mw / 2 - 22, y0, mw + 44, bh, 12); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; lines.forEach((l, k) => ctx.fillText(l, LW / 2, y0 + 11 + lh / 2 + k * lh)); ctx.restore(); }
+  if (DATA.credit && !window.NOHUD && (DATA.creditScenes || []).includes(s.id)) { ctx.save(); ctx.font = '600 16px M'; ctx.fillStyle = 'rgba(207,214,230,.8)'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(DATA.credit, 16, LH - 16); ctx.restore(); }
   // fades
   const f = Math.max(i === 0 ? 0 : clamp(1 - lt / .3), clamp(1 - (dur - lt) / .3)) * .85;   // first scene starts on a full frame, no fade from black
   if (f > 0) { ctx.fillStyle = `rgba(0,0,0,${f})`; ctx.fillRect(0, 0, LW, LH); }
