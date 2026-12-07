@@ -26,7 +26,8 @@ Domains to rotate through:
 - Zero Trust (vendor-neutral and multi-vendor): NIST SP 800-207 architecture (PE/PA/PEP), CISA Zero Trust Maturity Model,
   ZTNA vs VPN, identity- and device-posture-based access, microsegmentation (e.g. NSX DFW, ACI contracts / ESGs, cloud
   security groups), SASE / SSE, continuous verification. Ground it in NIST / CISA documents or vendor reference designs.
-- Zscaler / SSE design scenarios: ZIA, ZPA, Zero Trust Branch / Cloud Connector, GRE/IPsec tunnel design, app-connector placement,
+- Zscaler / SSE design scenarios: ZIA, ZPA, Branch Connector (branch deployment, traffic forwarding to ZIA/ZPA,
+  HA, coexistence with SD-WAN edges), Zero Trust Branch, Cloud Connector, GRE/IPsec tunnel design, app-connector placement,
   coexistence with SD-WAN.
 A "design scenario" post walks one concrete requirement (e.g. "inspect all spoke-to-spoke traffic in Azure") through the documented
 reference design: the components, the traffic path, and the trade-offs / limits the vendor doc lists. Base it on the vendor's own
