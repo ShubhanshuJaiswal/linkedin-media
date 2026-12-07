@@ -18,9 +18,31 @@ No daily Short (dropped 2026-12-07 at the owner's request). Don't make `script_s
 mention a Short or a 12:30 post in either post's text.
 
 ## Topics
-Cisco SD-WAN, Cisco ACI / data center, VMware NSX / VCF, Azure/AWS cloud networking, routing, switching, anything data center.
+Domains to rotate through:
+- Cisco SD-WAN; Cisco ACI / Nexus data center; VMware NSX / VCF; routing; switching; anything data center.
+- Cloud network design scenarios: AWS (e.g. Transit Gateway / Cloud WAN, VPC Lattice, PrivateLink, Direct Connect, inspection VPCs),
+  Azure (hub-and-spoke vs Virtual WAN, Route Server, Private Link / Private DNS, ExpressRoute, Azure Firewall placement),
+  GCP (Shared VPC, Network Connectivity Center, Private Service Connect, Cloud Interconnect, Cloud NGFW / hierarchical policies).
+- Zscaler / SSE design scenarios: ZIA, ZPA, Zero Trust Branch / Cloud Connector, GRE/IPsec tunnel design, app-connector placement,
+  coexistence with SD-WAN.
+A "design scenario" post walks one concrete requirement (e.g. "inspect all spoke-to-spoke traffic in Azure") through the documented
+reference design: the components, the traffic path, and the trade-offs / limits the vendor doc lists. Base it on the vendor's own
+architecture centre or design guide (AWS Prescriptive Guidance / Architecture Center / whitepapers, Azure Architecture Center /
+Cloud Adoption Framework, Google Cloud Architecture Center, Zscaler help / reference architectures), plus any change from the last
+~4 weeks if there is one.
 Check `topics.md` and never repeat a topic or angle from the last 60 days. Prefer a current angle (vendor release, advisory,
-RFC, design shift from the last ~4 weeks) explained with durable fundamentals. Rotate domains day to day.
+RFC, design shift from the last ~4 weeks) explained with durable fundamentals. Rotate domains day to day; across any 7 days,
+include at least two cloud (AWS / Azure / GCP) or Zscaler scenarios, and don't use the same cloud vendor two days running.
+
+## Diagrams from design documents
+Vendor diagrams are copyrighted and the workspace cannot download them (the shell can't reach vendor sites; WebFetch returns text).
+Never copy, trace or screenshot a vendor diagram, and never use vendor logos or official service icons. Instead, read the design
+doc and REDRAW the topology as an original diagram with the render.js builders (generic labelled boxes such as "Transit Gateway",
+"Inspection VPC", "ZPA App Connector"): same components and traffic flow, our own layout and style. Put a small credit on the
+frame / blog image ("Based on: <doc title>, <vendor>") and name the doc in the post's Sources line.
+Build a builder when a scenario needs it and commit it to pipeline/web/render.js so later runs can reuse it, e.g. `cloudhub`
+(regions / VPCs / VNets around a hub, with attachments and a highlighted path) and `sse` (users and branches -> SSE cloud -> apps,
+with tunnels and connectors).
 
 ## Accuracy rules (posts go out under his name, unreviewed)
 - Every fact comes from a source you fetched today: vendor docs, release notes, vendor blogs, RFCs, PSIRT advisories, reputable press.
