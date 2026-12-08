@@ -108,5 +108,7 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    append the topic to `topics.md`; commit and `git push origin HEAD:main`.
 2. Buffer `create_post` x2 with `mode: customScheduled`, `schedulingType: automatic`, dueAt = posting date 08:00 / 17:30
    with the Amsterdam offset (+01:00 winter, +02:00 summer). Image alt text required.
+   If `upload_asset` is refused (connector permission error, seen 2026-12-08), pass the raw URL directly in `create_post`:
+   `assets: [{image: {url, metadata: {altText}}}]` / `[{video: {url, metadata: {thumbnailOffset: 2500, title}}}]`; Buffer fetches it.
 3. Check each result has status "scheduled" and the asset shows a duration / dimensions. If Buffer rejects a media URL, retry once
    after 60 s (raw.githubusercontent can lag right after a push).
