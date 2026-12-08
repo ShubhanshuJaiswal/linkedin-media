@@ -11,7 +11,10 @@ Owner: CCIE Data Center, NSX, Cisco SD-WAN architect. Posts go to his personal p
 
 Buffer: organization `6b1674c1fb2f1e9eb3bb1798`, LinkedIn channel `6b16b2cd5ead0a865d44b79f`.
 Free plan: no LinkedIn first comment (put sources in the body), max 10 queued posts.
-Media URLs: `https://raw.githubusercontent.com/ShubhanshuJaiswal/linkedin-media/main/<YYYY-MM-DD>/<file>` (date = posting day).
+Media URLs: `https://raw.githubusercontent.com/ShubhanshuJaiswal/linkedin-media/main/<YYYY-MM-DD>/<slug>-video.mp4` and
+`.../<YYYY-MM-DD>/<slug>-blog.jpg` (date = posting day, slug = short topic name, e.g. `aws-sse-connect`).
+NEVER reuse a file path or overwrite an existing media file: Buffer caches media by URL, so a reused path publishes the OLD file
+(this happened on 2026-12-08: the blog went out with the previous day's diagram). If a path already exists, add `-2`.
 Force-push and GitHub releases are refused in these sessions: commit normally; `git rm` media folders older than 4 days.
 
 No daily Short (dropped 2026-12-07 at the owner's request). Don't make `script_short.py` or `short.mp4`, and don't
@@ -101,7 +104,7 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
 6. Contact-sheet the video and look at it; check durations with ffprobe.
 
 ## Publish
-1. Copy to `/home/claude/linkedin-media/<posting-date>/` as video.mp4, blog.jpg; `git rm -r` dated folders older than 4 days;
+1. Copy to `/home/claude/linkedin-media/<posting-date>/` as `<slug>-video.mp4` and `<slug>-blog.jpg` (new, never-used paths; check with `ls` first); `git rm -r` dated folders older than 4 days;
    append the topic to `topics.md`; commit and `git push origin HEAD:main`.
 2. Buffer `create_post` x2 with `mode: customScheduled`, `schedulingType: automatic`, dueAt = posting date 08:00 / 17:30
    with the Amsterdam offset (+01:00 winter, +02:00 summer). Image alt text required.
