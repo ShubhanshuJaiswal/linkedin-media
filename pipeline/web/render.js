@@ -307,10 +307,10 @@ B.checklist = (p) => {
   const scene = baseScene(0x081221); dust(scene, 220, 26, 0x7fe0d0);
   const cards = p.items.map((t, i) => {
     const m = new THREE.Mesh(new THREE.BoxGeometry(6.4, 1.05, .14), [0, 0, 0, 0, new THREE.MeshStandardMaterial({ map: textTex(t, { w: 1280, h: 210, size: 84, bg: '#111b33', align: 'left', num: String(i + 1), accent: TEAL }), roughness: .5 }), 0].map(x => x || new THREE.MeshStandardMaterial({ color: 0x19c3a6, emissive: 0x0b5a4d })));
-    m.position.set(0, 2.25 - i * 1.18, 0); m.material.forEach(x => { x.transparent = true; }); scene.add(m); return m;
+    m.position.set(0, (p.top ?? 2.25) - i * (p.gap ?? 1.18), 0); m.material.forEach(x => { x.transparent = true; }); scene.add(m); return m;
   });
   return {
-    scene, cam: { pos: [0, .2, 8.6], target: [0, .2, 0] },
+    scene, cam: { pos: [0, .2, p.cz ?? 8.6], target: [0, .2, 0] },
     update(lt, dur, S) {
       cards.forEach((c, i) => {
         const at = S[Math.min(S.length - 1, i + 1)].t - .2; const k = ease((lt - at) / .7);
@@ -717,7 +717,10 @@ B.net = (p) => {
 const SKIND = {
   user: { c: 0x4f6fd0, w: 2.3, h: .62 }, branch: { c: 0x3d5aa8, w: 2.0, h: .62 }, sse: { c: 0x7a4fc9, w: 2.6, h: .72 },
   ssec: { c: 0xb07d1c, w: 2.5, h: .7 }, tgw: { c: 0x1d8f7e, w: 2.4, h: .7 }, vpc: { c: 0x2a3552, w: 2.2, h: .62 },
-  conn: { c: 0xc2413a, w: 2.0, h: .56 }, app: { c: 0x34405e, w: 2.2, h: .62 }
+  conn: { c: 0xc2413a, w: 2.0, h: .56 }, app: { c: 0x34405e, w: 2.2, h: .62 },
+  // cloudhub kinds (Azure Virtual WAN / any hub-and-spoke): hub router, in-hub security (firewall / NVA / SaaS), spoke network, on-prem, internet
+  hub: { c: 0x1d8f7e, w: 2.4, h: .7 }, fw: { c: 0xc2413a, w: 2.2, h: .6 }, vnet: { c: 0x2a3552, w: 2.1, h: .6 },
+  onprem: { c: 0x3d5aa8, w: 2.3, h: .62 }, inet: { c: 0x34405e, w: 2.0, h: .6 }
 };
 B.sse = (p) => {
   const scene = baseScene(0x08111d); dust(scene, 200, 28, 0x9fc6ff, .1);
@@ -734,7 +737,7 @@ B.sse = (p) => {
     if (n.kind === 'sse') geo.rotateZ(Math.PI / 2);
     const box = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: k.c, emissive: k.c, emissiveIntensity: .28, roughness: .35, metalness: .2 })); g.add(box);
     const lab = labelSprite(n.label, .42, { size: 80, w: 800, h: 130, weight: 800 }); lab.position.z = .6; lab.material.depthTest = false; lab.renderOrder = 10; g.add(lab);
-    const halo = glow(n.kind === 'conn' ? 0xff5a4e : 0xf5b942, 3.4); halo.material.opacity = 0; halo.position.z = -.2; g.add(halo);
+    const halo = glow(n.kind === 'conn' || n.kind === 'fw' ? 0xff5a4e : 0xf5b942, 3.4); halo.material.opacity = 0; halo.position.z = -.2; g.add(halo);
     scene.add(g); nodes[n.id] = { g, box, halo, n };
   });
   const lmat = new THREE.MeshStandardMaterial({ color: 0x5a6f9e, emissive: 0x1a2550, roughness: .6 });
@@ -768,6 +771,10 @@ B.sse = (p) => {
     }
   };
 };
+
+// cloudhub {zones, nodes, links, flows, hl, tags, still}: cloud hub-and-spoke design (regions / hubs with in-hub firewall,
+//   spoke VNets / VPCs, branches, internet). Kinds: hub, fw, vnet, onprem, inet (+ all sse kinds). Same params as sse.
+B.cloudhub = (p) => B.sse({ cx: 0, ...p });
 
 // encap {left,right,lsub,rsub}: two overlays side by side (tunnels with packets), or {stack:[labels outer->inner]}: VXLAN headers attach one by one.
 B.encap = (p) => {
@@ -902,7 +909,7 @@ window.frame = (t) => {
     const pb = clamp(t / hd); ctx.globalAlpha = out * .9; ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(0, 0, LW, 6); ctx.fillStyle = '#f5b942'; ctx.fillRect(0, 0, LW * pb, 6);
     ctx.restore(); }
   // captions
-  const CAPFIX = [[/M P B G P E V P N/g, 'MP-BGP EVPN'], [/nine point one/g, '9.1'], [/twenty twenty six/g, '2026'], [/slash thirty two/g, '/32'], [/forty seven eighty nine/g, '4789'], [/twenty four bit/g, '24-bit'], [/sixteen million/g, '16 million'], [/fifty bytes/g, '50 bytes'], [/eight byte/g, '8-byte'], [/one to one/g, '1:1'], [/layer three VNI/g, 'Layer 3 VNI'], [/type five/g, 'Type 5'], [/five minutes/g, '5 minutes'], [/five minute/g, '5-minute'], [/Get S S E Connect Routes/g, 'GetSseConnectRoutes'], [/S S E/g, 'SSE'], [/A W S/g, 'AWS'], [/V P C/g, 'VPC'], [/I P v four/g, 'IPv4'], [/I P v six/g, 'IPv6'], [/I P/g, 'IP'], [/twenty nine/g, '29'], [/S D-WAN/g, 'SD-WAN'], [/S NAT/g, 'SNAT']];
+  const CAPFIX = [[/M P B G P E V P N/g, 'MP-BGP EVPN'], [/nine point one/g, '9.1'], [/twenty twenty six/g, '2026'], [/slash thirty two/g, '/32'], [/forty seven eighty nine/g, '4789'], [/twenty four bit/g, '24-bit'], [/sixteen million/g, '16 million'], [/fifty bytes/g, '50 bytes'], [/eight byte/g, '8-byte'], [/one to one/g, '1:1'], [/layer three VNI/g, 'Layer 3 VNI'], [/type five/g, 'Type 5'], [/five minutes/g, '5 minutes'], [/five minute/g, '5-minute'], [/Get S S E Connect Routes/g, 'GetSseConnectRoutes'], [/S S E/g, 'SSE'], [/A W S/g, 'AWS'], [/V P C/g, 'VPC'], [/I P v four/g, 'IPv4'], [/I P v six/g, 'IPv6'], [/I P/g, 'IP'], [/twenty nine/g, '29'], [/S D-WAN/g, 'SD-WAN'], [/S NAT/g, 'SNAT'], [/R F C nineteen eighteen/g, 'RFC 1918'], [/N V As/g, 'NVAs'], [/N V A/g, 'NVA'], [/B G P/g, 'BGP'], [/D NAT/g, 'DNAT'], [/six hundred/g, '600'], [/ninety percent/g, '90%'], [/site-to-site V P N/g, 'site-to-site VPN'], [/V P N/g, 'VPN']];
   const capText = t => CAPFIX.reduce((x, [r, v]) => x.replace(r, v), t);
   const cs = window.NOHUD ? null : S.find(x => lt >= x.t - .05 && lt < x.t + x.dur + .25);
   if (cs) { ctx.save(); ctx.font = '600 28px M'; const lines = wrap(capText(cs.text), PORT ? 620 : 980); const lh = 40, bh = lines.length * lh + 22, y0 = PORT ? LH * .64 : LH - 40 - bh;
