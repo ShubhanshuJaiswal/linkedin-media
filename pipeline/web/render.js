@@ -720,7 +720,10 @@ const SKIND = {
   conn: { c: 0xc2413a, w: 2.0, h: .56 }, app: { c: 0x34405e, w: 2.2, h: .62 },
   // cloudhub kinds (Azure Virtual WAN / any hub-and-spoke): hub router, in-hub security (firewall / NVA / SaaS), spoke network, on-prem, internet
   hub: { c: 0x1d8f7e, w: 2.4, h: .7 }, fw: { c: 0xc2413a, w: 2.2, h: .6 }, vnet: { c: 0x2a3552, w: 2.1, h: .6 },
-  onprem: { c: 0x3d5aa8, w: 2.3, h: .62 }, inet: { c: 0x34405e, w: 2.0, h: .6 }
+  onprem: { c: 0x3d5aa8, w: 2.3, h: .62 }, inet: { c: 0x34405e, w: 2.0, h: .6 },
+  // sdwan kinds: control components (Manager / Controller / Validator), WAN edge, WAN transport, DC hub edge, DC apps
+  ctrl: { c: 0x9a6c16, w: 2.5, h: .66 }, wedge: { c: 0x3d5aa8, w: 2.1, h: .62 }, wan: { c: 0x34405e, w: 2.4, h: .62 },
+  dchub: { c: 0x1d8f7e, w: 2.3, h: .7 }, apps: { c: 0x2a3552, w: 2.1, h: .6 }
 };
 B.sse = (p) => {
   const scene = baseScene(0x08111d); dust(scene, 200, 28, 0x9fc6ff, .1);
@@ -740,11 +743,19 @@ B.sse = (p) => {
     const halo = glow(n.kind === 'conn' || n.kind === 'fw' ? 0xff5a4e : 0xf5b942, 3.4); halo.material.opacity = 0; halo.position.z = -.2; g.add(halo);
     scene.add(g); nodes[n.id] = { g, box, halo, n };
   });
-  const lmat = new THREE.MeshStandardMaterial({ color: 0x5a6f9e, emissive: 0x1a2550, roughness: .6 });
-  const tmat = new THREE.MeshBasicMaterial({ color: 0x8a7ad8, transparent: true, opacity: .6 });
-  (p.links || []).forEach(([a, b, st]) => { const A = pos[a].clone(), Bp = pos[b].clone(); A.z = Bp.z = -.1; scene.add(tubeBetween(A, Bp, st === 'tunnel' ? .06 : .025, st === 'tunnel' ? tmat : lmat)); });
+  // links: [a, b, style?]  style 'tunnel' (overlay tunnel) | 'ctrl' (control connection, gold) ; links touching a node in p.down fade out
+  const links = (p.links || []).map(([a, b, st]) => { const A = pos[a].clone(), Bp = pos[b].clone(); A.z = Bp.z = -.1;
+    const mat = st === 'tunnel' ? new THREE.MeshBasicMaterial({ color: 0x8a7ad8, transparent: true, opacity: .6 })
+      : st === 'ctrl' ? new THREE.MeshBasicMaterial({ color: 0xf5b942, transparent: true, opacity: .45 })
+      : new THREE.MeshStandardMaterial({ color: 0x5a6f9e, emissive: 0x1a2550, roughness: .6, transparent: true, opacity: 1 });
+    const m = tubeBetween(A, Bp, st === 'tunnel' ? .06 : st === 'ctrl' ? .022 : .025, mat); scene.add(m); return { m, a, b, base: mat.opacity }; });
+  // down: {id: sentence}: node goes dark with an OFFLINE tag (sentence 0 = from frame one)
+  const downAt = (id, S) => { const d = p.down && p.down[id]; if (d === undefined) return null; return d === 0 ? -1 : SI(S, d).t - .1; };
+  Object.values(nodes).forEach(o => { if (!p.down || p.down[o.n.id] === undefined) return;
+    const t = labelSprite(p.downLabel || 'OFFLINE', .3, { size: 70, w: 520, h: 110, bg: 'rgba(255,90,78,.95)', color: '#ffffff' }); t.position.set(0, .62, .7); t.material.depthTest = false; t.renderOrder = 11; o.g.add(t); o.off = t; });
+  const P = (id) => Array.isArray(id) ? new THREE.Vector3(id[0], id[1], 0) : pos[id].clone();   // flow waypoints: node id or [x, y]
   const flows = (p.flows || []).map(f => {
-    const pts = f.path.map(id => pos[id].clone().add(new THREE.Vector3(0, 0, .45)));
+    const pts = f.path.map(id => P(id).add(new THREE.Vector3(0, 0, .45)));
     const cv = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', .05); const col = NCOL[f.color] || NCOL.teal;
     const trail = new THREE.Mesh(new THREE.TubeGeometry(cv, 300, f.tunnel ? .09 : .055, 8), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: f.tunnel ? .55 : .75 })); scene.add(trail);
     const pk = [0, 1, 2].map(() => { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.SphereGeometry(.13, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }))); g.add(glow(col, 1.2)); scene.add(g); return g; });
@@ -756,7 +767,12 @@ B.sse = (p) => {
       if (p.still) lt = 30;
       Object.values(nodes).forEach(o => { const at = p.hl && p.hl[o.n.id] !== undefined ? SI(S, p.hl[o.n.id]).t - .1 : null;
         const on = at !== null && lt >= at; o.halo.material.opacity = on ? .55 + .25 * Math.sin(lt * 4) : 0; o.box.material.emissiveIntensity = on ? .75 : .28;
-        o.g.rotation.y = Math.sin(lt * .4 + o.n.x) * .08; });
+        o.g.rotation.y = Math.sin(lt * .4 + o.n.x) * .08;
+        const da = downAt(o.n.id, S); if (da !== null) { const k = p.still ? 1 : clamp((lt - da) / .5); const c0 = new THREE.Color((SKIND[o.n.kind] || KIND[o.n.kind] || SKIND.vpc).c);
+          o.box.material.color.copy(c0).lerp(new THREE.Color(0x30343f), k); o.box.material.emissive.copy(c0).lerp(new THREE.Color(0x101218), k);
+          o.box.material.emissiveIntensity = lerp(o.box.material.emissiveIntensity, .1, k); o.off.material.opacity = k * (.8 + .2 * Math.sin(lt * 5)); } });
+      links.forEach(l => { const da = [downAt(l.a, S), downAt(l.b, S)].filter(x => x !== null); if (!da.length) return;
+        const k = p.still ? 1 : clamp((lt - Math.min(...da)) / .5); l.m.material.opacity = lerp(l.base, .06, k); });
       flows.forEach(fl => { const at = p.still ? -10 : (fl.f.at === 0 ? -0.6 : SI(S, fl.f.at ?? 0).t - .1); const k = clamp((lt - at) / 2.2);
         fl.trail.geometry.setDrawRange(0, Math.floor(fl.trail.geometry.index.count * ease(k)));
         fl.pk.forEach((g, j) => { const ph = (lt - at) / 3.2 - j / 3; g.visible = ph > 0 && !p.still; if (g.visible) g.position.copy(fl.cv.getPointAt(((ph % 1) + 1) % 1)); });
@@ -775,6 +791,38 @@ B.sse = (p) => {
 // cloudhub {zones, nodes, links, flows, hl, tags, still}: cloud hub-and-spoke design (regions / hubs with in-hub firewall,
 //   spoke VNets / VPCs, branches, internet). Kinds: hub, fw, vnet, onprem, inet (+ all sse kinds). Same params as sse.
 B.cloudhub = (p) => B.sse({ cx: 0, ...p });
+
+// sdwan {zones, nodes, links, flows, hl, tags, down:{id:sentence}, downLabel, still}: Cisco Catalyst SD-WAN fabric view
+//   (control components, WAN edges, transport, DC hub). Kinds: ctrl, wedge, wan, dchub, apps (+ sse / cloudhub kinds).
+//   Links: [a,b,'ctrl'] control connection, [a,b,'tunnel'] overlay. Flow waypoints may be [x,y] for curved backup paths.
+B.sdwan = (p) => B.sse({ cx: 0, ...p });
+
+// cli {title, lines:[[text, sentence]], note}: terminal panel; each config line types in at its sentence.
+//   Lines starting with '!' are dim, lines starting with '*' are highlighted gold (the '*' is not shown). Keep text verbatim from vendor docs.
+B.cli = (p) => {
+  const scene = baseScene(0x070d18); dust(scene, 260, 26, 0x8ff0dc, .1);
+  const grid = new THREE.GridHelper(40, 40, 0x19c3a6, 0x1d3550); grid.rotation.x = Math.PI / 2; grid.position.z = -4; grid.material.transparent = true; grid.material.opacity = .25; scene.add(grid);
+  const halo = glow(0x19c3a6, 9); halo.position.z = -3; scene.add(halo);
+  return {
+    scene, cam: { pos: [0, 0, 10], target: [0, 0, 0] },
+    update(lt) { grid.position.y = -(lt * .15 % 1); halo.material.opacity = .18 + .06 * Math.sin(lt * 1.5); scene.rotation.y = Math.sin(lt * .2) * .05; },
+    hud(c, lt, dur, S) {
+      const x0 = 150, y0 = 122, w = LW - 300, lh = 27, h = Math.min(LH - 330, 46 + p.lines.length * lh + 20);
+      c.save(); const k = ease(lt / .5); c.globalAlpha = k;
+      c.fillStyle = 'rgba(6,10,22,.9)'; roundRect(c, x0, y0, w, h, 14); c.fill(); c.strokeStyle = 'rgba(25,195,166,.6)'; c.lineWidth = 2; roundRect(c, x0, y0, w, h, 14); c.stroke();
+      c.fillStyle = 'rgba(25,195,166,.18)'; roundRect(c, x0, y0, w, 38, 14); c.fill();
+      [CORAL, GOLD, TEAL].forEach((col, i) => { c.fillStyle = col; c.beginPath(); c.arc(x0 + 22 + i * 20, y0 + 19, 6, 0, 6.3); c.fill(); });
+      c.font = '700 17px M'; c.fillStyle = '#cfd6e6'; c.textBaseline = 'middle'; c.fillText(p.title || 'BRANCH CLI', x0 + 92, y0 + 20);
+      c.font = '600 20px "DejaVu Sans Mono", monospace';
+      p.lines.forEach(([txt, si], i) => { const st = SI(S, si ?? 0).t - .1 + (i % 50) * 0; const kk = clamp((lt - st) / .7); if (kk <= 0) return;
+        const hl = txt.startsWith('*'), dim = txt.startsWith('!'); const t = hl ? txt.slice(1) : txt; const n = Math.ceil(t.length * kk);
+        const y = y0 + 58 + i * lh; if (hl) { c.fillStyle = 'rgba(245,185,66,.16)'; c.fillRect(x0 + 10, y - lh / 2 + 1, w - 20, lh - 2); }
+        c.fillStyle = hl ? GOLD : dim ? 'rgba(160,170,190,.6)' : '#e6ecf5'; c.fillText(t.slice(0, n), x0 + 24, y); });
+      if (p.note) { c.font = '600 15px M'; c.fillStyle = 'rgba(207,214,230,.75)'; c.textAlign = 'right'; c.fillText(p.note, x0 + w - 16, y0 + 20); }
+      c.restore();
+    }
+  };
+};
 
 // encap {left,right,lsub,rsub}: two overlays side by side (tunnels with packets), or {stack:[labels outer->inner]}: VXLAN headers attach one by one.
 B.encap = (p) => {
@@ -909,7 +957,7 @@ window.frame = (t) => {
     const pb = clamp(t / hd); ctx.globalAlpha = out * .9; ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(0, 0, LW, 6); ctx.fillStyle = '#f5b942'; ctx.fillRect(0, 0, LW * pb, 6);
     ctx.restore(); }
   // captions
-  const CAPFIX = [[/M P B G P E V P N/g, 'MP-BGP EVPN'], [/nine point one/g, '9.1'], [/twenty twenty six/g, '2026'], [/slash thirty two/g, '/32'], [/forty seven eighty nine/g, '4789'], [/twenty four bit/g, '24-bit'], [/sixteen million/g, '16 million'], [/fifty bytes/g, '50 bytes'], [/eight byte/g, '8-byte'], [/one to one/g, '1:1'], [/layer three VNI/g, 'Layer 3 VNI'], [/type five/g, 'Type 5'], [/five minutes/g, '5 minutes'], [/five minute/g, '5-minute'], [/Get S S E Connect Routes/g, 'GetSseConnectRoutes'], [/S S E/g, 'SSE'], [/A W S/g, 'AWS'], [/V P C/g, 'VPC'], [/I P v four/g, 'IPv4'], [/I P v six/g, 'IPv6'], [/I P/g, 'IP'], [/twenty nine/g, '29'], [/S D-WAN/g, 'SD-WAN'], [/S NAT/g, 'SNAT'], [/R F C nineteen eighteen/g, 'RFC 1918'], [/N V As/g, 'NVAs'], [/N V A/g, 'NVA'], [/B G P/g, 'BGP'], [/D NAT/g, 'DNAT'], [/six hundred/g, '600'], [/ninety percent/g, '90%'], [/site-to-site V P N/g, 'site-to-site VPN'], [/V P N/g, 'VPN']];
+  const CAPFIX = [[/I K E version two/g, 'IKEv2'], [/I P sec/g, 'IPsec'], [/twenty six point two point one/g, '26.2.1'], [/twenty six point two/g, '26.2'], [/S D-WAN/g, 'SD-WAN'], [/O M P/g, 'OMP'], [/B F D/g, 'BFD'], [/V R F/g, 'VRF'], [/T LOC/g, 'TLOC'], [/A E S/g, 'AES'], [/D T L S/g, 'DTLS'], [/T L S one point three/g, 'TLS 1.3'], [/T L S/g, 'TLS'], [/U D P/g, 'UDP'], [/P Q C/g, 'PQC'], [/P P K/g, 'PPK'], [/M L KEM seven sixty eight/g, 'ML-KEM-768'], [/M L KEM ten twenty four/g, 'ML-KEM-1024'], [/M L KEM/g, 'ML-KEM'], [/twelve three four six to twelve four four five/g, '12346-12445'], [/forty five hundred/g, '4500'], [/two fifty one/g, '251'], [/two fifty three/g, '253'], [/twelve hours/g, '12 hours'], [/twenty-four hour/g, '24-hour'], [/eight thousand series/g, '8000 Series'], [/Catalyst eight thousand/g, 'Catalyst 8000'], [/I S R one thousand/g, 'ISR 1000'], [/C L I/g, 'CLI'], [/M P B G P E V P N/g, 'MP-BGP EVPN'], [/nine point one/g, '9.1'], [/twenty twenty six/g, '2026'], [/slash thirty two/g, '/32'], [/forty seven eighty nine/g, '4789'], [/twenty four bit/g, '24-bit'], [/sixteen million/g, '16 million'], [/fifty bytes/g, '50 bytes'], [/eight byte/g, '8-byte'], [/one to one/g, '1:1'], [/layer three VNI/g, 'Layer 3 VNI'], [/type five/g, 'Type 5'], [/five minutes/g, '5 minutes'], [/five minute/g, '5-minute'], [/Get S S E Connect Routes/g, 'GetSseConnectRoutes'], [/S S E/g, 'SSE'], [/A W S/g, 'AWS'], [/V P C/g, 'VPC'], [/I P v four/g, 'IPv4'], [/I P v six/g, 'IPv6'], [/I P/g, 'IP'], [/twenty nine/g, '29'], [/S D-WAN/g, 'SD-WAN'], [/S NAT/g, 'SNAT'], [/R F C nineteen eighteen/g, 'RFC 1918'], [/N V As/g, 'NVAs'], [/N V A/g, 'NVA'], [/B G P/g, 'BGP'], [/D NAT/g, 'DNAT'], [/six hundred/g, '600'], [/ninety percent/g, '90%'], [/site-to-site V P N/g, 'site-to-site VPN'], [/V P N/g, 'VPN']];
   const capText = t => CAPFIX.reduce((x, [r, v]) => x.replace(r, v), t);
   const cs = window.NOHUD ? null : S.find(x => lt >= x.t - .05 && lt < x.t + x.dur + .25);
   if (cs) { ctx.save(); ctx.font = '600 28px M'; const lines = wrap(capText(cs.text), PORT ? 620 : 980); const lh = 40, bh = lines.length * lh + 22, y0 = PORT ? LH * .64 : LH - 40 - bh;

@@ -94,7 +94,9 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
      Captions are cleaned by the CAPFIX list in web/render.js; add entries there for new spoken forms (e.g. "B G P" -> "BGP").
 2. Visual builders (web/render.js): `net` (topology with nodes/links/flows/hl/bgp), `encap` (two overlays or a header stack),
    `routes` (route cards; `hud` sets the caption), `sse` (zones + users/branches/SSE/TGW/VPC nodes with flows; see
-   examples/script_sse.py), `ctanet`, plus `checklist`, `loop`, `stats`, `timeline`, `linechart`, `globe`.
+   examples/script_sse.py), `ctanet`, `sdwan` (control components / WAN edges / DC hub; `down` marks nodes OFFLINE, flow waypoints may be [x,y];
+   see examples/script_sdwan.py), `cli` (terminal panel typing verbatim vendor config lines per sentence), plus `checklist`, `loop`, `stats`,
+   `timeline`, `linechart`, `globe`. Checklist items: max ~20 characters or they clip.
    Add or extend a builder when a topic needs it (e.g. SD-WAN overlay with controllers, ACI EPG/contract view, cloud hub/spoke).
    Keep everything deterministic (no Math.random / Date).
 3. `python3 -I tts_all.py` (voice am_michael), then `python3 -I build_data.py`.
