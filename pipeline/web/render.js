@@ -723,7 +723,9 @@ const SKIND = {
   onprem: { c: 0x3d5aa8, w: 2.3, h: .62 }, inet: { c: 0x34405e, w: 2.0, h: .6 },
   // sdwan kinds: control components (Manager / Controller / Validator), WAN edge, WAN transport, DC hub edge, DC apps
   ctrl: { c: 0x9a6c16, w: 2.5, h: .66 }, wedge: { c: 0x3d5aa8, w: 2.1, h: .62 }, wan: { c: 0x34405e, w: 2.4, h: .62 },
-  dchub: { c: 0x1d8f7e, w: 2.3, h: .7 }, apps: { c: 0x2a3552, w: 2.1, h: .6 }
+  dchub: { c: 0x1d8f7e, w: 2.3, h: .7 }, apps: { c: 0x2a3552, w: 2.1, h: .6 },
+  // zt kinds (Zero Trust / ZTNA: NIST 800-207 PE/PA/PEP, ZPA-style brokers): user device + agent, identity provider, app connector / gateway (PEP)
+  client: { c: 0x4f6fd0, w: 2.6, h: .62 }, idp: { c: 0x9a6c16, w: 2.3, h: .6 }, pep: { c: 0xc2413a, w: 2.4, h: .58 }
 };
 B.sse = (p) => {
   const scene = baseScene(0x08111d); dust(scene, 200, 28, 0x9fc6ff, .1);
@@ -796,6 +798,10 @@ B.cloudhub = (p) => B.sse({ cx: 0, ...p });
 //   (control components, WAN edges, transport, DC hub). Kinds: ctrl, wedge, wan, dchub, apps (+ sse / cloudhub kinds).
 //   Links: [a,b,'ctrl'] control connection, [a,b,'tunnel'] overlay. Flow waypoints may be [x,y] for curved backup paths.
 B.sdwan = (p) => B.sse({ cx: 0, ...p });
+
+// zt {zones, nodes, links, flows, hl, tags, down, downLabel, still}: Zero Trust access view (user + agent, IdP, broker /
+//   policy decision in the cloud ('sse' kind = capsule), app connectors / PEPs, private apps). Same params as sse; kinds client, idp, pep.
+B.zt = (p) => B.sse({ cx: 0, ...p });
 
 // cli {title, lines:[[text, sentence]], note}: terminal panel; each config line types in at its sentence.
 //   Lines starting with '!' are dim, lines starting with '*' are highlighted gold (the '*' is not shown). Keep text verbatim from vendor docs.
@@ -943,6 +949,24 @@ window.frame = (t) => {
     ctx.save(); ctx.font = '700 25px M'; const tw = ctx.measureText(txt).width; const x = LW - 40 - tw - 50 + (1 - k) * 120, y = (PORT ? 200 : 140) + j * 64; ctx.globalAlpha = k;
     ctx.fillStyle = 'rgba(8,12,26,.72)'; roundRect(ctx, x, y, tw + 50, 50, 10); ctx.fill(); ctx.fillStyle = (raw.warn || coralIds.has(s.id)) ? CORAL : TEAL; roundRect(ctx, x, y, 8, 50, 4); ctx.fill();
     ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(txt, x + 30, y + 26); ctx.restore(); });
+  // open-loop overlays. q: [[sentence, x, y]] red '?' pop with a loop arc where a question opens.
+  //   mech: [sentence, 'NAME', seconds] big named-mechanism card (waits for the hook headline to clear in scene 0).
+  if (!window.NOHUD && !hookOn) {
+    (raw.q || []).forEach(([si, qx, qy]) => { const a = lt - (SI(S, si).t - .05); if (a < 0 || a > 2.8) return;
+      const sc = a < .22 ? 1.3 * ease(a / .22) : 1.3 - .3 * ease((a - .22) / .25), al = clamp((2.8 - a) / .45);
+      ctx.save(); ctx.globalAlpha = al; ctx.translate(qx, qy); ctx.scale(sc, sc);
+      ctx.strokeStyle = CORAL; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); const r0 = a * 3.2; ctx.arc(0, 0, 50, r0, r0 + Math.PI * 1.55); ctx.stroke();
+      ctx.beginPath(); const ae = r0 + Math.PI * 1.55; ctx.moveTo(50 * Math.cos(ae), 50 * Math.sin(ae)); ctx.lineTo(50 * Math.cos(ae) - 12 * Math.cos(ae - .9), 50 * Math.sin(ae) - 12 * Math.sin(ae - .9)); ctx.stroke();
+      ctx.fillStyle = CORAL; ctx.beginPath(); ctx.arc(0, 0, 34, 0, 6.29); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = '900 48px M'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 0, 3);
+      ctx.restore(); });
+    if (raw.mech) { const [si, txt, md] = raw.mech; const hk = (i === 0 && DATA.hook) ? (DATA.hook.dur || 5) - s.start + .1 : 0; const st = Math.max(SI(S, si).t - .05, hk);
+      const a = lt - st, d = md || 3.5; if (a >= 0 && a < d) { const k = ease(a / .3), o = clamp((d - a) / .4);
+        ctx.save(); ctx.globalAlpha = o; ctx.font = '900 66px M'; const tw = ctx.measureText(txt).width; const cx = LW / 2, cy = LH * .36;
+        ctx.fillStyle = 'rgba(6,9,22,.86)'; roundRect(ctx, cx - tw / 2 - 46, cy - 92, tw + 92, 168, 18); ctx.fill();
+        ctx.font = '800 22px M'; ctx.fillStyle = CORAL; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('THE MECHANISM', cx, cy - 58);
+        ctx.translate(cx, cy + 4); ctx.scale(.85 + .15 * k, .85 + .15 * k); ctx.font = '900 66px M'; ctx.fillStyle = '#fff'; ctx.fillText(txt, 0, 0);
+        ctx.fillStyle = CORAL; ctx.fillRect(-tw / 2, 42, tw * ease((a - .2) / .5), 7); ctx.restore(); } }
+  }
   // hook: the first ~5 s carry a big headline (LinkedIn autoplays muted, so the text must work without sound)
   if (hookOn) { const hd = HK.dur || 5, out = clamp((hd - t) / .4), pop = (d) => (d <= 0 ? 1 : ease(clamp((t - d) / .28)));   // tag + line1 are on screen from frame 0
     ctx.save(); ctx.globalAlpha = out; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -957,12 +981,15 @@ window.frame = (t) => {
     const pb = clamp(t / hd); ctx.globalAlpha = out * .9; ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(0, 0, LW, 6); ctx.fillStyle = '#f5b942'; ctx.fillRect(0, 0, LW * pb, 6);
     ctx.restore(); }
   // captions
-  const CAPFIX = [[/I K E version two/g, 'IKEv2'], [/I P sec/g, 'IPsec'], [/twenty six point two point one/g, '26.2.1'], [/twenty six point two/g, '26.2'], [/S D-WAN/g, 'SD-WAN'], [/O M P/g, 'OMP'], [/B F D/g, 'BFD'], [/V R F/g, 'VRF'], [/T LOC/g, 'TLOC'], [/A E S/g, 'AES'], [/D T L S/g, 'DTLS'], [/T L S one point three/g, 'TLS 1.3'], [/T L S/g, 'TLS'], [/U D P/g, 'UDP'], [/P Q C/g, 'PQC'], [/P P K/g, 'PPK'], [/M L KEM seven sixty eight/g, 'ML-KEM-768'], [/M L KEM ten twenty four/g, 'ML-KEM-1024'], [/M L KEM/g, 'ML-KEM'], [/twelve three four six to twelve four four five/g, '12346-12445'], [/forty five hundred/g, '4500'], [/two fifty one/g, '251'], [/two fifty three/g, '253'], [/twelve hours/g, '12 hours'], [/twenty-four hour/g, '24-hour'], [/eight thousand series/g, '8000 Series'], [/Catalyst eight thousand/g, 'Catalyst 8000'], [/I S R one thousand/g, 'ISR 1000'], [/C L I/g, 'CLI'], [/M P B G P E V P N/g, 'MP-BGP EVPN'], [/nine point one/g, '9.1'], [/twenty twenty six/g, '2026'], [/slash thirty two/g, '/32'], [/forty seven eighty nine/g, '4789'], [/twenty four bit/g, '24-bit'], [/sixteen million/g, '16 million'], [/fifty bytes/g, '50 bytes'], [/eight byte/g, '8-byte'], [/one to one/g, '1:1'], [/layer three VNI/g, 'Layer 3 VNI'], [/type five/g, 'Type 5'], [/five minutes/g, '5 minutes'], [/five minute/g, '5-minute'], [/Get S S E Connect Routes/g, 'GetSseConnectRoutes'], [/S S E/g, 'SSE'], [/A W S/g, 'AWS'], [/V P C/g, 'VPC'], [/I P v four/g, 'IPv4'], [/I P v six/g, 'IPv6'], [/I P/g, 'IP'], [/twenty nine/g, '29'], [/S D-WAN/g, 'SD-WAN'], [/S NAT/g, 'SNAT'], [/R F C nineteen eighteen/g, 'RFC 1918'], [/N V As/g, 'NVAs'], [/N V A/g, 'NVA'], [/B G P/g, 'BGP'], [/D NAT/g, 'DNAT'], [/six hundred/g, '600'], [/ninety percent/g, '90%'], [/site-to-site V P N/g, 'site-to-site VPN'], [/V P N/g, 'VPN']];
+  const CAPFIX = [[/Z P A/g, 'ZPA'], [/S A M L/g, 'SAML'], [/S C I M/g, 'SCIM'], [/A C L/g, 'ACL'], [/N A T/g, 'NAT'], [/NIST S P eight hundred dash two oh seven/g, 'NIST SP 800-207'], [/two milliseconds/g, '2 ms'], [/twenty checks/g, '20 checks'], [/six thousand/g, '6,000'], [/I K E version two/g, 'IKEv2'], [/I P sec/g, 'IPsec'], [/twenty six point two point one/g, '26.2.1'], [/twenty six point two/g, '26.2'], [/S D-WAN/g, 'SD-WAN'], [/O M P/g, 'OMP'], [/B F D/g, 'BFD'], [/V R F/g, 'VRF'], [/T LOC/g, 'TLOC'], [/A E S/g, 'AES'], [/D T L S/g, 'DTLS'], [/T L S one point three/g, 'TLS 1.3'], [/T L S/g, 'TLS'], [/U D P/g, 'UDP'], [/P Q C/g, 'PQC'], [/P P K/g, 'PPK'], [/M L KEM seven sixty eight/g, 'ML-KEM-768'], [/M L KEM ten twenty four/g, 'ML-KEM-1024'], [/M L KEM/g, 'ML-KEM'], [/twelve three four six to twelve four four five/g, '12346-12445'], [/forty five hundred/g, '4500'], [/two fifty one/g, '251'], [/two fifty three/g, '253'], [/twelve hours/g, '12 hours'], [/twenty-four hour/g, '24-hour'], [/eight thousand series/g, '8000 Series'], [/Catalyst eight thousand/g, 'Catalyst 8000'], [/I S R one thousand/g, 'ISR 1000'], [/C L I/g, 'CLI'], [/M P B G P E V P N/g, 'MP-BGP EVPN'], [/nine point one/g, '9.1'], [/twenty twenty six/g, '2026'], [/slash thirty two/g, '/32'], [/forty seven eighty nine/g, '4789'], [/twenty four bit/g, '24-bit'], [/sixteen million/g, '16 million'], [/fifty bytes/g, '50 bytes'], [/eight byte/g, '8-byte'], [/one to one/g, '1:1'], [/layer three VNI/g, 'Layer 3 VNI'], [/type five/g, 'Type 5'], [/five minutes/g, '5 minutes'], [/five minute/g, '5-minute'], [/Get S S E Connect Routes/g, 'GetSseConnectRoutes'], [/S S E/g, 'SSE'], [/A W S/g, 'AWS'], [/V P C/g, 'VPC'], [/I P v four/g, 'IPv4'], [/I P v six/g, 'IPv6'], [/I P/g, 'IP'], [/twenty nine/g, '29'], [/S D-WAN/g, 'SD-WAN'], [/S NAT/g, 'SNAT'], [/R F C nineteen eighteen/g, 'RFC 1918'], [/N V As/g, 'NVAs'], [/N V A/g, 'NVA'], [/B G P/g, 'BGP'], [/D NAT/g, 'DNAT'], [/six hundred/g, '600'], [/ninety percent/g, '90%'], [/site-to-site V P N/g, 'site-to-site VPN'], [/V P N/g, 'VPN']];
   const capText = t => CAPFIX.reduce((x, [r, v]) => x.replace(r, v), t);
   const cs = window.NOHUD ? null : S.find(x => lt >= x.t - .05 && lt < x.t + x.dur + .25);
   if (cs) { ctx.save(); ctx.font = '600 28px M'; const lines = wrap(capText(cs.text), PORT ? 620 : 980); const lh = 40, bh = lines.length * lh + 22, y0 = PORT ? LH * .64 : LH - 40 - bh;
     const mw = Math.max(...lines.map(l => ctx.measureText(l).width)); ctx.fillStyle = 'rgba(5,8,18,.62)'; roundRect(ctx, LW / 2 - mw / 2 - 22, y0, mw + 44, bh, 12); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; lines.forEach((l, k) => ctx.fillText(l, LW / 2, y0 + 11 + lh / 2 + k * lh)); ctx.restore(); }
+    let kw = (raw.kw || [])[S.indexOf(cs)] || null, kcol = '#3ddc84'; if (kw && kw[0] === '!') { kw = kw.slice(1); kcol = CORAL; } let done = false;
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; lines.forEach((l, k) => { const y = y0 + 11 + lh / 2 + k * lh; let x = LW / 2 - ctx.measureText(l).width / 2; const j = (kw && !done) ? l.indexOf(kw) : -1;
+      const parts = j < 0 ? [[l, '#fff']] : [[l.slice(0, j), '#fff'], [kw, kcol], [l.slice(j + kw.length), '#fff']]; if (j >= 0) done = true;
+      parts.forEach(([tx, c]) => { ctx.fillStyle = c; ctx.font = c === '#fff' ? '600 28px M' : '800 28px M'; ctx.fillText(tx, x, y); x += ctx.measureText(tx).width; }); }); ctx.restore(); }
   if (DATA.credit && !window.NOHUD && (DATA.creditScenes || []).includes(s.id)) { ctx.save(); ctx.font = '600 16px M'; ctx.fillStyle = 'rgba(207,214,230,.8)'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(DATA.credit, 16, LH - 16); ctx.restore(); }
   // fades
   const f = Math.max(i === 0 ? 0 : clamp(1 - lt / .3), clamp(1 - (dur - lt) / .3)) * .85;   // first scene starts on a full frame, no fade from black

@@ -16,6 +16,9 @@ sp = np.abs(voice); win = int(.3 * SR); k = np.convolve(sp, np.ones(win) / win, 
 duck = np.convolve(duck, np.ones(int(.4*SR)) / int(.4*SR), 'same'); bed *= env * duck
 fx = np.zeros(N)
 W = [load(p) for p in sorted(glob.glob('sfx/whoosh_*.wav'))]; T = [load(p) for p in sorted(glob.glob('sfx/tick_*.wav'))]; P = [load(p) for p in sorted(glob.glob('sfx/pop_*.wav'))]
+_tc = np.arange(int(1.1 * SR)) / SR
+CHIME = (np.sin(2*np.pi*1568*_tc) * np.exp(-_tc*5) + .6*np.sin(2*np.pi*2093*_tc) * np.exp(-_tc*6.5) * (_tc > .07)).astype(np.float32)
+CHIME[:int(.004*SR)] *= np.linspace(0, 1, int(.004*SR))
 def put(snd, t, g, peak_align=False):
     s = snd * db(g) / (np.max(np.abs(snd)) + 1e-9)
     i = int(t * SR) - (int(np.argmax(np.abs(snd))) if peak_align else 0)
@@ -28,6 +31,14 @@ for j, s in enumerate(D['scenes']):
     if meta['badge']: put(P[j % len(P)], s['start'] + .3, -24); n += 1
     for b, (si, txt) in enumerate(meta['bullets']):
         put(T[(j + b) % len(T)], S[min(si, len(S)-1)]['t'] + b * .12 + .05, -25); n += 1
+    # open-loop cues: pop on each '?' pop, whoosh + pop on the mechanism card, soft pop on keyword captions, chime when a loop closes
+    for (si, _, _) in meta.get('q', []): put(P[(j + si) % len(P)], S[min(si, len(S)-1)]['t'], -19); n += 1
+    if meta.get('mech'):
+        si = meta['mech'][0]; tm = max(S[si]['t'], (D['hook'] or {}).get('dur', 5) + .1 if j == 0 and D.get('hook') else 0)
+        put(W[1], tm - .05, -19, True); put(P[0], tm + .1, -21); n += 2
+    for si, k in enumerate(meta.get('kw', [])):
+        if k and si < len(S) and not (j == 0 and si == 0): put(P[(si + j) % len(P)], S[si]['t'] + .12, -32); n += 1
+    for si in meta.get('close', []): put(CHIME, S[min(si, len(S)-1)]['t'] + .05, -24); n += 1
     v = s['visual']
     if v == 'checklist':
         for i in range(len(s['params']['items'])): put(P[i % len(P)], S[min(len(S)-1, i+1)]['t'] - .2 + .25, -20); n += 1

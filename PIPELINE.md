@@ -97,6 +97,14 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    examples/script_sse.py), `ctanet`, `sdwan` (control components / WAN edges / DC hub; `down` marks nodes OFFLINE, flow waypoints may be [x,y];
    see examples/script_sdwan.py), `cli` (terminal panel typing verbatim vendor config lines per sentence), plus `checklist`, `loop`, `stats`,
    `timeline`, `linechart`, `globe`. Checklist items: max ~20 characters or they clip.
+   `zt` (Zero Trust access: user + client, IdP, broker / policy decision capsule, app connectors / PEPs, private apps; kinds
+   client, idp, pep plus all sse kinds; see examples/script_zt.py).
+   Open-loop style (owner's house style since 2026-12-10; skill open-loop-reels): per scene, `q=[[sentence, x, y]]` pops a red "?"
+   with a loop arc at HUD pixel x,y (1280x720) where a question opens; `mech=[sentence, "NAME", seconds]` shows the big named-mechanism
+   card (waits for the hook headline in scene 0; keep it short so it doesn't hide the "?" pop); `kw=[word per sentence]` highlights
+   that word in the caption green, or red with a leading "!" (write it as the caption shows it after CAPFIX, e.g. "VPC" not "V P C");
+   `close=[sentence]` plays a chime where a loop closes. mix_audio adds pops on "?" and keywords and a whoosh on the mechanism card.
+   Keep bullets to 3 per diagram scene, or they cover the right side of the diagram. Node labels over ~14 characters clip.
    Add or extend a builder when a topic needs it (e.g. SD-WAN overlay with controllers, ACI EPG/contract view, cloud hub/spoke).
    Keep everything deterministic (no Math.random / Date).
 3. `python3 -I tts_all.py` (voice am_michael), then `python3 -I build_data.py`.
