@@ -4,6 +4,11 @@ Every evening a scheduled run makes the NEXT day's two LinkedIn posts and queues
 Owner: CCIE Data Center, NSX, Cisco SD-WAN architect. Posts go to his personal profile, fully automatic.
 
 ## What gets posted (Europe/Amsterdam)
+**Posting date (late runs, owner's rule since 2026-12-12):** the run normally starts in the evening and posts the NEXT day. If a run starts
+after midnight Amsterdam time (a late or delayed evening run) and TODAY has no posts queued in Buffer, the posting date is TODAY:
+blog at 08:00, or at the next :00/:30 slot at least 20 minutes after you schedule it if 08:00 is already close or past; video at 17:30.
+If today already has posts, use tomorrow as usual.
+
 | Time  | Post | Media |
 |-------|------|-------|
 | 08:00 | Blog post: 1,800-2,500 chars of text, ends with a question, short "Sources:" line, 3-5 hashtags | `blog.jpg` 1080x1350 before/after image |
