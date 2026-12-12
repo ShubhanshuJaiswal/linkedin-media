@@ -102,7 +102,10 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    examples/script_sse.py), `ctanet`, `sdwan` (control components / WAN edges / DC hub; `down` marks nodes OFFLINE, flow waypoints may be [x,y];
    see examples/script_sdwan.py), `cli` (terminal panel typing verbatim vendor config lines per sentence), plus `checklist`, `loop`, `stats`,
    `timeline`, `linechart`, `globe`. Checklist items: max ~20 characters or they clip.
-   `zt` (Zero Trust access: user + client, IdP, broker / policy decision capsule, app connectors / PEPs, private apps; kinds
+   `api` (DevNet API-call panel: request lines like cli plus `status:[[text, sentence, color]]` pills under the panel; see examples/script_devnet.py),
+  `netdevops` (change pipeline: kinds repo, runner, virt, hw, prod plus all sse kinds). Note: cli/api panels are HUD-only, so blog
+  before/after scenes must be 3D diagram scenes (stills_clean hides the HUD).
+  `zt` (Zero Trust access: user + client, IdP, broker / policy decision capsule, app connectors / PEPs, private apps; kinds
    client, idp, pep plus all sse kinds; see examples/script_zt.py).
    Open-loop style (owner's house style since 2026-12-10; skill open-loop-reels): per scene, `q=[[sentence, x, y]]` pops a red "?"
    with a loop arc at HUD pixel x,y (1280x720) where a question opens; `mech=[sentence, "NAME", seconds]` shows the big named-mechanism

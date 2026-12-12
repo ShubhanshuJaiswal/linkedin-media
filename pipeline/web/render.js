@@ -725,7 +725,10 @@ const SKIND = {
   ctrl: { c: 0x9a6c16, w: 2.5, h: .66 }, wedge: { c: 0x3d5aa8, w: 2.1, h: .62 }, wan: { c: 0x34405e, w: 2.4, h: .62 },
   dchub: { c: 0x1d8f7e, w: 2.3, h: .7 }, apps: { c: 0x2a3552, w: 2.1, h: .6 },
   // zt kinds (Zero Trust / ZTNA: NIST 800-207 PE/PA/PEP, ZPA-style brokers): user device + agent, identity provider, app connector / gateway (PEP)
-  client: { c: 0x4f6fd0, w: 2.6, h: .62 }, idp: { c: 0x9a6c16, w: 2.3, h: .6 }, pep: { c: 0xc2413a, w: 2.4, h: .58 }
+  client: { c: 0x4f6fd0, w: 2.6, h: .62 }, idp: { c: 0x9a6c16, w: 2.3, h: .6 }, pep: { c: 0xc2413a, w: 2.4, h: .58 },
+  // netdevops kinds: Git repo, test runner (pyATS / scripts), virtual lab switch, real hardware switch, production
+  repo: { c: 0x34405e, w: 2.4, h: .6 }, runner: { c: 0x4f6fd0, w: 2.85, h: .62 }, virt: { c: 0x2a3552, w: 2.85, h: .62 },
+  hw: { c: 0x1d8f7e, w: 2.75, h: .66 }, prod: { c: 0x3d5aa8, w: 2.85, h: .62 }
 };
 B.sse = (p) => {
   const scene = baseScene(0x08111d); dust(scene, 200, 28, 0x9fc6ff, .1);
@@ -829,6 +832,25 @@ B.cli = (p) => {
     }
   };
 };
+
+// api {title, note, lines:[[text, sentence]], status:[[text, sentence, color]]}: DevNet API-call panel. A request (method + path +
+//   headers) types in like cli ('*' gold, '!' dim); status pills (e.g. HTTP codes from the RFC) pop in under the panel at their sentence.
+//   Keep request lines verbatim from vendor docs / RFCs; never invent response bodies.
+B.api = (p) => {
+  const v = B.cli({ title: p.title || 'API CALL', note: p.note, lines: p.lines || [] }); const base = v.hud;
+  v.hud = (c, lt, dur, S) => { base(c, lt, dur, S);
+    const n = (p.lines || []).length, y = 122 + Math.min(LH - 330, 46 + n * 27 + 20) + 26; let x = 150;
+    (p.status || []).forEach(([t, si, col]) => { const at = SI(S, si ?? 0).t - .1; const k = ease((lt - at) / .4); if (k <= 0) return;
+      c.save(); c.font = '800 24px M'; const w = c.measureText(t).width + 40; c.globalAlpha = k; c.translate(x + w / 2, y + 24); c.scale(.7 + .3 * k, .7 + .3 * k);
+      c.fillStyle = { coral: CORAL, teal: TEAL, gold: GOLD, blue: '#4f6fd0' }[col] || col || TEAL; roundRect(c, -w / 2, -24, w, 48, 12); c.fill();
+      c.fillStyle = '#0b1226'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, 0, 1); c.restore(); x += w + 18; });
+  };
+  return v;
+};
+
+// netdevops {zones, nodes, links, flows, hl, tags, down, downLabel, still}: change pipeline view (Git repo, test runner,
+//   virtual lab vs real-hardware sandbox, production). Same params as sse; kinds repo, runner, virt, hw, prod (+ all sse kinds).
+B.netdevops = (p) => B.sse({ cx: 0, ...p });
 
 // encap {left,right,lsub,rsub}: two overlays side by side (tunnels with packets), or {stack:[labels outer->inner]}: VXLAN headers attach one by one.
 B.encap = (p) => {
@@ -981,7 +1003,7 @@ window.frame = (t) => {
     const pb = clamp(t / hd); ctx.globalAlpha = out * .9; ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(0, 0, LW, 6); ctx.fillStyle = '#f5b942'; ctx.fillRect(0, 0, LW * pb, 6);
     ctx.restore(); }
   // captions
-  const CAPFIX = [[/N C C/g, 'NCC'], [/H A V P N/g, 'HA VPN'], [/N G F W/g, 'NGFW'], [/two seventy five/g, '275'], [/ten, twenty, and 275/g, '10, 20, and 275'], [/December tenth/g, 'December 10'], [/Z P A/g, 'ZPA'], [/S A M L/g, 'SAML'], [/S C I M/g, 'SCIM'], [/A C L/g, 'ACL'], [/N A T/g, 'NAT'], [/NIST S P eight hundred dash two oh seven/g, 'NIST SP 800-207'], [/two milliseconds/g, '2 ms'], [/twenty checks/g, '20 checks'], [/six thousand/g, '6,000'], [/I K E version two/g, 'IKEv2'], [/I P sec/g, 'IPsec'], [/twenty six point two point one/g, '26.2.1'], [/twenty six point two/g, '26.2'], [/S D-WAN/g, 'SD-WAN'], [/O M P/g, 'OMP'], [/B F D/g, 'BFD'], [/V R F/g, 'VRF'], [/T LOC/g, 'TLOC'], [/A E S/g, 'AES'], [/D T L S/g, 'DTLS'], [/T L S one point three/g, 'TLS 1.3'], [/T L S/g, 'TLS'], [/U D P/g, 'UDP'], [/P Q C/g, 'PQC'], [/P P K/g, 'PPK'], [/M L KEM seven sixty eight/g, 'ML-KEM-768'], [/M L KEM ten twenty four/g, 'ML-KEM-1024'], [/M L KEM/g, 'ML-KEM'], [/twelve three four six to twelve four four five/g, '12346-12445'], [/forty five hundred/g, '4500'], [/two fifty one/g, '251'], [/two fifty three/g, '253'], [/twelve hours/g, '12 hours'], [/twenty-four hour/g, '24-hour'], [/eight thousand series/g, '8000 Series'], [/Catalyst eight thousand/g, 'Catalyst 8000'], [/I S R one thousand/g, 'ISR 1000'], [/C L I/g, 'CLI'], [/M P B G P E V P N/g, 'MP-BGP EVPN'], [/nine point one/g, '9.1'], [/twenty twenty six/g, '2026'], [/slash thirty two/g, '/32'], [/forty seven eighty nine/g, '4789'], [/twenty four bit/g, '24-bit'], [/sixteen million/g, '16 million'], [/fifty bytes/g, '50 bytes'], [/eight byte/g, '8-byte'], [/one to one/g, '1:1'], [/layer three VNI/g, 'Layer 3 VNI'], [/type five/g, 'Type 5'], [/five minutes/g, '5 minutes'], [/five minute/g, '5-minute'], [/Get S S E Connect Routes/g, 'GetSseConnectRoutes'], [/S S E/g, 'SSE'], [/A W S/g, 'AWS'], [/V P C/g, 'VPC'], [/I P v four/g, 'IPv4'], [/I P v six/g, 'IPv6'], [/I P/g, 'IP'], [/twenty nine/g, '29'], [/S D-WAN/g, 'SD-WAN'], [/S NAT/g, 'SNAT'], [/R F C nineteen eighteen/g, 'RFC 1918'], [/N V As/g, 'NVAs'], [/N V A/g, 'NVA'], [/B G P/g, 'BGP'], [/D NAT/g, 'DNAT'], [/six hundred/g, '600'], [/ninety percent/g, '90%'], [/site-to-site V P N/g, 'site-to-site VPN'], [/V P N/g, 'VPN']];
+  const CAPFIX = [[/R F C eighty forty/g, 'RFC 8040'], [/U A D P three point oh/g, 'UADP 3.0'], [/ninety-three hundred/g, '9300'], [/ninety-two hundred C X/g, '9200CX'], [/g N M I/g, 'gNMI'], [/I O S X E/g, 'IOS XE'], [/H T T P S/g, 'HTTPS'], [/H T T P/g, 'HTTP'], [/A A A/g, 'AAA'], [/S D M/g, 'SDM'], [/T C A M/g, 'TCAM'], [/S S H/g, 'SSH'], [/J S O N/g, 'JSON'], [/December fourth/g, 'December 4'], [/[Tt]wo hundred/g, '200'], [/two oh four/g, '204'], [/two oh one/g, '201'], [/pie A T S/g, 'pyATS'], [/slash restconf slash data/g, '/restconf/data'], [/application yang-data plus JSON/g, 'application/yang-data+json'], [/I O x/g, 'IOx'], [/A P Is/g, 'APIs'], [/A P I/g, 'API'], [/REST-conf/g, 'RESTCONF'], [/NET-conf/g, 'NETCONF'], [/jay-son/g, 'JSON'], [/eighty forty/g, '8040'], [/N C C/g, 'NCC'], [/H A V P N/g, 'HA VPN'], [/N G F W/g, 'NGFW'], [/two seventy five/g, '275'], [/ten, twenty, and 275/g, '10, 20, and 275'], [/December tenth/g, 'December 10'], [/Z P A/g, 'ZPA'], [/S A M L/g, 'SAML'], [/S C I M/g, 'SCIM'], [/A C L/g, 'ACL'], [/N A T/g, 'NAT'], [/NIST S P eight hundred dash two oh seven/g, 'NIST SP 800-207'], [/two milliseconds/g, '2 ms'], [/twenty checks/g, '20 checks'], [/six thousand/g, '6,000'], [/I K E version two/g, 'IKEv2'], [/I P sec/g, 'IPsec'], [/twenty six point two point one/g, '26.2.1'], [/twenty six point two/g, '26.2'], [/S D-WAN/g, 'SD-WAN'], [/O M P/g, 'OMP'], [/B F D/g, 'BFD'], [/V R F/g, 'VRF'], [/T LOC/g, 'TLOC'], [/A E S/g, 'AES'], [/D T L S/g, 'DTLS'], [/T L S one point three/g, 'TLS 1.3'], [/T L S/g, 'TLS'], [/U D P/g, 'UDP'], [/P Q C/g, 'PQC'], [/P P K/g, 'PPK'], [/M L KEM seven sixty eight/g, 'ML-KEM-768'], [/M L KEM ten twenty four/g, 'ML-KEM-1024'], [/M L KEM/g, 'ML-KEM'], [/twelve three four six to twelve four four five/g, '12346-12445'], [/forty five hundred/g, '4500'], [/two fifty one/g, '251'], [/two fifty three/g, '253'], [/twelve hours/g, '12 hours'], [/twenty-four hour/g, '24-hour'], [/eight thousand series/g, '8000 Series'], [/Catalyst eight thousand/g, 'Catalyst 8000'], [/I S R one thousand/g, 'ISR 1000'], [/C L I/g, 'CLI'], [/M P B G P E V P N/g, 'MP-BGP EVPN'], [/nine point one/g, '9.1'], [/twenty twenty six/g, '2026'], [/slash thirty two/g, '/32'], [/forty seven eighty nine/g, '4789'], [/twenty four bit/g, '24-bit'], [/sixteen million/g, '16 million'], [/fifty bytes/g, '50 bytes'], [/eight byte/g, '8-byte'], [/one to one/g, '1:1'], [/layer three VNI/g, 'Layer 3 VNI'], [/type five/g, 'Type 5'], [/five minutes/g, '5 minutes'], [/five minute/g, '5-minute'], [/Get S S E Connect Routes/g, 'GetSseConnectRoutes'], [/S S E/g, 'SSE'], [/A W S/g, 'AWS'], [/V P C/g, 'VPC'], [/I P v four/g, 'IPv4'], [/I P v six/g, 'IPv6'], [/I P/g, 'IP'], [/twenty nine/g, '29'], [/S D-WAN/g, 'SD-WAN'], [/S NAT/g, 'SNAT'], [/R F C nineteen eighteen/g, 'RFC 1918'], [/N V As/g, 'NVAs'], [/N V A/g, 'NVA'], [/B G P/g, 'BGP'], [/D NAT/g, 'DNAT'], [/six hundred/g, '600'], [/ninety percent/g, '90%'], [/site-to-site V P N/g, 'site-to-site VPN'], [/V P N/g, 'VPN']];
   const capText = t => CAPFIX.reduce((x, [r, v]) => x.replace(r, v), t);
   const cs = window.NOHUD ? null : S.find(x => lt >= x.t - .05 && lt < x.t + x.dur + .25);
   if (cs) { ctx.save(); ctx.font = '600 28px M'; const lines = wrap(capText(cs.text), PORT ? 620 : 980); const lh = 40, bh = lines.length * lh + 22, y0 = PORT ? LH * .64 : LH - 40 - bh;
