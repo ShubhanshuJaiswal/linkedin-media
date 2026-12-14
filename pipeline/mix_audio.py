@@ -43,7 +43,7 @@ for j, s in enumerate(D['scenes']):
     if v == 'checklist':
         for i in range(len(s['params']['items'])): put(P[i % len(P)], S[min(len(S)-1, i+1)]['t'] - .2 + .25, -20); n += 1
     if v == 'loop':
-        for i in range(3): put(P[i % len(P)], S[i+2]['t'] - .2, -20); n += 1
+        for i in range(3): put(P[i % len(P)], S[min(i+2, len(S)-1)]['t'] - .2, -20); n += 1
     if v == 'symptoms':
         items = s['params']['items']; t0, t1 = S[1]['t'], S[3]['t'] + S[3]['dur']
         for i in range(len(items)): put(T[i % len(T)], t0 + (t1 - t0) * i / (len(items) - 1) - .3 + .15, -24); n += 1

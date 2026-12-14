@@ -109,6 +109,9 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    client, idp, pep plus all sse kinds; see examples/script_zt.py).
    `aci` (Cisco ACI policy view: VRF zone, EPGs, VMs, L3Out external EPG; ESGs as zones that fade in with zone `"at": sentence`;
    kinds epg, vm, extepg, apic plus all sse kinds; zone `lx`/`ly` move its label, `fill` sets opacity; see examples/script_aci.py).
+   `mcloud` (cloud-to-cloud private interconnect: VPCs, VGW / TGW / Cloud WAN CNE hubs, DX gateway attach point, managed interconnect,
+   other cloud's router; physical view with links in facilities and `down` for maintenance; kinds dxgw, ic, csp, lnk, cne plus all sse kinds;
+   see examples/script_mcloud.py). The `loop` visual needs short items (~12 characters) or the side labels clip.
    Open-loop style (owner's house style since 2026-12-10; skill open-loop-reels): per scene, `q=[[sentence, x, y]]` pops a red "?"
    with a loop arc at HUD pixel x,y (1280x720) where a question opens; `mech=[sentence, "NAME", seconds]` shows the big named-mechanism
    card (waits for the hook headline in scene 0; keep it short so it doesn't hide the "?" pop); `kw=[word per sentence]` highlights
