@@ -111,7 +111,9 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    kinds epg, vm, extepg, apic plus all sse kinds; zone `lx`/`ly` move its label, `fill` sets opacity; see examples/script_aci.py).
    `mcloud` (cloud-to-cloud private interconnect: VPCs, VGW / TGW / Cloud WAN CNE hubs, DX gateway attach point, managed interconnect,
    other cloud's router; physical view with links in facilities and `down` for maintenance; kinds dxgw, ic, csp, lnk, cne plus all sse kinds;
-   see examples/script_mcloud.py). The `loop` visual needs short items (~12 characters) or the side labels clip.
+   see examples/script_mcloud.py).
+   `nsxvpc` (VCF 9.1 NSX VPC networking: physical VLAN gateway, Distributed VLAN connection (DLC), Distributed Transit Gateway, VPC Gateway,
+   VMs on the legacy VLAN port group vs in the VPC subnet; kinds pgw, dlc, dtgw, vpcgw, dvm, ovm plus all sse kinds; see examples/script_nsxvpc.py). The `loop` visual needs short items (~12 characters) or the side labels clip.
    Open-loop style (owner's house style since 2026-12-10; skill open-loop-reels): per scene, `q=[[sentence, x, y]]` pops a red "?"
    with a loop arc at HUD pixel x,y (1280x720) where a question opens; `mech=[sentence, "NAME", seconds]` shows the big named-mechanism
    card (waits for the hook headline in scene 0; keep it short so it doesn't hide the "?" pop); `kw=[word per sentence]` highlights
