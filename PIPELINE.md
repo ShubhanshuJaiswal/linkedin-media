@@ -116,6 +116,9 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    VMs on the legacy VLAN port group vs in the VPC subnet; kinds pgw, dlc, dtgw, vpcgw, dvm, ovm plus all sse kinds; see examples/script_nsxvpc.py). The `loop` visual needs short items (~12 characters) or the side labels clip.
    `rmap` (route-map / route-policy rule panel, HUD-only: routes-in cards -> one rule with MATCH / ACTION / NEXT STEP -> routes-out cards;
    input cards marked 'drop' get a red strike; `at:{inp, rule, out}` sentences; set bullets=[] on these scenes; see examples/script_rmap.py).
+   `ztb` (Zero Trust Branch / agentless device segmentation: branch VLAN endpoints, core switch on a trunk to the branch gateway appliance, Zero Trust
+   Exchange; kinds dev, csw, ztgw plus all sse kinds; all sse-based builders also take `marks:[{x,y,text,color,at}]` pills such as BLOCKED or /32;
+   see examples/script_ztb.py).
    Open-loop style (owner's house style since 2026-12-10; skill open-loop-reels): per scene, `q=[[sentence, x, y]]` pops a red "?"
    with a loop arc at HUD pixel x,y (1280x720) where a question opens; `mech=[sentence, "NAME", seconds]` shows the big named-mechanism
    card (waits for the hook headline in scene 0; keep it short so it doesn't hide the "?" pop); `kw=[word per sentence]` highlights
