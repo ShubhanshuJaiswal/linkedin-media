@@ -121,6 +121,9 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    see examples/script_ztb.py).
    `evpn` (campus BGP EVPN VXLAN fabric: access leaves, anchor group at aggregation, endpoints in one stretched subnet; kinds leaf, anchor, host
    plus all sse kinds; leaf-to-leaf arcs via [x,y] waypoints, marks for RT-2 / RT-5 / slice pills; marks take `s` for a smaller pill; see examples/script_evpn.py).
+   `sla` (SD-WAN application-aware routing, HUD-only: `cls:{name, th:[[metric, limit]]}` + `rows:[{name, at, cells:['ok'|'bad'..], verdict, color}]`
+   checks paths against one SLA class (OK / OVER only, no invented measurements); `win:[{label, n, unit, total, color, at, speed}]` draws poll windows
+   filling up (e.g. 6 x 10 min vs 6 x 10 s), `gap` sets row spacing; set bullets=[] on these scenes; see examples/script_eaar.py).
    Open-loop style (owner's house style since 2026-12-10; skill open-loop-reels): per scene, `q=[[sentence, x, y]]` pops a red "?"
    with a loop arc at HUD pixel x,y (1280x720) where a question opens; `mech=[sentence, "NAME", seconds]` shows the big named-mechanism
    card (waits for the hook headline in scene 0; keep it short so it doesn't hide the "?" pop); `kw=[word per sentence]` highlights
