@@ -124,6 +124,8 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    `sla` (SD-WAN application-aware routing, HUD-only: `cls:{name, th:[[metric, limit]]}` + `rows:[{name, at, cells:['ok'|'bad'..], verdict, color}]`
    checks paths against one SLA class (OK / OVER only, no invented measurements); `win:[{label, n, unit, total, color, at, speed}]` draws poll windows
    filling up (e.g. 6 x 10 min vs 6 x 10 s), `gap` sets row spacing; set bullets=[] on these scenes; see examples/script_eaar.py).
+   `psci` (GCP Private Service Connect interface / managed service egress: producer VPC with multi-NIC producer VM, network attachment
+   subnet in the consumer VPC, consumer subnets / on-prem reach, Cloud DNS private zone; kinds pvm, natt, dnsz plus all sse kinds; see examples/script_psci.py).
    Open-loop style (owner's house style since 2026-12-10; skill open-loop-reels): per scene, `q=[[sentence, x, y]]` pops a red "?"
    with a loop arc at HUD pixel x,y (1280x720) where a question opens; `mech=[sentence, "NAME", seconds]` shows the big named-mechanism
    card (waits for the hook headline in scene 0; keep it short so it doesn't hide the "?" pop); `kw=[word per sentence]` highlights
