@@ -9,35 +9,84 @@
     "postId": "8095184534829822127",
     "url": "https://network-enthusiast.blogspot.com/2026/12/vcf-91-evpn-vxlan-interop-nsx-routes.html",
     "status": "LIVE",
-    "publishAt": "2026-12-07T15:18:00+01:00",
-    "redate": true
+    "publishAt": "2026-12-07T15:18:00+01:00"
   },
   "2026-12-08-aws-sse-connect.json": {
     "postId": "4314782254716255036",
     "url": "https://network-enthusiast.blogspot.com/2026/12/amazon-vpc-sse-connect-put-your-sse.html",
     "status": "LIVE",
-    "publishAt": "2026-12-08T08:00:00+01:00",
-    "redate": true
+    "publishAt": "2026-12-08T08:00:00+01:00"
   },
   "2026-12-09-azure-vwan-routing-intent.json": {
     "postId": "8352339529115767691",
     "url": "https://network-enthusiast.blogspot.com/2026/12/azure-virtual-wan-routing-intent.html",
     "status": "LIVE",
-    "publishAt": "2026-12-09T08:00:00+01:00",
-    "redate": true
+    "publishAt": "2026-12-09T08:00:00+01:00"
   },
   "2026-12-10-sdwan-resilient-data-plane.json": {
     "postId": "1904467802002675242",
     "url": "https://network-enthusiast.blogspot.com/2026/12/cisco-sd-wan-262-what-happens-when-your.html",
     "status": "LIVE",
-    "publishAt": "2026-12-10T08:00:00+01:00",
-    "redate": true
+    "publishAt": "2026-12-10T08:00:00+01:00"
   },
   "2026-12-11-zpa-inside-out.json": {
     "postId": "276780780317067451",
     "url": "https://network-enthusiast.blogspot.com/2026/12/zscaler-zpa-private-app-access-with.html",
     "status": "LIVE",
-    "publishAt": "2026-12-11T08:00:00+01:00",
-    "redate": true
+    "publishAt": "2026-12-11T08:00:00+01:00"
+  },
+  "2026-12-12-gcp-ncc-route-exchange.json": {
+    "postId": "8220199110472243759",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/google-cloud-ncc-reach-every-vpc-from.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-12T08:30:00+01:00"
+  },
+  "2026-12-13-devnet-cat9300-loop.json": {
+    "postId": "5053393742420849610",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/your-virtual-lab-said-ok-will-real.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-13T08:00:00+01:00"
+  },
+  "2026-12-14-aci-esg-migration.json": {
+    "postId": "2172234003700121271",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/cisco-aci-epg-to-esg-microsegment-live.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-14T08:00:00+01:00"
+  },
+  "2026-12-15-aws-interconnect-multicloud.json": {
+    "postId": "7345882091777485388",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/aws-interconnect-multicloud-private.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-15T08:00:00+01:00"
+  },
+  "2026-12-16-nsx-vlan-extension.json": {
+    "postId": "1752875902624111386",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/vcf-91-vlan-extension-move-workloads.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-16T08:00:00+01:00"
+  },
+  "2026-12-17-azure-rs-route-maps.json": {
+    "postId": "3376037024431614635",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/azure-route-server-route-maps-stop.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-17T08:00:00+01:00"
+  },
+  "2026-12-18-ztb-device-segmentation.json": {
+    "postId": "5015814725118956418",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/zero-trust-branch-stop-one-hacked.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-18T08:00:00+01:00"
+  },
+  "2026-12-19-campus-evpn-slicing.json": {
+    "postId": "4956591305378396709",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/evpn-subnet-slicing-why-your-smallest.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-19T09:00:00+01:00"
+  },
+  "2026-12-20-sdwan-eaar.json": {
+    "postId": "3775528393113542418",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/cisco-sd-wan-enhanced-aar-leave-dying.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-20T08:00:00+01:00"
   }
 }
