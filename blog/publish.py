@@ -44,7 +44,7 @@ def main():
             continue
         post = json.loads(p.read_text(encoding="utf-8"))
         when = datetime.fromisoformat(post["publishAt"])
-        if when < now - timedelta(days=MAX_AGE_DAYS):
+        if when < now - timedelta(days=MAX_AGE_DAYS) and not post.get("backfill"):
             ledger[p.name] = {"status": "skipped (older than 7 days)"}
             continue
         pending.append((p, post, when))

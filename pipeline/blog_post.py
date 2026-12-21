@@ -54,7 +54,7 @@ def to_html(text):
         toks = line.split()
         if toks and all(t.startswith("#") for t in toks):
             flush(); labels += [label_from_tag(t) for t in toks]; continue
-        if line.startswith(("• ", "- ", "· ")):
+        if line.startswith(("• ", "- ", "· ", "→ ")):
             bullets.append(html.escape(plain(line[2:].strip()))); continue
         flush()
         if is_heading(line):
@@ -76,6 +76,7 @@ def main():
     ap.add_argument("--image", required=True)
     ap.add_argument("--alt", default="")
     ap.add_argument("--time", default="08:00", help="Amsterdam publish time HH:MM")
+    ap.add_argument("--backfill", action="store_true", help="past article: publish even if older than 7 days")
     a = ap.parse_args()
 
     if len(a.title) > 100:
@@ -104,7 +105,7 @@ def main():
     publish_at = datetime(y, mo, d, hh, mm, tzinfo=ZoneInfo("Europe/Amsterdam")).isoformat()
 
     post = {"date": a.date, "slug": a.slug, "title": plain(a.title), "labels": labels[:8],
-            "publishAt": publish_at, "image": f"blog/images/{name}.jpg", "content": content}
+            "publishAt": publish_at, "backfill": a.backfill, "image": f"blog/images/{name}.jpg", "content": content}
     post_path.write_text(json.dumps(post, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {post_path.relative_to(REPO)} and {img_path.relative_to(REPO)}; publishAt {publish_at}; labels {post['labels']}")
 

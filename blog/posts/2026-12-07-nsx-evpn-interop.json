@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-07",
+  "slug": "nsx-evpn-interop",
+  "title": "VCF 9.1 EVPN-VXLAN Interop: NSX Routes Into the Fabric Without Edge Nodes",
+  "labels": [
+    "Data Center",
+    "VXLAN",
+    "EVPN",
+    "VMware NSX",
+    "Network Engineering"
+  ],
+  "publishAt": "2026-12-07T15:18:00+01:00",
+  "backfill": true,
+  "image": "blog/images/2026-12-07-nsx-evpn-interop.jpg",
+  "content": "<div class=\"separator\" style=\"text-align:center;\"><img src=\"https://raw.githubusercontent.com/ShubhanshuJaiswal/linkedin-media/main/blog/images/2026-12-07-nsx-evpn-interop.jpg\" alt=\"Before and after diagram: traffic from ESXi hosts detouring through the NSX edge, versus VCF 9.1 sending VXLAN straight into the EVPN fabric\" style=\"max-width:100%;height:auto;\" /></div>\n<p>For a decade, most data centers have run two networks on the same cables.</p>\n<p>NSX builds a Geneve overlay between hypervisors. The physical fabric runs its own overlay: VXLAN, with BGP EVPN as the control plane. They meet in one place: the NSX edge cluster.</p>\n<p>That meeting point has a cost:</p>\n<ul>\n  <li>Servers that exist only to run edge nodes</li>\n  <li>A central choke point for all north-south traffic</li>\n  <li>VLANs and VRFs stitched by hand for every new tenant</li>\n  <li>Two teams each owning half of the packet path</li>\n</ul>\n<p>VCF 9.1 changes the model.</p>\n<h2>How it works</h2>\n<ul>\n  <li>The VCF Route Controller peers with the fabric&#x27;s EVPN gateway over standard MP-BGP EVPN. No proprietary glue.</li>\n  <li>VCF advertises a /32 per workload as an EVPN Type 5 route, with the ESXi host TEP as the location. The fabric knows exactly which host each workload sits on.</li>\n  <li>The fabric advertises subnets, or just a default route per VRF, back to VCF.</li>\n  <li>Each VCF Transit Gateway maps 1:1 to a fabric L3VNI. A VCF tenant and a fabric VRF become the same thing.</li>\n  <li>Data plane: the ESXi TEP sends VXLAN straight to the fabric. Edge nodes drop out of the distributed data path.</li>\n</ul>\n<p>VMware announced this with Arista in May 2026, and Cisco documents the same model for Nexus One fabrics.</p>\n<h2>Before you design it, check four things</h2>\n<p>1. MTU end to end. VXLAN adds about 50 bytes, from every ESXi TEP to every gateway and leaf.</p>\n<p>2. Host-route scale. A /32 per workload adds up fast. Decide where you summarize.</p>\n<p>3. One VRF ↔ L3VNI numbering plan, shared by the virtualization and network teams.</p>\n<p>4. The support matrix. Confirm exact versions and platforms before you commit to a design.</p>\n<p>The virtual network stops being an island behind an edge and becomes another set of endpoints on your EVPN fabric.</p>\n<p>Would you take the edge out of your north-south path, or keep it for services like NAT and load balancing?</p>\n<p><strong>Sources:</strong> VMware VCF blog on EVPN interop with Arista (May 2026), Cisco blog on Nexus One + VCF (Sep 2026), RFC 7348 / 7432 / 8365.</p>"
+}
