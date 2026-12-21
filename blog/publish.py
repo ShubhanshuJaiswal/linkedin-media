@@ -6,7 +6,7 @@ Needs repository secrets BLOGGER_CLIENT_ID, BLOGGER_CLIENT_SECRET, BLOGGER_REFRE
 time (Blogger schedules it if that time is in the future). Done posts are recorded in
 blog/published.json so nothing is posted twice. Standard library only.
 """
-import json, os, sys, time, urllib.parse, urllib.request, urllib.error
+import html, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -16,6 +16,51 @@ API = "https://www.googleapis.com/blogger/v3"
 BLOG_URL = os.environ.get("BLOG_URL", "https://network-enthusiast.blogspot.com/")
 MAX_AGE_DAYS = 7
 PAUSE_S = 30  # older unpublished posts are skipped, not flooded onto the blog
+SEO_VERSION = 1  # bump to re-apply enrich() to every published post once
+RAW = "https://raw.githubusercontent.com/ShubhanshuJaiswal/linkedin-media/main/"
+AUTHOR = "Shubhanshu Jaiswal"
+
+
+def first_paragraph(content):
+    m = re.search(r"<p>(.*?)</p>", content, re.S)
+    t = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else ""
+    return t if len(t) <= 160 else t[:157].rsplit(" ", 1)[0] + "..."
+
+
+def enrich(name, post, ledger):
+    """Content as published: article + FAQ + 'Keep reading' links + JSON-LD (BlogPosting, FAQPage)."""
+    body = post["content"]
+    faq = post.get("faq", [])
+    if faq:
+        body += "\n<h2>Frequently asked questions</h2>\n" + "\n".join(
+            f"<h3>{html.escape(f['q'])}</h3>\n<p>{html.escape(f['a'])}</p>" for f in faq)
+    labels = set(post.get("labels", []))
+    earlier = []
+    for other, rec in ledger.items():
+        if other == name or not rec.get("url") or other > name:
+            continue
+        try:
+            op = json.loads((HERE / "posts" / other).read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            continue
+        earlier.append((len(labels & set(op.get("labels", []))), other, op["title"], rec["url"]))
+    earlier.sort(reverse=True)
+    if earlier:
+        body += "\n<h2>Keep reading</h2>\n<ul>\n" + "\n".join(
+            f'  <li><a href="{u}">{html.escape(t)}</a></li>' for _, _, t, u in earlier[:3]) + "\n</ul>"
+    seo = post.get("seo", {})
+    article = {"@type": "BlogPosting", "headline": post["title"][:110], "datePublished": post["publishAt"],
+               "description": seo.get("description") or first_paragraph(post["content"]),
+               "author": {"@type": "Person", "name": AUTHOR}, "inLanguage": "en",
+               "keywords": ", ".join([seo.get("keyword", "")] + seo.get("keywords", []) + post.get("labels", [])).strip(", ")}
+    if post.get("image"):
+        article["image"] = RAW + post["image"]
+    graph = [article]
+    if faq:
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faq]})
+    data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
+    return body + '\n<script type="application/ld+json">' + data + "</script>"
 
 
 class ApiError(Exception):
@@ -39,6 +84,30 @@ def call(method, url, token=None, body=None, form=None):
         raise ApiError(e.code, f"{method} {url.split('?')[0]} -> HTTP {e.code}: {e.read().decode()[:500]}")
 
 
+def refresh_seo(bid, token, ledger):
+    """Apply enrich() once to posts published before it existed (or before SEO_VERSION changed)."""
+    todo = [(n, r) for n, r in sorted(ledger.items())
+            if r.get("postId") and r.get("status") in ("LIVE", "SCHEDULED") and r.get("seo", 0) < SEO_VERSION]
+    for i, (name, rec) in enumerate(todo):
+        try:
+            post = json.loads((HERE / "posts" / name).read_text(encoding="utf-8"))
+        except FileNotFoundError:
+            continue
+        if i:
+            time.sleep(5)
+        try:
+            call("PATCH", f"{API}/blogs/{bid}/posts/{rec['postId']}", token,
+                 body={"content": enrich(name, post, ledger), "labels": post.get("labels", [])})
+        except ApiError as e:
+            print(f"::warning::{name}: SEO update failed, will retry next run: {e}")
+            if e.code == 429:
+                break
+            continue
+        rec["seo"] = SEO_VERSION
+        LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+        print(f"{name}: SEO update applied")
+
+
 def main():
     cid, secret, refresh = (os.environ.get(k, "") for k in
                             ("BLOGGER_CLIENT_ID", "BLOGGER_CLIENT_SECRET", "BLOGGER_REFRESH_TOKEN"))
@@ -55,7 +124,9 @@ def main():
             continue
         pending.append((p, post, when))
 
-    if not pending:
+    needs_seo = any(r.get("postId") and r.get("status") in ("LIVE", "SCHEDULED")
+                    and r.get("seo", 0) < SEO_VERSION for r in ledger.values())
+    if not pending and not needs_seo:
         print("Nothing to publish.")
     elif not (cid and secret and refresh):
         print("::warning::Blogger secrets are not set yet; posts stay queued: "
@@ -81,9 +152,12 @@ def main():
             if i:
                 time.sleep(PAUSE_S)  # Blogger rate-limits bursts of new posts
             try:
+                # Blogger builds the URL from the title at publish time: publish under the short
+                # keyword phrase (clean, keyword-rich URL), then set the real title.
+                url_title = post.get("seo", {}).get("url_slug") or post.get("seo", {}).get("keyword") or post["title"]
                 draft = call("POST", f"{API}/blogs/{bid}/posts/?isDraft=true", token, body={
-                "kind": "blogger#post", "title": post["title"],
-                "content": post["content"], "labels": post.get("labels", [])})
+                "kind": "blogger#post", "title": url_title,
+                "content": enrich(p.name, post, ledger), "labels": post.get("labels", [])})
             except ApiError as e:
                 failed = e; break
             q = ""
@@ -97,10 +171,18 @@ def main():
                 ledger[p.name] = {"postId": draft["id"], "status": "DRAFT (publish failed)", "publishAt": post["publishAt"]}
                 LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
                 failed = e; break
+            if url_title != post["title"]:
+                try:
+                    call("PATCH", f"{API}/blogs/{bid}/posts/{done['id']}", token, body={"title": post["title"]})
+                except ApiError as e:
+                    print(f"::warning::{p.name}: published, but the title is still '{url_title}': {e}")
             ledger[p.name] = {"postId": done.get("id"), "url": done.get("url"),
-                              "status": done.get("status"), "publishAt": post["publishAt"]}
+                              "status": done.get("status"), "publishAt": post["publishAt"], "seo": SEO_VERSION}
             LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
             print(f"{p.name}: {done.get('status')} {done.get('url')}")
+
+        if not failed:
+            refresh_seo(bid, token, ledger)
 
         if failed:
             LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")

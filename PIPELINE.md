@@ -153,10 +153,15 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
 ## Blogger cross-post (owner, 2026-12-21)
 The same blog article also goes to https://network-enthusiast.blogspot.com/ at the same 08:00 time. Before the commit in Publish step 1:
 1. Save the final blog text (exactly what goes to LinkedIn, hashtag line last) to `/home/claude/work/blog.txt`.
-2. Write a blog title: the topic and the stake in plain words, 50-70 characters, no emoji, no hashtags
-   (e.g. "GCP Private Service Connect Interfaces: Fence Managed Service Egress to One Subnet").
+2. Blog SEO (owner, 2026-12-21; see "Blog SEO" below): pick the primary keyword and 2-4 secondary keywords from
+   `blog/KEYWORDS.md`, write the title, a 140-160 character search description, a short URL phrase and 3-4 FAQ pairs
+   in /home/claude/work/faq.txt ("Q: ..." line, "A: ..." line, blank line between pairs).
+   Title: the topic and the stake in plain words, 50-70 characters, no emoji, no hashtags, STARTING WITH THE PRIMARY KEYWORD
+   as people search it (e.g. "Private Service Connect Interfaces: Fence Managed Service Egress to One Subnet").
 3. From the repo root: `python3 pipeline/blog_post.py --text /home/claude/work/blog.txt --date <posting-date> --slug <slug>
-   --title "<title>" --image final/blog_image.jpg --alt "<the Buffer image alt text>"` (use `--time` if the LinkedIn blog slot moved).
+   --title "<title>" --image final/blog_image.jpg --alt "<the Buffer image alt text>" --keyword "<primary>"
+   --keywords "<secondary 1>, <secondary 2>" --description "<140-160 chars>" --url-slug "<primary keyword + 1-3 words>"
+   --faq /home/claude/work/faq.txt` (use `--time` if the LinkedIn blog slot moved).
    It writes `blog/posts/<date>-<slug>.json` and `blog/images/<date>-<slug>.jpg`. Open the JSON and check the HTML
    (headings, bullets, Sources line, labels from the hashtags).
 4. Commit them with the rest. `blog/` is permanent: never `git rm` anything under it in the 4-day cleanup.
@@ -165,3 +170,20 @@ The same blog article also goes to https://network-enthusiast.blogspot.com/ at t
    `git pull` and read `blog/published.json` for the post's status (SCHEDULED/LIVE). If the run warns that the Blogger
    secrets are not set, or fails, report it in the summary (setup steps: blog/README.md); the post stays queued and goes
    out on a later run.
+
+## Blog SEO (owner, 2026-12-21)
+Goal: the Network Enthusiast posts get found on Google by engineers searching for the technology.
+- **Keywords**: `blog/KEYWORDS.md` has real monthly search volumes for the topic domains. Pick the primary keyword that
+  matches the post and has the most searches (prefer the short form people type: "ZTNA", "PrivateLink", "ExpressRoute",
+  "Cisco SD-WAN", "Cisco ACI"). If the topic is not in the file, use the term the vendor docs use in their titles.
+- **Title** starts with the primary keyword; 50-70 characters; states the stake.
+- **The LinkedIn text stays exactly as posted** (it is the article body). The SEO extras live around it: the title,
+  `--description`, `--url-slug`, `--keywords` and the FAQ. The primary keyword should appear naturally in the first
+  sentence of the article and in one heading; write the LinkedIn text that way from the start, never stuff keywords.
+- **FAQ**: 3-4 questions an engineer would type into Google about this topic ("Does ZPA need inbound firewall ports?"),
+  each answered in 1-3 factual sentences from today's sources (same accuracy rules as the post).
+- **Automatic at publish time** (blog/publish.py): the post is published under the `--url-slug` phrase so its URL is short
+  and keyword-rich, then given its real title; the FAQ section, a "Keep reading" list of up to 3 earlier posts (most shared
+  labels first) and BlogPosting + FAQPage structured data (JSON-LD) are added. Older posts were updated once the same way
+  (`SEO_VERSION` in publish.py; bump it to re-apply changes to every post).
+

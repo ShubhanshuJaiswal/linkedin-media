@@ -3,13 +3,16 @@
 
 Usage (from the repo root):
   python3 pipeline/blog_post.py --text posts.md --date 2026-12-22 --slug aws-sse-connect \
-      --title "How AWS ... " --image final/blog_image.jpg [--alt "..."]
+      --title "How AWS ... " --image final/blog_image.jpg [--alt "..."] \
+      [--keyword "aws privatelink" --keywords "a, b, c" --description "..." --url-slug "..." --faq faq.txt]
 
 --text may be the whole posts file (the =====BLOG===== ... =====END===== section is used)
 or a file holding only the blog text. Writes:
   blog/images/<date>-<slug>.jpg   (permanent; never deleted by the 4-day media cleanup)
   blog/posts/<date>-<slug>.json   (title, labels, html, publishAt 08:00 Amsterdam)
-The GitHub Action .github/workflows/blogger.yml publishes it to Blogger.
+The GitHub Action .github/workflows/blogger.yml publishes it to Blogger, adding the FAQ section,
+"Keep reading" links and structured data at publish time (see blog/publish.py and PIPELINE.md "Blog SEO").
+--faq is a text file of blocks "Q: question" / "A: answer" (one line each), separated by blank lines.
 """
 import argparse, html, json, re, shutil, sys, unicodedata
 from datetime import datetime
@@ -77,6 +80,11 @@ def main():
     ap.add_argument("--alt", default="")
     ap.add_argument("--time", default="08:00", help="Amsterdam publish time HH:MM")
     ap.add_argument("--backfill", action="store_true", help="past article: publish even if older than 7 days")
+    ap.add_argument("--keyword", default="", help="primary search phrase (see blog/KEYWORDS.md)")
+    ap.add_argument("--keywords", default="", help="comma-separated secondary phrases")
+    ap.add_argument("--description", default="", help="140-160 character search description")
+    ap.add_argument("--url-slug", default="", help="short phrase the Blogger URL is built from")
+    ap.add_argument("--faq", default="", help="file of Q:/A: pairs")
     a = ap.parse_args()
 
     if len(a.title) > 100:
@@ -104,10 +112,29 @@ def main():
     y, mo, d = map(int, a.date.split("-"))
     publish_at = datetime(y, mo, d, hh, mm, tzinfo=ZoneInfo("Europe/Amsterdam")).isoformat()
 
+    faq = []
+    if a.faq:
+        q = None
+        for line in Path(a.faq).read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line.startswith("Q:"):
+                q = plain(line[2:].strip())
+            elif line.startswith("A:") and q:
+                faq.append({"q": q, "a": plain(line[2:].strip())}); q = None
+    if a.description and not 70 <= len(a.description) <= 170:
+        sys.exit("description should be 140-160 characters")
+    seo = {k: v for k, v in {"keyword": a.keyword.strip(),
+                             "keywords": [k.strip() for k in a.keywords.split(",") if k.strip()],
+                             "description": a.description.strip(), "url_slug": a.url_slug.strip()}.items() if v}
+
     post = {"date": a.date, "slug": a.slug, "title": plain(a.title), "labels": labels[:8],
             "publishAt": publish_at, "backfill": a.backfill, "image": f"blog/images/{name}.jpg", "content": content}
+    if seo:
+        post["seo"] = seo
+    if faq:
+        post["faq"] = faq
     post_path.write_text(json.dumps(post, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {post_path.relative_to(REPO)} and {img_path.relative_to(REPO)}; publishAt {publish_at}; labels {post['labels']}")
+    print(f"wrote {post_path.relative_to(REPO)} and {img_path.relative_to(REPO)}; publishAt {publish_at}; labels {post['labels']}; seo {seo or '-'}; faq {len(faq)}")
 
 
 if __name__ == "__main__":

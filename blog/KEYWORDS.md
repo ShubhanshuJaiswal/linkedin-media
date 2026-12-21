@@ -1,0 +1,120 @@
+# Blog keyword map (Network Enthusiast)
+
+Average monthly Google searches, worldwide, English, Dec 2025-Nov 2026 (Google Keyword Planner via Uplika, 2026-12-21).
+Google rounds these into buckets. Use them to choose the words people actually search, e.g. "ZTNA" (22,200) rather than
+"zero trust network access" (2,400), "AWS PrivateLink" (8,100), "Cisco SD-WAN" (4,400). Vendor names of competitors
+(Fortinet, Palo Alto, Netskope...) are listed only for context: use them only when the post is about them.
+
+## Cisco SD-WAN
+| Keyword | Searches/month |
+|---|---|
+| cisco sd-wan | 4,400 |
+| cisco sdwan | 1,900 |
+| viptela | 1,300 |
+| sdwan cisco | 1,000 |
+| cisco viptela | 720 |
+| meraki sd wan | 720 |
+| viptela sd wan | 480 |
+| cisco meraki sd wan | 390 |
+| cisco sd wan router | 210 |
+
+## Cisco ACI / data center
+| Keyword | Searches/month |
+|---|---|
+| cisco aci | 8,100 |
+| microsegmentation | 3,600 |
+| evpn vxlan | 1,900 |
+| cisco apic | 1,600 |
+| network microsegmentation | 480 |
+| n9k c9332c | 320 |
+
+## VMware NSX / VCF
+| Keyword | Searches/month |
+|---|---|
+| vmware nsx | 4,400 |
+| vmware vcf | 4,400 |
+| vcf vmware | 4,400 |
+| nsx t | 2,900 |
+| vmware nsx t | 590 |
+
+## AWS
+| Keyword | Searches/month |
+|---|---|
+| aws direct connect | 12,100 |
+| aws privatelink | 8,100 |
+| aws private link | 8,100 |
+| aws transit gateway | 5,400 |
+| transit gateway | 4,400 |
+| private link aws | 1,000 |
+| aws direct connect pricing | 1,000 |
+| aws virtual private gateway | 880 |
+| aws tgw | 720 |
+| aws transit gateway pricing | 590 |
+| amazon direct connect | 390 |
+
+## Azure
+| Keyword | Searches/month |
+|---|---|
+| expressroute | 6,600 |
+| azure expressroute | 5,400 |
+| azure private link | 2,400 |
+| azure virtual wan | 1,000 |
+| azure route server | 720 |
+| azure expressroute pricing | 720 |
+| azure vwan | 590 |
+| azure virtual wan pricing | 210 |
+
+## GCP
+| Keyword | Searches/month |
+|---|---|
+| private service connect | 880 |
+| google cloud private service connect | 170 |
+| network connectivity center | 170 |
+
+## Zero Trust / ZTNA
+| Keyword | Searches/month |
+|---|---|
+| ztna | 22,200 |
+| zero trust network access | 2,400 |
+| zero trust network | 2,400 |
+| ztna meaning | 1,300 |
+| zero trust access | 720 |
+| ztna solutions | 590 |
+| ztna architecture | 170 |
+| zero trust remote access | 140 |
+| zero trust access control | 140 |
+| ztna security | 140 |
+
+## Zscaler
+| Keyword | Searches/month |
+|---|---|
+| zscaler zpa | 2,400 |
+| zpa zscaler | 2,400 |
+| zscaler private access | 1,600 |
+| zscaler zia | 1,300 |
+| zia zscaler | 590 |
+| zscaler sase | 590 |
+| zscaler ztna | 480 |
+
+## SASE / SSE
+| Keyword | Searches/month |
+|---|---|
+| sase | 74,000 |
+| sase meaning | 6,600 |
+| service edge | 6,600 |
+| secure access service edge | 1,600 |
+| security service edge | 1,300 |
+| cisco sase | 1,300 |
+| sase solutions | 1,000 |
+| sase security | 880 |
+| sase architecture | 590 |
+| sase network | 590 |
+
+## DevNet / automation
+| Keyword | Searches/month |
+|---|---|
+| pyats | 1,300 |
+| netconf yang | 720 |
+| restconf | 720 |
+
+When a topic is not covered here, pick the phrase the vendor docs and the community use most (doc titles, CLI/feature names), and prefer the short form people type ("ExpressRoute", "PrivateLink", "ZTNA").
