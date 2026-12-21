@@ -149,3 +149,19 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    `assets: [{image: {url, metadata: {altText}}}]` / `[{video: {url, metadata: {thumbnailOffset: 2500, title}}}]`; Buffer fetches it.
 3. Check each result has status "scheduled" and the asset shows a duration / dimensions. If Buffer rejects a media URL, retry once
    after 60 s (raw.githubusercontent can lag right after a push).
+
+## Blogger cross-post (owner, 2026-12-21)
+The same blog article also goes to https://network-enthusiast.blogspot.com/ at the same 08:00 time. Before the commit in Publish step 1:
+1. Save the final blog text (exactly what goes to LinkedIn, hashtag line last) to `/home/claude/work/blog.txt`.
+2. Write a blog title: the topic and the stake in plain words, 50-70 characters, no emoji, no hashtags
+   (e.g. "GCP Private Service Connect Interfaces: Fence Managed Service Egress to One Subnet").
+3. From the repo root: `python3 pipeline/blog_post.py --text /home/claude/work/blog.txt --date <posting-date> --slug <slug>
+   --title "<title>" --image final/blog_image.jpg --alt "<the Buffer image alt text>"` (use `--time` if the LinkedIn blog slot moved).
+   It writes `blog/posts/<date>-<slug>.json` and `blog/images/<date>-<slug>.jpg`. Open the JSON and check the HTML
+   (headings, bullets, Sources line, labels from the hashtags).
+4. Commit them with the rest. `blog/` is permanent: never `git rm` anything under it in the 4-day cleanup.
+5. The push starts the GitHub Action "Publish to Blogger", which schedules the post. You cannot reach Blogger from the
+   workspace; after the push, check the run with `gh run list --workflow blogger.yml --limit 1` and, once finished,
+   `git pull` and read `blog/published.json` for the post's status (SCHEDULED/LIVE). If the run warns that the Blogger
+   secrets are not set, or fails, report it in the summary (setup steps: blog/README.md); the post stays queued and goes
+   out on a later run.
