@@ -6,7 +6,7 @@ Needs repository secrets BLOGGER_CLIENT_ID, BLOGGER_CLIENT_SECRET, BLOGGER_REFRE
 time (Blogger schedules it if that time is in the future). Done posts are recorded in
 blog/published.json so nothing is posted twice. Standard library only.
 """
-import json, os, sys, urllib.parse, urllib.request, urllib.error
+import json, os, sys, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -14,7 +14,13 @@ HERE = Path(__file__).resolve().parent
 LEDGER = HERE / "published.json"
 API = "https://www.googleapis.com/blogger/v3"
 BLOG_URL = os.environ.get("BLOG_URL", "https://network-enthusiast.blogspot.com/")
-MAX_AGE_DAYS = 7  # older unpublished posts are skipped, not flooded onto the blog
+MAX_AGE_DAYS = 7
+PAUSE_S = 30  # older unpublished posts are skipped, not flooded onto the blog
+
+
+class ApiError(Exception):
+    def __init__(self, code, msg):
+        super().__init__(msg); self.code = code
 
 
 def call(method, url, token=None, body=None, form=None):
@@ -30,7 +36,7 @@ def call(method, url, token=None, body=None, form=None):
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as e:
-        raise SystemExit(f"{method} {url.split('?')[0]} -> HTTP {e.code}: {e.read().decode()[:500]}")
+        raise ApiError(e.code, f"{method} {url.split('?')[0]} -> HTTP {e.code}: {e.read().decode()[:500]}")
 
 
 def main():
@@ -61,18 +67,48 @@ def main():
             "refresh_token": refresh, "grant_type": "refresh_token"})["access_token"]
         blog = call("GET", f"{API}/blogs/byurl?url={urllib.parse.quote(BLOG_URL, safe='')}", token)
         bid = blog["id"]
-        for p, post, when in pending:
-            draft = call("POST", f"{API}/blogs/{bid}/posts/?isDraft=true", token, body={
+        for name, rec in ledger.items():  # move back-filled posts to their original date
+            if rec.get("redate") and rec.get("postId"):
+                try:
+                    call("PATCH", f"{API}/blogs/{bid}/posts/{rec['postId']}", token,
+                         body={"published": rec["publishAt"]})
+                    rec.pop("redate"); print(f"{name}: date set to {rec['publishAt']}")
+                except ApiError as e:
+                    print(f"::warning::{name}: could not set its date: {e}")
+                LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+        failed = None
+        for i, (p, post, when) in enumerate(pending):
+            if i:
+                time.sleep(PAUSE_S)  # Blogger rate-limits bursts of new posts
+            try:
+                draft = call("POST", f"{API}/blogs/{bid}/posts/?isDraft=true", token, body={
                 "kind": "blogger#post", "title": post["title"],
                 "content": post["content"], "labels": post.get("labels", [])})
+            except ApiError as e:
+                failed = e; break
             q = ""
             if when > now:
                 q = "?publishDate=" + urllib.parse.quote(when.isoformat(timespec="seconds"))
-            done = call("POST", f"{API}/blogs/{bid}/posts/{draft['id']}/publish{q}", token)
+            elif post.get("backfill"):
+                q = "?publishDate=" + urllib.parse.quote(when.isoformat(timespec="seconds"))
+            try:
+                done = call("POST", f"{API}/blogs/{bid}/posts/{draft['id']}/publish{q}", token)
+            except ApiError as e:
+                ledger[p.name] = {"postId": draft["id"], "status": "DRAFT (publish failed)", "publishAt": post["publishAt"]}
+                LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+                failed = e; break
             ledger[p.name] = {"postId": done.get("id"), "url": done.get("url"),
                               "status": done.get("status"), "publishAt": post["publishAt"]}
             LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
             print(f"{p.name}: {done.get('status')} {done.get('url')}")
+
+        if failed:
+            LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+            left = [p.name for p, _, _ in pending if p.name not in ledger]
+            kind = "rate limit" if failed.code == 429 else "error"
+            print(f"::warning::Stopped on Blogger {kind}; {len(left)} post(s) stay queued for the next run. {failed}")
+            if failed.code not in (429, 500, 502, 503):
+                LEDGER.write_text(json.dumps(ledger, indent=2) + "\n"); sys.exit(1)
 
     LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
 

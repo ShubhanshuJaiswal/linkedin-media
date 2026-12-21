@@ -31,6 +31,7 @@ jobs:
           BLOG_URL: https://network-enthusiast.blogspot.com/
         run: python3 blog/publish.py
       - name: Record what was published
+        if: always()
         run: |
           if git diff --quiet -- blog/published.json; then exit 0; fi
           git config user.name "github-actions[bot]"

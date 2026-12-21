@@ -4,5 +4,40 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/gcp-private-service-connect-interfaces.html",
     "status": "LIVE",
     "publishAt": "2026-12-21T08:00:00+01:00"
+  },
+  "2026-12-07-nsx-evpn-interop.json": {
+    "postId": "8095184534829822127",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/vcf-91-evpn-vxlan-interop-nsx-routes.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-07T15:18:00+01:00",
+    "redate": true
+  },
+  "2026-12-08-aws-sse-connect.json": {
+    "postId": "4314782254716255036",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/amazon-vpc-sse-connect-put-your-sse.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-08T08:00:00+01:00",
+    "redate": true
+  },
+  "2026-12-09-azure-vwan-routing-intent.json": {
+    "postId": "8352339529115767691",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/azure-virtual-wan-routing-intent.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-09T08:00:00+01:00",
+    "redate": true
+  },
+  "2026-12-10-sdwan-resilient-data-plane.json": {
+    "postId": "1904467802002675242",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/cisco-sd-wan-262-what-happens-when-your.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-10T08:00:00+01:00",
+    "redate": true
+  },
+  "2026-12-11-zpa-inside-out.json": {
+    "postId": "276780780317067451",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/zscaler-zpa-private-app-access-with.html",
+    "status": "LIVE",
+    "publishAt": "2026-12-11T08:00:00+01:00",
+    "redate": true
   }
 }
