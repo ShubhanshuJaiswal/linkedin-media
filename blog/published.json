@@ -103,5 +103,12 @@
     "status": "LIVE",
     "publishAt": "2026-12-20T08:00:00+01:00",
     "seo": 1
+  },
+  "2026-12-22-nsx-vpc-four-gates.json": {
+    "postId": "1312827326474458742",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/vmware-nsx-vpc-four-gates.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-22T08:00:00+01:00",
+    "seo": 1
   }
 }
