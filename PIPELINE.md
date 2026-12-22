@@ -128,6 +128,9 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    subnet in the consumer VPC, consumer subnets / on-prem reach, Cloud DNS private zone; kinds pvm, natt, dnsz plus all sse kinds; see examples/script_psci.py).
    `vpcgates` (VCF 9.1 NSX VPC "four gates": VPCs on one transit gateway, VNA, data center; kinds vna, dfwvm plus all sse / nsxvpc kinds;
    `gates:[{x,y,n,at,color,pass,shut}]` numbered gate rings that pop in, turn teal on `pass` or coral + pulse on `shut`; see examples/script_vpcgates.py).
+   `ztplan` (NIST SP 800-207 migration / Zero Trust planning: subjects column with human user, privileged admin, service account / NPE,
+   inventory feeding the policy engine (sse capsule) and policy admin, PEP, resources; kinds admin, npe, inv plus all sse / zt kinds;
+   marks pop UNKNOWN / KNOWN / REPORT ONLY pills; see examples/script_ztplan.py).
    Open-loop style (owner's house style since 2026-12-10; skill open-loop-reels): per scene, `q=[[sentence, x, y]]` pops a red "?"
    with a loop arc at HUD pixel x,y (1280x720) where a question opens; `mech=[sentence, "NAME", seconds]` shows the big named-mechanism
    card (waits for the hook headline in scene 0; keep it short so it doesn't hide the "?" pop); `kw=[word per sentence]` highlights
