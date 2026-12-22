@@ -110,5 +110,12 @@
     "status": "SCHEDULED",
     "publishAt": "2026-12-22T08:00:00+01:00",
     "seo": 1
+  },
+  "2026-12-23-zt-service-accounts.json": {
+    "postId": "831751745019991818",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/zero-trust-network-service-accounts.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-23T08:00:00+01:00",
+    "seo": 1
   }
 }
