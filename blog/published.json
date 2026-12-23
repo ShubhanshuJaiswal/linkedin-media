@@ -117,5 +117,12 @@
     "status": "SCHEDULED",
     "publishAt": "2026-12-23T08:00:00+01:00",
     "seo": 1
+  },
+  "2026-12-23-home-wifi-connected-no-internet.json": {
+    "postId": "3609760962990386616",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/wifi-connected-but-no-internet.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-23T14:00:00+01:00",
+    "seo": 1
   }
 }
