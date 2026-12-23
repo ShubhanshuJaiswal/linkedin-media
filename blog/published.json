@@ -116,7 +116,15 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/zero-trust-network-service-accounts.html",
     "status": "SCHEDULED",
     "publishAt": "2026-12-23T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "Zero Trust",
+      "NIST",
+      "Network Security",
+      "Identity Security",
+      "Cybersecurity"
+    ]
   },
   "2026-12-23-home-wifi-connected-no-internet.json": {
     "postId": "3609760962990386616",
