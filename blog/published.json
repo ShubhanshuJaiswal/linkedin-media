@@ -4,112 +4,240 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/gcp-private-service-connect-interfaces.html",
     "status": "LIVE",
     "publishAt": "2026-12-21T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "Google Cloud",
+      "Cloud Networking",
+      "Network Security",
+      "Network Design",
+      "GCP"
+    ]
   },
   "2026-12-07-nsx-evpn-interop.json": {
     "postId": "8095184534829822127",
     "url": "https://network-enthusiast.blogspot.com/2026/12/vcf-91-evpn-vxlan-interop-nsx-routes.html",
     "status": "LIVE",
     "publishAt": "2026-12-07T15:18:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "Data Center",
+      "VXLAN",
+      "EVPN",
+      "VMware NSX",
+      "Network Engineering"
+    ]
   },
   "2026-12-08-aws-sse-connect.json": {
     "postId": "4314782254716255036",
     "url": "https://network-enthusiast.blogspot.com/2026/12/amazon-vpc-sse-connect-put-your-sse.html",
     "status": "LIVE",
     "publishAt": "2026-12-08T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "AWS",
+      "Zero Trust",
+      "SSE",
+      "Cloud Networking",
+      "Network Engineering"
+    ]
   },
   "2026-12-09-azure-vwan-routing-intent.json": {
     "postId": "8352339529115767691",
     "url": "https://network-enthusiast.blogspot.com/2026/12/azure-virtual-wan-routing-intent.html",
     "status": "LIVE",
     "publishAt": "2026-12-09T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "Azure",
+      "Virtual WAN",
+      "Cloud Networking",
+      "Network Security",
+      "Network Engineering"
+    ]
   },
   "2026-12-10-sdwan-resilient-data-plane.json": {
     "postId": "1904467802002675242",
     "url": "https://network-enthusiast.blogspot.com/2026/12/cisco-sd-wan-262-what-happens-when-your.html",
     "status": "LIVE",
     "publishAt": "2026-12-10T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "Cisco SDWAN",
+      "SDWAN",
+      "Network Engineering",
+      "Post Quantum",
+      "Network Resilience"
+    ]
   },
   "2026-12-11-zpa-inside-out.json": {
     "postId": "276780780317067451",
     "url": "https://network-enthusiast.blogspot.com/2026/12/zscaler-zpa-private-app-access-with.html",
     "status": "LIVE",
     "publishAt": "2026-12-11T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "Zero Trust",
+      "ZTNA",
+      "Zscaler",
+      "Network Security",
+      "Cloud Networking"
+    ]
   },
   "2026-12-12-gcp-ncc-route-exchange.json": {
     "postId": "8220199110472243759",
     "url": "https://network-enthusiast.blogspot.com/2026/12/google-cloud-ncc-reach-every-vpc-from.html",
     "status": "LIVE",
     "publishAt": "2026-12-12T08:30:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "Google Cloud",
+      "Cloud Networking",
+      "Hybrid Cloud",
+      "Network Architecture",
+      "BGP"
+    ]
   },
   "2026-12-13-devnet-cat9300-loop.json": {
     "postId": "5053393742420849610",
     "url": "https://network-enthusiast.blogspot.com/2026/12/your-virtual-lab-said-ok-will-real.html",
     "status": "LIVE",
     "publishAt": "2026-12-13T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "Cisco Dev Net",
+      "Network Automation",
+      "Net Dev Ops",
+      "RESTCONF",
+      "py ATS"
+    ]
   },
   "2026-12-14-aci-esg-migration.json": {
     "postId": "2172234003700121271",
     "url": "https://network-enthusiast.blogspot.com/2026/12/cisco-aci-epg-to-esg-microsegment-live.html",
     "status": "LIVE",
     "publishAt": "2026-12-14T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "Cisco ACI",
+      "Data Center",
+      "Microsegmentation",
+      "Network Security",
+      "Zero Trust"
+    ]
   },
   "2026-12-15-aws-interconnect-multicloud.json": {
     "postId": "7345882091777485388",
     "url": "https://network-enthusiast.blogspot.com/2026/12/aws-interconnect-multicloud-private.html",
     "status": "LIVE",
     "publishAt": "2026-12-15T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "AWS",
+      "Multicloud",
+      "Cloud Networking",
+      "Network Architecture",
+      "Azure"
+    ]
   },
   "2026-12-16-nsx-vlan-extension.json": {
     "postId": "1752875902624111386",
     "url": "https://network-enthusiast.blogspot.com/2026/12/vcf-91-vlan-extension-move-workloads.html",
     "status": "LIVE",
     "publishAt": "2026-12-16T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "VMware",
+      "NSX",
+      "VCF",
+      "Data Center",
+      "Network Migration"
+    ]
   },
   "2026-12-17-azure-rs-route-maps.json": {
     "postId": "3376037024431614635",
     "url": "https://network-enthusiast.blogspot.com/2026/12/azure-route-server-route-maps-stop.html",
     "status": "LIVE",
     "publishAt": "2026-12-17T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "Azure",
+      "Azure Networking",
+      "BGP",
+      "Express Route",
+      "Cloud Networking"
+    ]
   },
   "2026-12-18-ztb-device-segmentation.json": {
     "postId": "5015814725118956418",
     "url": "https://network-enthusiast.blogspot.com/2026/12/zero-trust-branch-stop-one-hacked.html",
     "status": "LIVE",
     "publishAt": "2026-12-18T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "Zero Trust",
+      "Microsegmentation",
+      "Zscaler",
+      "Network Security",
+      "SASE"
+    ]
   },
   "2026-12-19-campus-evpn-slicing.json": {
     "postId": "4956591305378396709",
     "url": "https://network-enthusiast.blogspot.com/2026/12/evpn-subnet-slicing-why-your-smallest.html",
     "status": "LIVE",
     "publishAt": "2026-12-19T09:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "EVPN",
+      "VXLAN",
+      "Campus Networking",
+      "Cisco",
+      "Network Design"
+    ]
   },
   "2026-12-20-sdwan-eaar.json": {
     "postId": "3775528393113542418",
     "url": "https://network-enthusiast.blogspot.com/2026/12/cisco-sd-wan-enhanced-aar-leave-dying.html",
     "status": "LIVE",
     "publishAt": "2026-12-20T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "SDWAN",
+      "Cisco",
+      "Network Design",
+      "WAN",
+      "Network Engineering"
+    ]
   },
   "2026-12-22-nsx-vpc-four-gates.json": {
     "postId": "1312827326474458742",
     "url": "https://network-enthusiast.blogspot.com/2026/12/vmware-nsx-vpc-four-gates.html",
     "status": "SCHEDULED",
     "publishAt": "2026-12-22T08:00:00+01:00",
-    "seo": 1
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "VMware NSX",
+      "VCF",
+      "Microsegmentation",
+      "Network Security",
+      "Data Center"
+    ]
   },
   "2026-12-23-zt-service-accounts.json": {
     "postId": "831751745019991818",
@@ -132,5 +260,41 @@
     "status": "SCHEDULED",
     "publishAt": "2026-12-23T14:00:00+01:00",
     "seo": 1
+  },
+  "old:8023665535745396497": {
+    "status": "2014 post",
+    "labels": [
+      "Expert Guides",
+      "DHCP",
+      "VRF",
+      "Cisco"
+    ]
+  },
+  "old:6958367721901320769": {
+    "status": "2014 post",
+    "labels": [
+      "Expert Guides",
+      "Spanning Tree",
+      "Switching",
+      "Cisco"
+    ]
+  },
+  "old:8228709493835698900": {
+    "status": "2014 post",
+    "labels": [
+      "Expert Guides",
+      "DHCP",
+      "Network Security",
+      "Switching"
+    ]
+  },
+  "old:1241080872081228428": {
+    "status": "2014 post",
+    "labels": [
+      "Expert Guides",
+      "VRF",
+      "Routing",
+      "Cisco"
+    ]
   }
 }
