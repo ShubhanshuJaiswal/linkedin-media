@@ -1,5 +1,32 @@
 # Blog keyword map (Network Enthusiast)
 
+## US searches: use these first (owner, 2026-12-23: the blog targets US readers)
+Average monthly Google searches in the US, English, Dec 2025-Nov 2026 (Google Keyword Planner via Uplika, 2026-12-23).
+For a topic not listed, run ONE free Uplika research_google_keywords call with country "US".
+
+| Keyword | US searches/month |
+|---|---|
+| zscaler | 60,500 |
+| ztna | 3,600 |
+| zero trust architecture | 3,600 |
+| cisco sd-wan | 1,600 |
+| cisco aci | 1,600 |
+| aws transit gateway | 1,600 |
+| zscaler client connector | 1,600 |
+| microsegmentation | 1,300 |
+| azure expressroute | 1,300 |
+| expressroute | 1,000 |
+| vmware nsx | 880 |
+| zero trust network access | 880 |
+| nsx t | 720 |
+| nist sp 800 207 | 590 |
+| zscaler private access | 590 |
+| evpn vxlan | 390 |
+| viptela | 390 |
+| cisco apic | 320 |
+
+## Worldwide searches (background only)
+
 Average monthly Google searches, worldwide, English, Dec 2025-Nov 2026 (Google Keyword Planner via Uplika, 2026-12-21).
 Google rounds these into buckets. Use them to choose the words people actually search, e.g. "ZTNA" (22,200) rather than
 "zero trust network access" (2,400), "AWS PrivateLink" (8,100), "Cisco SD-WAN" (4,400). Vendor names of competitors

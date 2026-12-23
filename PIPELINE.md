@@ -178,6 +178,9 @@ The same blog article also goes to https://network-enthusiast.blogspot.com/ at t
 
 ## Blog SEO (owner, 2026-12-21)
 Goal: the Network Enthusiast posts get found on Google by engineers searching for the technology.
+- **US audience (owner, 2026-12-23)**: write for US network engineers. American spelling, US search volumes (first table in
+  `blog/KEYWORDS.md`), US cloud regions in examples (us-east-1, East US, us-central1), dollar costs, and US guidance where it
+  applies (NIST, CISA, GAO, HIPAA, PCI DSS). Prefer topics with US relevance. Vendor facts stay exactly as the docs state them.
 - **Keywords**: `blog/KEYWORDS.md` has real monthly search volumes for the topic domains. Pick the primary keyword that
   matches the post and has the most searches (prefer the short form people type: "ZTNA", "PrivateLink", "ExpressRoute",
   "Cisco SD-WAN", "Cisco ACI"). If the topic is not in the file, use the term the vendor docs use in their titles.
