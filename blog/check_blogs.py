@@ -4,7 +4,7 @@ Reports pages that fail, posts without a search description, duplicate titles, i
 import re, html, json, urllib.request, urllib.error
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-BLOGS = {"Network Enthusiast": "network-enthusiast", "Finance in Everyday Life": "raodtofinance", "One Small Habit a Day": "onesmallhabitaday"}
+BLOGS = {"Network Enthusiast": "network-enthusiast", "Finance in Everyday Life": "financeineverydaylife", "One Small Habit a Day": "onesmallhabitaday"}
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36"}
 def get(u, read=True):
     try:
