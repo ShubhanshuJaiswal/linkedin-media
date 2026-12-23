@@ -296,5 +296,20 @@
       "Routing",
       "Cisco"
     ]
+  },
+  "2026-12-24-aws-tgw-pbr.json": {
+    "postId": "3812070900495423969",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/aws-transit-gateway-policy-routing.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-24T08:00:00+01:00",
+    "seo": 1,
+    "labels": [
+      "Expert Guides",
+      "AWS",
+      "Transit Gateway",
+      "Cloud Networking",
+      "Network Security",
+      "AWS GovCloud"
+    ]
   }
 }
