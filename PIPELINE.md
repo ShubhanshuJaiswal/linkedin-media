@@ -196,5 +196,6 @@ Goal: the Network Enthusiast posts get found on Google by engineers searching fo
   (`SEO_VERSION` in publish.py; bump it to re-apply changes to every post).
 
 
-## Not part of this pipeline: the home-help series
-`blog/home/` and `blog/posts/<date>-home-*.json` belong to a separate daily task (home Wi-Fi help, blog only). Never post them to LinkedIn, edit or delete them.
+## Not part of this pipeline: the everyday-help series (owner's rule, 2026-12-23)
+`blog/home/` and `blog/posts/<date>-home-*.json` ("blogOnly": true) belong to a separate daily task: home Wi-Fi help, computer help
+and new tech explained for ordinary readers. BLOG ONLY: never post, link or reuse them on LinkedIn or in Buffer, and never edit or delete them.

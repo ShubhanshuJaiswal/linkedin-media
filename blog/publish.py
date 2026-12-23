@@ -43,8 +43,8 @@ def enrich(name, post, ledger):
             op = json.loads((HERE / "posts" / other).read_text(encoding="utf-8"))
         except FileNotFoundError:
             continue
-        if ("Home Networking" in labels) != ("Home Networking" in op.get("labels", [])):
-            continue  # keep the home-help series and the expert posts from linking to each other
+        if ("-home-" in name) != ("-home-" in other):
+            continue  # keep the everyday-help series (<date>-home-*) and the expert posts from linking to each other
         earlier.append((len(labels & set(op.get("labels", []))), other, op["title"], rec["url"]))
     earlier.sort(reverse=True)
     if earlier:
