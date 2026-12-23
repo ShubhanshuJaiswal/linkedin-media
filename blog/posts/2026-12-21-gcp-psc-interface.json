@@ -3,6 +3,7 @@
   "slug": "gcp-psc-interface",
   "title": "GCP Private Service Connect Interfaces: Fence Managed Service Egress to One Subnet",
   "labels": [
+    "Expert Guides",
     "Google Cloud",
     "Cloud Networking",
     "Network Security",

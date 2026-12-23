@@ -127,6 +127,23 @@ def sync_labels(bid, token, ledger):
         rec["labels"] = labels
         LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
         print(f"{name}: labels set to {labels}")
+    for pid, labels in old_todo(ledger):
+        time.sleep(5)
+        try:
+            call("PATCH", f"{API}/blogs/{bid}/posts/{pid}", token, body={"labels": labels})
+        except ApiError as e:
+            print(f"::warning::old post {pid}: label update failed, will retry next run: {e}")
+            break
+        ledger["old:" + pid] = {"status": "2014 post", "labels": labels}
+        LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+        print(f"old post {pid}: labels set to {labels}")
+
+
+def old_todo(ledger):
+    """Posts written by hand in 2014 (blog/old_labels.json: post id -> labels)."""
+    f = HERE / "old_labels.json"
+    want = json.loads(f.read_text()) if f.exists() else {}
+    return [(i, l) for i, l in want.items() if ledger.get("old:" + i, {}).get("labels") != l]
 
 
 def expert_todo(ledger):
@@ -158,7 +175,7 @@ def main():
 
     needs_seo = any(r.get("postId") and r.get("status") in ("LIVE", "SCHEDULED")
                     and r.get("seo", 0) < SEO_VERSION for r in ledger.values())
-    if not pending and not needs_seo and not expert_todo(ledger):
+    if not pending and not needs_seo and not expert_todo(ledger) and not old_todo(ledger):
         print("Nothing to publish.")
     elif not (cid and secret and refresh):
         print("::warning::Blogger secrets are not set yet; posts stay queued: "

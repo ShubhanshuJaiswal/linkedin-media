@@ -3,6 +3,7 @@
   "slug": "nsx-vlan-extension",
   "title": "VCF 9.1 VLAN Extension: Move Workloads Into VPCs Without Renumbering",
   "labels": [
+    "Expert Guides",
     "VMware",
     "NSX",
     "VCF",

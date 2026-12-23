@@ -3,6 +3,7 @@
   "slug": "nsx-vpc-four-gates",
   "title": "VMware NSX VPC Firewall: Four Gates and the Public Subnet Gap",
   "labels": [
+    "Expert Guides",
     "VMware NSX",
     "VCF",
     "Microsegmentation",

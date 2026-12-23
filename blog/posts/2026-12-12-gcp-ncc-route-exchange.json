@@ -3,6 +3,7 @@
   "slug": "gcp-ncc-route-exchange",
   "title": "Google Cloud NCC: Reach Every VPC From On-Prem Without a Peering Mesh",
   "labels": [
+    "Expert Guides",
     "Google Cloud",
     "Cloud Networking",
     "Hybrid Cloud",

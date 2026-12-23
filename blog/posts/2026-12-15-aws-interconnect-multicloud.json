@@ -3,6 +3,7 @@
   "slug": "aws-interconnect-multicloud",
   "title": "AWS Interconnect Multicloud: Private Links to Other Clouds, No Routers",
   "labels": [
+    "Expert Guides",
     "AWS",
     "Multicloud",
     "Cloud Networking",

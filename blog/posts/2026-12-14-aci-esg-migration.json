@@ -3,6 +3,7 @@
   "slug": "aci-esg-migration",
   "title": "Cisco ACI EPG to ESG: Microsegment a Live Fabric Without Changing an IP",
   "labels": [
+    "Expert Guides",
     "Cisco ACI",
     "Data Center",
     "Microsegmentation",

@@ -3,6 +3,7 @@
   "slug": "nsx-evpn-interop",
   "title": "VCF 9.1 EVPN-VXLAN Interop: NSX Routes Into the Fabric Without Edge Nodes",
   "labels": [
+    "Expert Guides",
     "Data Center",
     "VXLAN",
     "EVPN",

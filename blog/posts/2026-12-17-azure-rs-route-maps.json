@@ -3,6 +3,7 @@
   "slug": "azure-rs-route-maps",
   "title": "Azure Route Server Route Maps: Stop Flooding ExpressRoute With Prefixes",
   "labels": [
+    "Expert Guides",
     "Azure",
     "Azure Networking",
     "BGP",

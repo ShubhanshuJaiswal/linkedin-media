@@ -3,6 +3,7 @@
   "slug": "aws-sse-connect",
   "title": "Amazon VPC SSE Connect: Put Your SSE Provider on Transit Gateway",
   "labels": [
+    "Expert Guides",
     "AWS",
     "Zero Trust",
     "SSE",
