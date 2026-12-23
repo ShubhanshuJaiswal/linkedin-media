@@ -127,7 +127,7 @@ def main():
                              "keywords": [k.strip() for k in a.keywords.split(",") if k.strip()],
                              "description": a.description.strip(), "url_slug": a.url_slug.strip()}.items() if v}
 
-    post = {"date": a.date, "slug": a.slug, "title": plain(a.title), "labels": labels[:8],
+    post = {"date": a.date, "slug": a.slug, "title": plain(a.title), "labels": ["Expert Guides"] + [l for l in labels if l != "Expert Guides"][:7],  # menu section
             "publishAt": publish_at, "backfill": a.backfill, "image": f"blog/images/{name}.jpg", "content": content}
     if seo:
         post["seo"] = seo

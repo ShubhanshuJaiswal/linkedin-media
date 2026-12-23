@@ -19,6 +19,7 @@ PAUSE_S = 30  # older unpublished posts are skipped, not flooded onto the blog
 SEO_VERSION = 1  # bump to re-apply enrich() to every published post once
 RAW = "https://raw.githubusercontent.com/ShubhanshuJaiswal/linkedin-media/main/"
 AUTHOR = "Shubhanshu Jaiswal"
+EXPERT = "Expert Guides"  # menu section for the technical posts
 
 
 def first_paragraph(content):
@@ -110,6 +111,35 @@ def refresh_seo(bid, token, ledger):
         print(f"{name}: SEO update applied")
 
 
+def sync_labels(bid, token, ledger):
+    """Expert posts share the menu label EXPERT: update labels on posts published before they had it (labels only)."""
+    for i, (name, rec) in enumerate(expert_todo(ledger)):
+        if i:
+            time.sleep(5)
+        labels = json.loads((HERE / "posts" / name).read_text(encoding="utf-8"))["labels"]
+        try:
+            call("PATCH", f"{API}/blogs/{bid}/posts/{rec['postId']}", token, body={"labels": labels})
+        except ApiError as e:
+            print(f"::warning::{name}: label update failed, will retry next run: {e}")
+            if e.code == 429:
+                break
+            continue
+        rec["labels"] = labels
+        LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+        print(f"{name}: labels set to {labels}")
+
+
+def expert_todo(ledger):
+    out = []
+    for name, rec in sorted(ledger.items()):
+        f = HERE / "posts" / name
+        if rec.get("postId") and rec.get("status") in ("LIVE", "SCHEDULED") and f.exists():
+            labels = json.loads(f.read_text(encoding="utf-8")).get("labels", [])
+            if EXPERT in labels and rec.get("labels") != labels:
+                out.append((name, rec))
+    return out
+
+
 def main():
     cid, secret, refresh = (os.environ.get(k, "") for k in
                             ("BLOGGER_CLIENT_ID", "BLOGGER_CLIENT_SECRET", "BLOGGER_REFRESH_TOKEN"))
@@ -128,7 +158,7 @@ def main():
 
     needs_seo = any(r.get("postId") and r.get("status") in ("LIVE", "SCHEDULED")
                     and r.get("seo", 0) < SEO_VERSION for r in ledger.values())
-    if not pending and not needs_seo:
+    if not pending and not needs_seo and not expert_todo(ledger):
         print("Nothing to publish.")
     elif not (cid and secret and refresh):
         print("::warning::Blogger secrets are not set yet; posts stay queued: "
@@ -179,12 +209,14 @@ def main():
                 except ApiError as e:
                     print(f"::warning::{p.name}: published, but the title is still '{url_title}': {e}")
             ledger[p.name] = {"postId": done.get("id"), "url": done.get("url"),
-                              "status": done.get("status"), "publishAt": post["publishAt"], "seo": SEO_VERSION}
+                              "status": done.get("status"), "publishAt": post["publishAt"], "seo": SEO_VERSION,
+                              "labels": post.get("labels", [])}
             LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
             print(f"{p.name}: {done.get('status')} {done.get('url')}")
 
         if not failed:
             refresh_seo(bid, token, ledger)
+            sync_labels(bid, token, ledger)
 
         if failed:
             LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
