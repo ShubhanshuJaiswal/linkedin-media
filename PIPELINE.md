@@ -195,3 +195,6 @@ Goal: the Network Enthusiast posts get found on Google by engineers searching fo
   labels first) and BlogPosting + FAQPage structured data (JSON-LD) are added. Older posts were updated once the same way
   (`SEO_VERSION` in publish.py; bump it to re-apply changes to every post).
 
+
+## Not part of this pipeline: the home-help series
+`blog/home/` and `blog/posts/<date>-home-*.json` belong to a separate daily task (home Wi-Fi help, blog only). Never post them to LinkedIn, edit or delete them.
