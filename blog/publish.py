@@ -6,7 +6,7 @@ Needs repository secrets BLOGGER_CLIENT_ID, BLOGGER_CLIENT_SECRET, BLOGGER_REFRE
 time (Blogger schedules it if that time is in the future). Done posts are recorded in
 blog/published.json so nothing is posted twice. Standard library only.
 """
-import html, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
+import hashlib, html, json, os, re, sys, time, urllib.parse, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -157,6 +157,30 @@ def expert_todo(ledger):
     return out
 
 
+def page_todo():
+    state = HERE / "published_pages.json"
+    done = json.loads(state.read_text()) if state.exists() else {}
+    out = []
+    for f in sorted((HERE / "pages").glob("*.json")):
+        title, body = json.loads(f.read_text())["title"], f.with_suffix(".html").read_text(encoding="utf-8")
+        digest = hashlib.sha256((title + body).encode()).hexdigest()
+        if done.get(f.stem, {}).get("hash") != digest:
+            out.append((f.stem, title, body, digest))
+    return out, done, state
+
+
+def sync_pages(bid, token):
+    """Create or update the blog's own pages from blog/pages/*.json + .html. Never deletes."""
+    todo, done, state = page_todo()
+    for stem, title, body, digest in todo:
+        old = done.get(stem)
+        url = f"{API}/blogs/{bid}/pages" + (f"/{old['id']}" if old else "")
+        r = call("PATCH" if old else "POST", url, token, body={"title": title, "content": body})
+        done[stem] = {"id": r["id"], "url": r.get("url", ""), "hash": digest}
+        state.write_text(json.dumps(done, indent=2) + "\n")
+        print(f"Page: {title} -> {r.get('url', '')}")
+
+
 def main():
     cid, secret, refresh = (os.environ.get(k, "") for k in
                             ("BLOGGER_CLIENT_ID", "BLOGGER_CLIENT_SECRET", "BLOGGER_REFRESH_TOKEN"))
@@ -175,7 +199,7 @@ def main():
 
     needs_seo = any(r.get("postId") and r.get("status") in ("LIVE", "SCHEDULED")
                     and r.get("seo", 0) < SEO_VERSION for r in ledger.values())
-    if not pending and not needs_seo and not expert_todo(ledger) and not old_todo(ledger):
+    if not pending and not needs_seo and not expert_todo(ledger) and not old_todo(ledger) and not page_todo()[0]:
         print("Nothing to publish.")
     elif not (cid and secret and refresh):
         print("::warning::Blogger secrets are not set yet; posts stay queued: "
@@ -234,6 +258,7 @@ def main():
         if not failed:
             refresh_seo(bid, token, ledger)
             sync_labels(bid, token, ledger)
+            sync_pages(bid, token)
 
         if failed:
             LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
