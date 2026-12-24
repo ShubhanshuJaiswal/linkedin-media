@@ -25,6 +25,28 @@ For a topic not listed, run ONE free Uplika research_google_keywords call with c
 | viptela | 390 |
 | cisco apic | 320 |
 
+## Topics competitors cover (US searches/month)
+From competitor sitemaps, checked with US search volumes on 2026-12-24. Cover the topic in our own words: never copy a competitor's text, titles or structure.
+Sites read: NetworkLessons, Study-CCNA, NetworkAcademy, ipSpace, NWKT, LookingPoint and others.
+
+| Keyword | US searches/month | Our post |
+|---|---|---|
+| what is sase | 1,900 | none yet |
+| service accounts | 1,900 | 2026-12-23 zero trust service accounts |
+| bpdu guard | 1,300 | 2014 spanning tree post (retitled) |
+| dhcp snooping | 1,300 | 2014 DHCP snooping post |
+| spine and leaf architecture | 1,000 | none yet |
+| cisco catalyst 9300 | 1,000 | 2026-12-13 DevNet sandbox |
+| dhcp relay | 590 | 2014 DHCP server in a VRF post (retitled) |
+| aws interconnect | 590 | 2026-12-15 AWS Interconnect |
+| sd wan vs mpls | 480 | none yet |
+| policy based routing | 390 | 2026-12-24 Transit Gateway PBR |
+| vmanage | 260 | write "SD-WAN Manager (vManage)" once in every SD-WAN post |
+| azure virtual wan | 260 | 2026-12-09 routing intent |
+| vxlan evpn | 170 | 2026-12-07, 2026-12-19 |
+
+When a day has no strong news angle, use one of the "none yet" topics.
+
 ## Worldwide searches (background only)
 
 Average monthly Google searches, worldwide, English, Dec 2025-Nov 2026 (Google Keyword Planner via Uplika, 2026-12-21).

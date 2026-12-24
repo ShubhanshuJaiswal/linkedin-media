@@ -39,6 +39,8 @@ The expert posts (PIPELINE.md) are separate; do not touch them.
 - [x] wifi connected but no internet (5,400) 2026-12-23
 - [ ] why is my wifi so slow / why is my internet so slow (4,400 / 9,900)
 - [ ] what is a good internet speed (14,800)
+- [ ] what is port forwarding, and when to leave it off (9,900)
+- [ ] how to change your dns server (4,400)
 - [ ] how to change wifi password (9,900)
 - [ ] mesh wifi vs extender (2,900)
 - [ ] wifi keeps disconnecting (2,400)
@@ -68,7 +70,11 @@ The expert posts (PIPELINE.md) are separate; do not touch them.
 
 ## Queue: computer
 - [x] why is my computer so slow (14,800) 2026-12-24
+- [ ] how to clear cache and cookies in Chrome, Edge and Safari (165,000 / 40,500)
+- [ ] keyboard not working (9,900; laptop: 5,400)
 - [ ] printer offline (6,600)
+- [ ] laptop won't connect to wifi (1,600)
+- [ ] bluetooth not working (1,000)
 - [ ] blue screen of death (18,100)
 - [ ] how to free up disk space (3,600)
 - [ ] computer won't turn on (3,600)

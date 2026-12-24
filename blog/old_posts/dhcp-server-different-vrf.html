@@ -1,5 +1,5 @@
 <p><em>First published in 2014. Rewritten in December 2026.</em></p>
-<p>To reach a DHCP server in a different VRF, add the VRF name to the helper address: <code>ip helper-address vrf SERVER 10.10.10.20</code>. If the server sits in the global routing table instead, use <code>ip helper-address global 10.10.10.20</code>. Both commands go on the client-facing Layer 3 interface.</p>
+<p>DHCP relay passes client requests to a server on another network. To reach a DHCP server in a different VRF, add the VRF name to the helper address: <code>ip helper-address vrf SERVER 10.10.10.20</code>. If the server sits in the global routing table instead, use <code>ip helper-address global 10.10.10.20</code>. Both commands go on the client-facing Layer 3 interface.</p>
 <h2>Why does a normal helper address fail?</h2>
 <p>A plain <code>ip helper-address</code> looks up the DHCP server in the same routing table as the client interface. If the clients are in one VRF and the server is in another, that lookup finds no route and the request goes nowhere. The <code>vrf</code> and <code>global</code> keywords tell the switch which table to use.</p>
 <h2>Clients in the global table, server in a VRF</h2>
