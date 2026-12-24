@@ -1,10 +1,10 @@
-"""Weekly health check of the owner's three blogs. Usage: python3 -B blog/check_blogs.py
+"""Weekly health check of the owner's four blogs. Usage: python3 -B blog/check_blogs.py
 Reports pages that fail, posts without a search description, duplicate titles, images without alt text or not loading, and broken links in post bodies.
 """
 import re, html, json, urllib.request, urllib.error
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-BLOGS = {"Network Enthusiast": "network-enthusiast", "Finance in Everyday Life": "financeineverydaylife", "One Small Habit a Day": "onesmallhabitaday"}
+BLOGS = {"Network Enthusiast": "network-enthusiast", "Finance in Everyday Life": "financeineverydaylife", "One Small Habit a Day": "onesmallhabitaday", "Confessions, Answered": "confessionsanswered"}
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130 Safari/537.36"}
 def get(u, read=True):
     try:

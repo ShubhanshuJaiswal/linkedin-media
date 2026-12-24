@@ -1,4 +1,4 @@
-# Backlink log for the three blogs (this repo is public: site names only, no people's names, emails or private replies)
+# Backlink log for the four blogs (this repo is public: site names only, no people's names, emails or private replies)
 
 Rules: real opportunities only. No paid links, link swaps, comment or forum spam, link farms, or fake personas. Never send anything: the owner approves and sends.
 Status: suggested -> sent -> accepted / declined / no reply. Don't suggest a site again within 6 months. The owner reports what he sent.
