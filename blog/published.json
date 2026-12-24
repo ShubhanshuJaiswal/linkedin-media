@@ -311,5 +311,19 @@
       "Network Security",
       "AWS GovCloud"
     ]
+  },
+  "2026-12-24-home-why-is-my-computer-so-slow.json": {
+    "postId": "3007322345584037358",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/why-is-my-computer-so-slow.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-24T14:00:00+01:00",
+    "seo": 1,
+    "labels": [
+      "Computer Help",
+      "Slow Computer",
+      "Windows 11",
+      "Mac",
+      "Laptop"
+    ]
   }
 }
