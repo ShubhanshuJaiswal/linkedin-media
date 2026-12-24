@@ -133,6 +133,9 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    marks pop UNKNOWN / KNOWN / REPORT ONLY pills; see examples/script_ztplan.py).
    `pbr` (policy-based routing, e.g. AWS Transit Gateway policy tables: sse/cloudhub diagram plus `ptable:{title, note, rows:[{n, match, to, color, at}],
    hit:[[row, sentence]]}` rule panel on the left; with ptable the camera shifts right, so keep node x within -4.4..3.6, no tags, bullets=[]; see examples/script_pbr.py).
+   `apiauth` (controller API access, e.g. SD-WAN Manager: callers (script / CI runner / NOC user / secret store) -> controller -> WAN edges;
+   kinds script, mgr, vault plus all sse kinds; `pool:{x,y,cols,rows,label,fill:[sentence,secs]|full|one:sentence,evict:sentence,evictLabel}`
+   draws a symbolic session table that fills, keeps one reused cell lit, or turns the least recently used cell coral; see examples/script_sdwanapi.py).
    Open-loop style (owner's house style since 2026-12-10; skill open-loop-reels): per scene, `q=[[sentence, x, y]]` pops a red "?"
    with a loop arc at HUD pixel x,y (1280x720) where a question opens; `mech=[sentence, "NAME", seconds]` shows the big named-mechanism
    card (waits for the hook headline in scene 0; keep it short so it doesn't hide the "?" pop); `kw=[word per sentence]` highlights

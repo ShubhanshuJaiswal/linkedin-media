@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-25",
+  "slug": "sdwan-api-sessions",
+  "title": "Cisco SD-WAN API Sessions: Login 101 Ends the Least Recently Used",
+  "labels": [
+    "Expert Guides",
+    "Cisco SDWAN",
+    "Dev Net",
+    "Network Automation",
+    "Net Dev Ops",
+    "API"
+  ],
+  "publishAt": "2026-12-25T08:00:00+01:00",
+  "backfill": false,
+  "image": "blog/images/2026-12-25-sdwan-api-sessions.jpg",
+  "content": "<div class=\"separator\" style=\"text-align:center;\"><img src=\"https://raw.githubusercontent.com/ShubhanshuJaiswal/linkedin-media/main/blog/images/2026-12-25-sdwan-api-sessions.jpg\" alt=\"Diagram: scripts logging in on every call fill SD-WAN Manager&#x27;s 100-session table and the least recently used session is invalidated; below, one session or a short JWT per job\" style=\"max-width:100%;height:auto;\" /></div>\n<p>Cisco SD-WAN automation has a quiet limit: SD-WAN Manager allows at most 100 active API sessions, and a new login past that invalidates the least recently used one. A script that logs in on every call fills that table with sessions nobody uses.</p>\n<h2>Cisco SD-WAN Manager API session rules</h2>\n<ul>\n  <li>A session expires after 30 minutes without activity and lasts 24 hours at most</li>\n  <li>At most 100 concurrent sessions. Past that, the least recently used one is invalidated</li>\n  <li>For calls made one after another, Cisco&#x27;s docs say to share the same session</li>\n</ul>\n<h2>The cookie flow (19.2 and later)</h2>\n<p>1. POST /j_security_check with j_username and j_password as form data returns a JSESSIONID cookie</p>\n<p>2. GET /dataservice/client/token returns the XSRF token</p>\n<p>3. Every call sends the cookie, and POSTs also send X-XSRF-TOKEN</p>\n<p>4. POST /logout closes the session when the job ends</p>\n<h2>The JWT flow (from 20.18.1)</h2>\n<p>POST /jwt/login with a JSON body: username, password and an optional duration (1 to 604,800 seconds, default 1,800). The response carries token, refresh and csrf. Calls send Authorization: Bearer &lt;token&gt;, and POSTs add X-XSRF-TOKEN with the csrf value. No separate token call.</p>\n<p>The catch: there is no JWT logout, so Cisco recommends short expiration times. POST /jwt/refresh returns a new token pair but does not extend the refresh token itself, and the refresh token lives far longer than the access token. Treat it as a secret.</p>\n<h2>Design scenario: nightly CI job + NOC</h2>\n<p>On 20.18.1 or later, the job pulls credentials from a secret store and requests a short-lived JWT for the run. On older releases, it opens one session, reuses it for every call, and always logs out.</p>\n<h2>Four checks</h2>\n<p>1. No login inside a loop</p>\n<p>2. Every session ends with a logout, every token with a short expiry</p>\n<p>3. Send the XSRF token on POSTs, with cookies or with JWT</p>\n<p>4. Read the API changelog: deprecated APIs are kept for two major releases, then sunset, which Cisco calls a breaking change</p>\n<p>Cloud-delivered fabrics add rate limits (10 calls per second at the gateway, 5 per second from SD-WAN Manager), and Cisco advises against continuous monitoring through the API. Check the docs for your release.</p>\n<p>How do your scripts log in to SD-WAN Manager today?</p>\n<p><strong>Sources:</strong> Cisco DevNet, Catalyst SD-WAN Manager API (release 26.2): Authentication, Getting Started, Versioning and Deprecation (diagram based on them); Cisco SD-WAN Cloud getting started guide, Using Cisco APIs.</p>",
+  "seo": {
+    "keyword": "Cisco SD-WAN",
+    "keywords": [
+      "cisco sdwan",
+      "SD-WAN Manager API",
+      "JWT authentication"
+    ],
+    "description": "Cisco SD-WAN Manager allows 100 API sessions; login 101 invalidates the least recently used. Use one session or a short-lived JWT per job, plus 4 checks.",
+    "url_slug": "cisco sd-wan api sessions"
+  },
+  "faq": [
+    {
+      "q": "How many concurrent API sessions does Cisco SD-WAN Manager allow?",
+      "a": "Cisco's API documentation lists a maximum of 100 concurrent sessions. When a new session would exceed that limit, the least recently used session is invalidated."
+    },
+    {
+      "q": "How long does an SD-WAN Manager API session last?",
+      "a": "A session expires after 30 minutes of inactivity and lasts at most 24 hours in total. Cisco's docs say to reuse the same session for API calls made one after another."
+    },
+    {
+      "q": "Does the Cisco SD-WAN Manager API support JWT authentication?",
+      "a": "Yes, from release 20.18.1. A POST to /jwt/login with a username, password and optional duration returns an access token, a refresh token and a csrf value; calls send the token as an Authorization: Bearer header."
+    },
+    {
+      "q": "How do you log out of a JWT session on SD-WAN Manager?",
+      "a": "There is no JWT logout endpoint, so Cisco recommends short token expiration times. Session-cookie logins end with a POST to /logout."
+    }
+  ]
+}
