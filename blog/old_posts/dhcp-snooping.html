@@ -1,0 +1,31 @@
+<p><em>First published in 2014. Rewritten in December 2026.</em></p>
+<p>DHCP snooping is a switch feature that accepts DHCP server replies only on ports you mark as trusted. It stops a rogue DHCP server from handing out addresses, which an attacker could use to become the default gateway and read users' traffic.</p>
+<h2>How does the attack work?</h2>
+<p>A DHCP client broadcasts its request and usually takes the first offer it receives. If a rogue server answers before the real one, the client may accept a gateway chosen by the attacker. Traffic then passes through the attacker's machine before it reaches the real gateway, so nothing looks broken to the user.</p>
+<h2>How does DHCP snooping stop it?</h2>
+<p>Every port starts as untrusted. The switch drops server messages, such as offers and acknowledgments, that arrive on untrusted ports. You trust only the uplinks and the port that leads to the real server. The switch also records each lease in a binding table, which Dynamic ARP Inspection and IP Source Guard can use later.</p>
+<h2>How do you configure it?</h2>
+<p>Trust the path to the server first, then switch the feature on. Enabling it before the uplink is trusted blocks DHCP for everyone in the VLAN.</p>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>interface TenGigabitEthernet1/1/1
+ description Uplink toward the DHCP server
+ ip dhcp snooping trust
+!
+ip dhcp snooping vlan 10,12
+ip dhcp snooping
+!
+interface range GigabitEthernet1/0/1-48
+ ip dhcp snooping limit rate 15</code></pre>
+<p>The rate limit is optional. It shuts down an access port that floods DHCP packets, so choose a value that suits your ports.</p>
+<h2>What usually goes wrong?</h2>
+<ul>
+  <li><strong>The global command is missing.</strong> Enabling a VLAN alone does nothing. You also need <code>ip dhcp snooping</code>.</li>
+  <li><strong>Option 82 causes drops.</strong> The switch inserts option 82 by default, and an upstream Cisco relay may reject those packets. Either trust them on the relay with <code>ip dhcp relay information trust-all</code>, or turn insertion off with <code>no ip dhcp snooping information option</code>.</li>
+  <li><strong>Bindings vanish after a reload.</strong> Store them with <code>ip dhcp snooping database</code> and a flash or remote location.</li>
+</ul>
+<h2>How do you check it?</h2>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>show ip dhcp snooping
+show ip dhcp snooping binding
+show ip dhcp snooping statistics</code></pre>
+<p><strong>Sources:</strong> <a href="https://www.rfc-editor.org/rfc/rfc2131">RFC 2131, Dynamic Host Configuration Protocol</a>; <a href="https://www.rfc-editor.org/rfc/rfc3046">RFC 3046, DHCP Relay Agent Information Option</a>; <a href="https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/products-installation-and-configuration-guides-list.html">Cisco IOS XE 17 configuration guides</a> (Security).</p>
+<h2>Keep reading</h2>
+<ul><li><a href="https://network-enthusiast.blogspot.com/2014/07/dhcp-server-located-in-different-vrf.html">DHCP Server in a Different VRF: ip helper-address vrf Explained</a></li><li><a href="https://network-enthusiast.blogspot.com/2014/06/hi-readers-generally-engineers-are.html">Spanning Tree Protection: Where to Use Root Guard, Loop Guard and BPDU Guard</a></li></ul>

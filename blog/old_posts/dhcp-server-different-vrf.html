@@ -1,0 +1,28 @@
+<p><em>First published in 2014. Rewritten in December 2026.</em></p>
+<p>To reach a DHCP server in a different VRF, add the VRF name to the helper address: <code>ip helper-address vrf SERVER 10.10.10.20</code>. If the server sits in the global routing table instead, use <code>ip helper-address global 10.10.10.20</code>. Both commands go on the client-facing Layer 3 interface.</p>
+<h2>Why does a normal helper address fail?</h2>
+<p>A plain <code>ip helper-address</code> looks up the DHCP server in the same routing table as the client interface. If the clients are in one VRF and the server is in another, that lookup finds no route and the request goes nowhere. The <code>vrf</code> and <code>global</code> keywords tell the switch which table to use.</p>
+<h2>Clients in the global table, server in a VRF</h2>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>interface Vlan200
+ ip address 172.16.1.1 255.255.255.0
+ ip helper-address vrf SERVER 10.10.10.20</code></pre>
+<h2>Clients in a VRF, server in the global table</h2>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>interface Vlan200
+ vrf forwarding USERS
+ ip address 192.168.1.1 255.255.255.0
+ ip helper-address global 10.10.10.20</code></pre>
+<p>Enter the VRF command before the IP address, because moving an interface into a VRF removes its existing address. Older IOS releases use <code>ip vrf forwarding</code> instead of <code>vrf forwarding</code>.</p>
+<h2>What else has to be in place?</h2>
+<ul>
+  <li><strong>A return path.</strong> The server replies to the relay address, which is the client interface's IP. The server's routing table needs a route back to that subnet, for example through route leaking.</li>
+  <li><strong>A matching scope.</strong> The server chooses a pool from the relay address, so it needs a scope for the client subnet.</li>
+  <li><strong>Unique subnets, or a way to tell them apart.</strong> If two VRFs use the same range, the relay address alone is not enough. The relay agent information option, known as option 82, exists to carry extra details to the server.</li>
+</ul>
+<h2>How do you check it?</h2>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>show ip interface vlan 200 | include Helper
+show ip route vrf SERVER 10.10.10.20
+debug ip dhcp server packet</code></pre>
+<p>Use the debug with care on a busy switch.</p>
+<p><strong>Sources:</strong> <a href="https://www.rfc-editor.org/rfc/rfc2131">RFC 2131, Dynamic Host Configuration Protocol</a>; <a href="https://www.rfc-editor.org/rfc/rfc3046">RFC 3046, DHCP Relay Agent Information Option</a>; <a href="https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/products-installation-and-configuration-guides-list.html">Cisco IOS XE 17 configuration guides</a> (IP Addressing Services).</p>
+<h2>Keep reading</h2>
+<ul><li><a href="https://network-enthusiast.blogspot.com/2014/06/dhcp-snooping.html">DHCP Snooping on Cisco Switches: Block Rogue DHCP Servers</a></li><li><a href="https://network-enthusiast.blogspot.com/2014/02/hi-viwers-today-i-stumbled-upan-client.html">Inter-VRF Route Leaking on Cisco IOS: Share One Server Between Two VRFs</a></li></ul>

@@ -16,9 +16,11 @@ API = "https://www.googleapis.com/blogger/v3"
 BLOG_URL = os.environ.get("BLOG_URL", "https://network-enthusiast.blogspot.com/")
 MAX_AGE_DAYS = 7
 PAUSE_S = 30  # older unpublished posts are skipped, not flooded onto the blog
-SEO_VERSION = 1  # bump to re-apply enrich() to every published post once
+SEO_VERSION = 2  # bump to re-apply enrich() to every published post once
 RAW = "https://raw.githubusercontent.com/ShubhanshuJaiswal/linkedin-media/main/"
 AUTHOR = "Shubhanshu Jaiswal"
+PERSON = {"@type": "Person", "name": AUTHOR, "url": BLOG_URL.rstrip("/") + "/p/about.html",
+          "sameAs": ["https://www.linkedin.com/in/shubhanshu-sharad-jaiswal-1a357017"]}
 EXPERT = "Expert Guides"  # menu section for the technical posts
 
 
@@ -53,8 +55,9 @@ def enrich(name, post, ledger):
             f'  <li><a href="{u}">{html.escape(t)}</a></li>' for _, _, t, u in earlier[:3]) + "\n</ul>"
     seo = post.get("seo", {})
     article = {"@type": "BlogPosting", "headline": post["title"][:110], "datePublished": post["publishAt"],
+               "dateModified": post.get("updated", post["publishAt"]),
                "description": seo.get("description") or first_paragraph(post["content"]),
-               "author": {"@type": "Person", "name": AUTHOR}, "inLanguage": "en",
+               "author": PERSON, "inLanguage": "en",
                "keywords": ", ".join([seo.get("keyword", "")] + seo.get("keywords", []) + post.get("labels", [])).strip(", ")}
     if post.get("image"):
         article["image"] = RAW + post["image"]
@@ -157,6 +160,30 @@ def expert_todo(ledger):
     return out
 
 
+def rewritten_todo(ledger):
+    """2014 posts rewritten here: blog/old_posts/<name>.json {"id", "title"} + .html. Updated in place, never created."""
+    out = []
+    for f in sorted((HERE / "old_posts").glob("*.json")):
+        meta, body = json.loads(f.read_text(encoding="utf-8")), f.with_suffix(".html").read_text(encoding="utf-8")
+        digest = hashlib.sha256((meta["title"] + body).encode()).hexdigest()
+        if ledger.get("old:" + meta["id"], {}).get("hash") != digest:
+            out.append((f.stem, meta, body, digest))
+    return out
+
+
+def sync_rewritten(bid, token, ledger):
+    for stem, meta, body, digest in rewritten_todo(ledger):
+        time.sleep(5)
+        try:
+            call("PATCH", f"{API}/blogs/{bid}/posts/{meta['id']}", token, body={"title": meta["title"], "content": body})
+        except ApiError as e:
+            print(f"::warning::old post {stem}: update failed, will retry next run: {e}")
+            break
+        ledger.setdefault("old:" + meta["id"], {"status": "2014 post"})["hash"] = digest
+        LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
+        print(f"old post {stem}: rewritten")
+
+
 def page_todo():
     state = HERE / "published_pages.json"
     done = json.loads(state.read_text()) if state.exists() else {}
@@ -199,7 +226,7 @@ def main():
 
     needs_seo = any(r.get("postId") and r.get("status") in ("LIVE", "SCHEDULED")
                     and r.get("seo", 0) < SEO_VERSION for r in ledger.values())
-    if not pending and not needs_seo and not expert_todo(ledger) and not old_todo(ledger) and not page_todo()[0]:
+    if not pending and not needs_seo and not expert_todo(ledger) and not old_todo(ledger) and not rewritten_todo(ledger) and not page_todo()[0]:
         print("Nothing to publish.")
     elif not (cid and secret and refresh):
         print("::warning::Blogger secrets are not set yet; posts stay queued: "
@@ -258,6 +285,7 @@ def main():
         if not failed:
             refresh_seo(bid, token, ledger)
             sync_labels(bid, token, ledger)
+            sync_rewritten(bid, token, ledger)
             sync_pages(bid, token)
 
         if failed:

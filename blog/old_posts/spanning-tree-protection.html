@@ -1,0 +1,37 @@
+<p><em>First published in 2014. Rewritten in December 2026.</em></p>
+<p>Protect spanning tree by giving each port type one job: BPDU Guard on ports that face servers and users, Root Guard on aggregation ports that face access switches, and Loop Guard on the links between switches that should keep hearing BPDUs. Set the root bridge by hand before you add any of them.</p>
+<h2>Which guard goes where?</h2>
+<table style="border-collapse:collapse;width:100%">
+<tr><th style="text-align:left;border-bottom:2px solid #333;padding:6px">Port</th><th style="text-align:left;border-bottom:2px solid #333;padding:6px">Feature</th><th style="text-align:left;border-bottom:2px solid #333;padding:6px">What it prevents</th></tr>
+<tr><td style="padding:6px;border-bottom:1px solid #ddd">Server or user port</td><td style="padding:6px;border-bottom:1px solid #ddd">PortFast + BPDU Guard</td><td style="padding:6px;border-bottom:1px solid #ddd">Someone plugging in a switch and creating a loop</td></tr>
+<tr><td style="padding:6px;border-bottom:1px solid #ddd">Aggregation port toward access</td><td style="padding:6px;border-bottom:1px solid #ddd">Root Guard</td><td style="padding:6px;border-bottom:1px solid #ddd">An access switch taking over as root bridge</td></tr>
+<tr><td style="padding:6px;border-bottom:1px solid #ddd">Link between aggregation switches</td><td style="padding:6px;border-bottom:1px solid #ddd">Loop Guard</td><td style="padding:6px;border-bottom:1px solid #ddd">A blocked port opening because BPDUs stopped arriving</td></tr>
+</table>
+<h2>Step 1: choose the root bridge</h2>
+<p>Make one aggregation switch the primary root and the other the secondary. Otherwise the switch with the lowest bridge ID wins, and that may be the oldest box in the building. Match the first-hop gateway to the root, so traffic does not cross the link between the two switches without need.</p>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>! Agg1
+spanning-tree vlan 10,20 root primary
+! Agg2
+spanning-tree vlan 10,20 root secondary</code></pre>
+<h2>Step 2: BPDU Guard at the edge</h2>
+<p>PortFast lets a host port forward at once. BPDU Guard shuts that port if a BPDU arrives, because a host should never send one.</p>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>interface GigabitEthernet1/0/10
+ spanning-tree portfast
+ spanning-tree bpduguard enable</code></pre>
+<h2>Step 3: Root Guard toward the access layer</h2>
+<p>Root Guard blocks a port that receives a better BPDU than the current root's. The port recovers by itself when those BPDUs stop.</p>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>interface TenGigabitEthernet1/1/1
+ spanning-tree guard root</code></pre>
+<h2>Step 4: Loop Guard between switches</h2>
+<p>If a link fails in one direction only, a blocked port stops hearing BPDUs and may start forwarding, which creates a loop. Loop Guard puts the port in a loop-inconsistent state instead.</p>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>interface TenGigabitEthernet1/1/8
+ spanning-tree guard loop</code></pre>
+<p>Root Guard and Loop Guard cannot be active on the same port, which is why each has its own place in the design.</p>
+<h2>How do you check it?</h2>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>show spanning-tree root
+show spanning-tree inconsistentports
+show interfaces status err-disabled</code></pre>
+<p>If an access port is err-disabled, remove the switch behind it before you re-enable the port.</p>
+<p><strong>Source:</strong> <a href="https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/products-installation-and-configuration-guides-list.html">Cisco IOS XE 17 configuration guides</a> (Layer 2).</p>
+<h2>Keep reading</h2>
+<ul><li><a href="https://network-enthusiast.blogspot.com/2014/06/dhcp-snooping.html">DHCP Snooping on Cisco Switches: Block Rogue DHCP Servers</a></li></ul>

@@ -168,7 +168,7 @@ The same blog article also goes to https://network-enthusiast.blogspot.com/ at t
 3. From the repo root: `python3 pipeline/blog_post.py --text /home/claude/work/blog.txt --date <posting-date> --slug <slug>
    --title "<title>" --image final/blog_image.jpg --alt "<the Buffer image alt text>" --keyword "<primary>"
    --keywords "<secondary 1>, <secondary 2>" --description "<140-160 chars>" --url-slug "<primary keyword + 1-3 words>"
-   --faq /home/claude/work/faq.txt` (use `--time` if the LinkedIn blog slot moved).
+   --faq /home/claude/work/faq.txt --source-links /home/claude/work/sources.txt` (use `--time` if the LinkedIn blog slot moved).
    It writes `blog/posts/<date>-<slug>.json` and `blog/images/<date>-<slug>.jpg`. Open the JSON and check the HTML
    (headings, bullets, Sources line, labels from the hashtags).
 4. Commit them with the rest. `blog/` is permanent: never `git rm` anything under it in the 4-day cleanup.
@@ -192,6 +192,9 @@ Goal: the Network Enthusiast posts get found on Google by engineers searching fo
   sentence of the article and in one heading; write the LinkedIn text that way from the start, never stuff keywords.
 - **FAQ**: 3-4 questions an engineer would type into Google about this topic ("Does ZPA need inbound firewall ports?"),
   each answered in 1-3 factual sentences from today's sources (same accuracy rules as the post).
+- **Linked sources (2026-12-24 audit)**: the blog copy must link its sources. Write /home/claude/work/sources.txt with one line per
+  source you opened, `exact words from the Sources line | https://page`, and pass it with `--source-links`. Only pages you opened, never
+  a guessed address. The LinkedIn text itself does not change.
 - **Automatic at publish time** (blog/publish.py): the post is published under the `--url-slug` phrase so its URL is short
   and keyword-rich, then given its real title; the FAQ section, a "Keep reading" list of up to 3 earlier posts (most shared
   labels first) and BlogPosting + FAQPage structured data (JSON-LD) are added. Older posts were updated once the same way

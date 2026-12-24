@@ -3,7 +3,7 @@ name: Publish to Blogger
 on:
   push:
     branches: [main]
-    paths: ["blog/posts/**", "blog/pages/**"]
+    paths: ["blog/posts/**", "blog/pages/**", "blog/old_posts/**"]
   schedule:
     - cron: "17 */3 * * *"   # backup: picks up anything a push run missed
   workflow_dispatch:

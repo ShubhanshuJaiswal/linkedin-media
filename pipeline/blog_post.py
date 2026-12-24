@@ -70,6 +70,22 @@ def to_html(text):
     return "\n".join(out), labels
 
 
+def link_sources(content, path):
+    """Turn names in the Sources paragraph into links. File lines: exact words as in the Sources line | https://url"""
+    head, mark, tail = content.rpartition("<p><strong>Sources:</strong>")
+    if not mark:
+        raise SystemExit("--source-links given, but the text has no 'Sources:' line")
+    for line in open(path, encoding="utf-8"):
+        words, sep, url = line.strip().rpartition(" | ")
+        if not sep:
+            continue
+        words = html.escape(words.strip())
+        if not url.startswith("https://") or words not in tail:
+            raise SystemExit(f"source link not usable (words must match the Sources line, https only): {line.strip()}")
+        tail = tail.replace(words, f'<a href="{html.escape(url)}">{words}</a>', 1)
+    return head + mark + tail
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--text", required=True)
@@ -85,6 +101,7 @@ def main():
     ap.add_argument("--description", default="", help="140-160 character search description")
     ap.add_argument("--url-slug", default="", help="short phrase the Blogger URL is built from")
     ap.add_argument("--faq", default="", help="file of Q:/A: pairs")
+    ap.add_argument("--source-links", default="", help="file of 'words from the Sources line | https://url' lines")
     a = ap.parse_args()
 
     if len(a.title) > 100:
@@ -107,6 +124,8 @@ def main():
                 f'<img src="{RAW}blog/images/{name}.jpg" alt="{alt}" '
                 f'style="max-width:100%;height:auto;" /></div>')
     content = img_html + "\n" + body_html
+    if a.source_links:
+        content = link_sources(content, a.source_links)
 
     hh, mm = map(int, a.time.split(":"))
     y, mo, d = map(int, a.date.split("-"))

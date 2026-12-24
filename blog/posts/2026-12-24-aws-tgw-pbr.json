@@ -1,45 +1,46 @@
 {
- "date": "2026-12-24",
- "slug": "aws-tgw-pbr",
- "title": "AWS Transit Gateway Policy-Based Routing: Firewall One Subnet, Not All",
- "labels": [
-  "Expert Guides",
-  "AWS",
-  "Transit Gateway",
-  "Cloud Networking",
-  "Network Security",
-  "AWS GovCloud"
- ],
- "publishAt": "2026-12-24T08:00:00+01:00",
- "backfill": false,
- "image": "blog/images/2026-12-24-aws-tgw-pbr.jpg",
- "content": "<div class=\"separator\" style=\"text-align:center;\"><img src=\"https://raw.githubusercontent.com/ShubhanshuJaiswal/linkedin-media/main/blog/images/2026-12-24-aws-tgw-pbr.jpg\" alt=\"Before and after diagram: AWS Transit Gateway with destination-only route tables sending all spoke traffic through an inspection VPC, versus a policy table steering only matched flows to inspection, Direct Connect or VPN\" style=\"max-width:100%;height:auto;\" /></div>\n<p>AWS Transit Gateway no longer routes on the destination alone. Policy-based routing, GA in commercial Regions since July and in both AWS GovCloud (US) Regions since December 14, sends only the flows that need a firewall through it.</p>\n<h2>How AWS Transit Gateway policy tables work</h2>\n<ul>\n  <li>A policy table replaces the route table on an attachment: one or the other, never both</li>\n  <li>Rules match source and destination CIDR, source and destination port, and protocol. Empty fields match anything</li>\n  <li>Each rule points to a route table, not a next hop. Rules run in ascending order (1 to 50,000) and the first match wins</li>\n  <li>No match means the packet is dropped (implicit deny). (PacketDropCountNoPolicy metric, packets-lost-no-policy flow log field)</li>\n</ul>\n<h2>Design scenario: inspect one subnet</h2>\n<p>In the AWS example, rule 100 sends source 10.1.10.0/24 to tgw-rtb-firewall, and rule 200 catches everything else with tgw-rtb-default. After the match, routing is normal: traffic goes to the inspection VPC, the firewall hands it back, and the Transit Gateway looks up the destination in the firewall attachment&#x27;s route table.</p>\n<p>For stateful firewalls, AWS&#x27;s reference design gives every forward rule a matching reverse rule, and appliance mode keeps both directions of a flow on the same firewall endpoint.</p>\n<h2>One table, five patterns</h2>\n<ul>\n  <li>A trusted host pair that bypasses inspection</li>\n  <li>Approved TCP 3306 replication sent direct, replies too</li>\n  <li>Other spoke-to-spoke traffic inspected east-west</li>\n  <li>Spoke A over Direct Connect, Spoke B over VPN</li>\n  <li>A catch-all that sends the rest to inspection</li>\n</ul>\n<h2>Four checks before you associate</h2>\n<p>1. On a Site-to-Site VPN or Connect attachment, a policy table stops BGP route advertisements to that peer. Direct Connect keeps advertising its allowed prefixes</p>\n<p>2. Disassociate the route table first, or the association fails</p>\n<p>3. Port and protocol rules may not apply to fragments: add CIDR-only rules</p>\n<p>4. 20 policy tables per transit gateway (not adjustable), 200 customer rules by default (adjustable)</p>\n<p>No extra charge beyond standard Transit Gateway pricing. Check the user guide for your Region first.</p>\n<p>Which flow would you pull out of your inspection path first?</p>\n<p><strong>Sources:</strong> AWS What&#x27;s New on Transit Gateway policy-based routing GA (Jul 30 and Dec 14, 2026); AWS Networking blog &quot;Introducing policy-based routing for AWS Transit Gateway&quot; (Nov 19, 2026; diagram based on it); AWS Transit Gateway User Guide (policy tables, quotas, flow logs).</p>",
- "seo": {
-  "keyword": "aws transit gateway",
-  "keywords": [
-   "transit gateway",
-   "aws tgw",
-   "aws transit gateway pricing"
+  "date": "2026-12-24",
+  "slug": "aws-tgw-pbr",
+  "title": "AWS Transit Gateway Policy-Based Routing: Firewall One Subnet, Not All",
+  "labels": [
+    "Expert Guides",
+    "AWS",
+    "Transit Gateway",
+    "Cloud Networking",
+    "Network Security",
+    "AWS GovCloud"
   ],
-  "description": "AWS Transit Gateway policy-based routing matches the 5-tuple and steers each flow to a route table. How policy tables work, the design, and four checks.",
-  "url_slug": "aws transit gateway policy routing"
- },
- "faq": [
-  {
-   "q": "What is policy-based routing on AWS Transit Gateway?",
-   "a": "It lets a transit gateway choose a route table based on source and destination IP, source and destination port, and protocol, not just the destination. You attach a policy table to an attachment, and its first matching rule picks the route table that forwards the traffic."
+  "publishAt": "2026-12-24T08:00:00+01:00",
+  "backfill": false,
+  "image": "blog/images/2026-12-24-aws-tgw-pbr.jpg",
+  "content": "<div class=\"separator\" style=\"text-align:center;\"><img src=\"https://raw.githubusercontent.com/ShubhanshuJaiswal/linkedin-media/main/blog/images/2026-12-24-aws-tgw-pbr.jpg\" alt=\"Before and after diagram: AWS Transit Gateway with destination-only route tables sending all spoke traffic through an inspection VPC, versus a policy table steering only matched flows to inspection, Direct Connect or VPN\" style=\"max-width:100%;height:auto;\" /></div>\n<p>AWS Transit Gateway no longer routes on the destination alone. Policy-based routing, GA in commercial Regions since July and in both AWS GovCloud (US) Regions since December 14, sends only the flows that need a firewall through it.</p>\n<h2>How AWS Transit Gateway policy tables work</h2>\n<ul>\n  <li>A policy table replaces the route table on an attachment: one or the other, never both</li>\n  <li>Rules match source and destination CIDR, source and destination port, and protocol. Empty fields match anything</li>\n  <li>Each rule points to a route table, not a next hop. Rules run in ascending order (1 to 50,000) and the first match wins</li>\n  <li>No match means the packet is dropped (implicit deny). (PacketDropCountNoPolicy metric, packets-lost-no-policy flow log field)</li>\n</ul>\n<h2>Design scenario: inspect one subnet</h2>\n<p>In the AWS example, rule 100 sends source 10.1.10.0/24 to tgw-rtb-firewall, and rule 200 catches everything else with tgw-rtb-default. After the match, routing is normal: traffic goes to the inspection VPC, the firewall hands it back, and the Transit Gateway looks up the destination in the firewall attachment&#x27;s route table.</p>\n<p>For stateful firewalls, AWS&#x27;s reference design gives every forward rule a matching reverse rule, and appliance mode keeps both directions of a flow on the same firewall endpoint.</p>\n<h2>One table, five patterns</h2>\n<ul>\n  <li>A trusted host pair that bypasses inspection</li>\n  <li>Approved TCP 3306 replication sent direct, replies too</li>\n  <li>Other spoke-to-spoke traffic inspected east-west</li>\n  <li>Spoke A over Direct Connect, Spoke B over VPN</li>\n  <li>A catch-all that sends the rest to inspection</li>\n</ul>\n<h2>Four checks before you associate</h2>\n<p>1. On a Site-to-Site VPN or Connect attachment, a policy table stops BGP route advertisements to that peer. Direct Connect keeps advertising its allowed prefixes</p>\n<p>2. Disassociate the route table first, or the association fails</p>\n<p>3. Port and protocol rules may not apply to fragments: add CIDR-only rules</p>\n<p>4. 20 policy tables per transit gateway (not adjustable), 200 customer rules by default (adjustable)</p>\n<p>No extra charge beyond standard Transit Gateway pricing. Check the user guide for your Region first.</p>\n<p>Which flow would you pull out of your inspection path first?</p>\n<p><strong>Sources:</strong> AWS What's New on Transit Gateway policy-based routing GA (Jul 30 and Dec 14, 2026); AWS Networking blog <a href=\"https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-policy-based-routing-for-aws-transit-gateway/\">Introducing policy-based routing for AWS Transit Gateway</a> (Nov 19, 2026; diagram based on it); AWS Transit Gateway User Guide (<a href=\"https://docs.aws.amazon.com/vpc/latest/tgw/tgw-policy-tables.html\">policy tables</a>, <a href=\"https://docs.aws.amazon.com/vpc/latest/tgw/transit-gateway-quotas.html\">quotas</a>, <a href=\"https://docs.aws.amazon.com/vpc/latest/tgw/tgw-flow-logs.html\">flow logs</a>).</p>",
+  "seo": {
+    "keyword": "aws transit gateway",
+    "keywords": [
+      "transit gateway",
+      "aws tgw",
+      "aws transit gateway pricing"
+    ],
+    "description": "AWS Transit Gateway policy-based routing matches the 5-tuple and steers each flow to a route table. How policy tables work, the design, and four checks.",
+    "url_slug": "aws transit gateway policy routing"
   },
-  {
-   "q": "What happens to traffic that matches no rule in a Transit Gateway policy table?",
-   "a": "It is dropped by an implicit deny. Drops show in the PacketDropCountNoPolicy metric and in the packets-lost-no-policy field of Transit Gateway flow logs, so add a catch-all rule if unmatched traffic should reach a route table."
-  },
-  {
-   "q": "Does a Transit Gateway policy table affect BGP on a VPN attachment?",
-   "a": "Yes. Associating a policy table with a Site-to-Site VPN or Connect attachment stops the transit gateway from advertising BGP routes to that peer. Direct Connect gateway attachments keep advertising the prefixes in their allowed-prefixes list."
-  },
-  {
-   "q": "How many policy tables can an AWS Transit Gateway have?",
-   "a": "20 policy tables per transit gateway, which is not adjustable. Customer-managed policy table entries default to 200 per transit gateway across all its policy tables, and that quota can be increased."
-  }
- ]
+  "faq": [
+    {
+      "q": "What is policy-based routing on AWS Transit Gateway?",
+      "a": "It lets a transit gateway choose a route table based on source and destination IP, source and destination port, and protocol, not just the destination. You attach a policy table to an attachment, and its first matching rule picks the route table that forwards the traffic."
+    },
+    {
+      "q": "What happens to traffic that matches no rule in a Transit Gateway policy table?",
+      "a": "It is dropped by an implicit deny. Drops show in the PacketDropCountNoPolicy metric and in the packets-lost-no-policy field of Transit Gateway flow logs, so add a catch-all rule if unmatched traffic should reach a route table."
+    },
+    {
+      "q": "Does a Transit Gateway policy table affect BGP on a VPN attachment?",
+      "a": "Yes. Associating a policy table with a Site-to-Site VPN or Connect attachment stops the transit gateway from advertising BGP routes to that peer. Direct Connect gateway attachments keep advertising the prefixes in their allowed-prefixes list."
+    },
+    {
+      "q": "How many policy tables can an AWS Transit Gateway have?",
+      "a": "20 policy tables per transit gateway, which is not adjustable. Customer-managed policy table entries default to 200 per transit gateway across all its policy tables, and that quota can be increased."
+    }
+  ],
+  "updated": "2026-12-24T21:00:00+01:00"
 }

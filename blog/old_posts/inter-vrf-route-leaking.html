@@ -1,0 +1,142 @@
+<p><em>First published in 2014. Text revised in December 2026; the lab configuration and output are the originals.</em></p>
+<p>Inter-VRF route leaking lets two separated networks reach a shared server without reaching each other. On Cisco IOS, you do it with route targets: each department's VRF imports the server's routes, the server's VRF imports both departments' routes, and neither department imports the other's.</p>
+<div style="text-align:center"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEja95kptfaPCgTiZn34___XWVH4iNKeJLeQXKZ5mEXXyEZHhZRC3Z17hVIqeNbSYLuepJO82A5-4bBBEXeDy1rBiLKpb1Kr9vfwpKAA6mkHZhQVuo-ftdppVji9g-JS22kFXCnlrXmA4WOw/s1600/blog01.png" alt="Lab topology: an office router and a data center router joined by one link that carries two VRFs" style="max-width:100%;height:auto" /></div>
+<h2>What was the requirement?</h2>
+<p>A client wanted two departments kept apart by VRFs on one Layer 3 switch, while both used a server in a remote data center. In this lab, R1 is the office router and R2 is the data center router. The routing protocol is OSPF.</p>
+<h2>Step 1: carry both VRFs over one link</h2>
+<p>There is a single link between the sites, so each VRF gets its own 802.1Q subinterface.</p>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>R1:
+ip vrf LAB1
+ rd 2000:1
+!
+ip vrf LAB2
+ rd 3000:1
+!
+interface FastEthernet0/0.1
+ encapsulation dot1Q 2
+ ip vrf forwarding LAB1
+ ip address 10.10.10.1 255.255.255.252
+!
+interface FastEthernet0/0.2
+ encapsulation dot1Q 3
+ ip vrf forwarding LAB2
+ ip address 10.10.10.5 255.255.255.252
+R2:
+ip vrf LAB1
+ rd 2000:1
+!
+ip vrf LAB2
+ rd 3000:1
+!
+interface FastEthernet0/0.1
+ encapsulation dot1Q 2
+ ip vrf forwarding LAB1
+ ip address 10.10.10.2 255.255.255.252
+!
+interface FastEthernet0/0.2
+ encapsulation dot1Q 3
+ ip vrf forwarding LAB2
+ ip address 10.10.10.6 255.255.255.252</code></pre>
+<h2>Step 2: run OSPF in each VRF</h2>
+<p>Each VRF needs its own OSPF process.</p>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>R1:
+router ospf 10 vrf LAB1
+ router-id 1.1.1.1
+ log-adjacency-changes
+ network 10.10.10.1 0.0.0.0 area 0
+ network 172.16.1.1 0.0.0.0 area 0
+!
+router ospf 20 vrf LAB2
+ router-id 1.1.1.2
+ log-adjacency-changes
+ network 10.10.10.5 0.0.0.0 area 0
+ network 172.16.2.1 0.0.0.0 area 0
+R2:
+router ospf 10 vrf LAB1
+ router-id 2.2.2.2
+ log-adjacency-changes
+ network 10.10.10.2 0.0.0.0 area 0
+!
+router ospf 20 vrf LAB2
+ router-id 2.2.2.3
+ log-adjacency-changes
+ network 10.10.10.6 0.0.0.0 area 0</code></pre>
+<h2>Step 3: put the server in its own VRF</h2>
+<p>A loopback on R2 stands in for the data center server.</p>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>ip vrf SERVER
+ rd 4000:1
+!
+interface Loopback10
+ ip vrf forwarding SERVER
+ ip address 192.168.1.1 255.255.255.255
+!</code></pre>
+<h2>Step 4: leak routes with route targets</h2>
+<p>LAB1 and LAB2 both import the SERVER route target. SERVER imports both of theirs. LAB1 and LAB2 never import each other, so the departments stay separate.</p>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>R2:
+ip vrf LAB1
+ route-target export 2.2.2.2:1
+ route-target import 2.2.2.4:1
+!
+ip vrf LAB2
+ route-target export 2.2.2.3:1
+ route-target import 2.2.2.4:1
+!
+ip vrf SERVER
+ route-target export 2.2.2.4:1
+ route-target import 2.2.2.2:1
+ route-target import 2.2.2.3:1
+!</code></pre>
+<h2>Step 5: use BGP to move the routes</h2>
+<p>Route targets work on BGP routes, so R2 redistributes OSPF into BGP for each VRF and back again. No BGP neighbor is needed, because everything happens inside R2.</p>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>router bgp 100
+ no synchronization
+ bgp router-id 2.2.2.5
+ bgp log-neighbor-changes
+ no auto-summary
+!
+address-family ipv4 vrf LAB1
+no synchronization
+redistribute ospf 10 vrf LAB1
+exit-address-family
+!
+address-family ipv4 vrf LAB2
+no synchronization
+redistribute ospf 20 vrf LAB2
+exit-address-family
+!
+address-family ipv4 vrf SERVER
+no synchronization
+network 192.168.1.1 mask 255.255.255.255
+exit-address-family
+!
+router ospf 10 vrf LAB1
+ redistribute bgp 100 subnets
+!
+router ospf 20 vrf LAB2
+ redistribute bgp 100 subnets
+!</code></pre>
+<h2>Does it work?</h2>
+<p>R1 now has a route to the server in both VRFs. This is LAB1, where the server appears as an OSPF external route:</p>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>192.168.1.0/32 is subnetted, 1 subnets
+O E2     192.168.1.1 [110/1] via 10.10.10.2, 00:31:47, FastEthernet0/0.1</code></pre>
+<p>Pings from both VRFs reach the server:</p>
+<pre style="background:#f4f4f4;padding:12px;overflow-x:auto;font-size:.9em"><code>R1#ping vrf LAB1 192.168.1.1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 192.168.1.1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 32/45/60 ms
+R1#ping vrf LAB2 192.168.1.1
+Type escape sequence to abort.
+Sending 5, 100-byte ICMP Echos to 192.168.1.1, timeout is 2 seconds:
+!!!!!
+Success rate is 100 percent (5/5), round-trip min/avg/max = 36/48/56 ms</code></pre>
+<h2>What to check before you use this in production</h2>
+<ul>
+  <li>Filter what you redistribute. A route map keeps unwanted prefixes out of BGP and OSPF.</li>
+  <li>Avoid overlapping addresses. The server cannot answer two departments that use the same subnet.</li>
+  <li>Leaked routes bypass the separation for that server, so add an access list or firewall in front of it.</li>
+  <li>Newer IOS releases use <code>vrf definition</code> in place of <code>ip vrf</code>.</li>
+</ul>
+<p><strong>Sources:</strong> <a href="https://www.rfc-editor.org/rfc/rfc4364">RFC 4364, BGP/MPLS IP VPNs</a> (route targets); <a href="https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe-17/products-installation-and-configuration-guides-list.html">Cisco IOS XE 17 configuration guides</a> (IP Routing).</p>
+<h2>Keep reading</h2>
+<ul><li><a href="https://network-enthusiast.blogspot.com/2014/07/dhcp-server-located-in-different-vrf.html">DHCP Server in a Different VRF: ip helper-address vrf Explained</a></li></ul>
