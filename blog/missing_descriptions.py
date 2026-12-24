@@ -1,13 +1,13 @@
-"""List live posts on the three blogs that have no search description, with the one already written for them, if any.
+"""List live posts on his Blogger blogs that have no search description, with the one already written for them, if any.
 Usage: python3 -B blog/missing_descriptions.py [path to a finance-blog clone]   -> JSON list
 """
 import json, re, sys, urllib.request, html
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-BLOGS = {"network-enthusiast": "3001778460951866345", "financeineverydaylife": "1606679267071833560", "onesmallhabitaday": "296424209531543397"}
+BLOGS = {"network-enthusiast": "3001778460951866345", "financeineverydaylife": "1606679267071833560", "onesmallhabitaday": "296424209531543397", "confessionsanswered": "1414076415014295029"}
 g = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 Chrome/130"}), timeout=30).read().decode("utf-8", "replace")
 here = Path(__file__).resolve().parent
-dirs = [here / "posts"] + ([Path(sys.argv[1]) / d for d in ("posts", "archive", "habits/posts")] if len(sys.argv) > 1 else [])
+dirs = [here / "posts"] + ([Path(sys.argv[1]) / d for d in ("posts", "archive", "habits/posts", "confessions/posts")] if len(sys.argv) > 1 else [])
 written = {}
 for d in dirs:
     for f in d.glob("*.json"):
