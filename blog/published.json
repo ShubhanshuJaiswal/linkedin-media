@@ -4,7 +4,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/gcp-private-service-connect-interfaces.html",
     "status": "LIVE",
     "publishAt": "2026-12-21T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "Google Cloud",
@@ -19,7 +19,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/vcf-91-evpn-vxlan-interop-nsx-routes.html",
     "status": "LIVE",
     "publishAt": "2026-12-07T15:18:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "Data Center",
@@ -34,7 +34,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/amazon-vpc-sse-connect-put-your-sse.html",
     "status": "LIVE",
     "publishAt": "2026-12-08T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "AWS",
@@ -49,7 +49,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/azure-virtual-wan-routing-intent.html",
     "status": "LIVE",
     "publishAt": "2026-12-09T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "Azure",
@@ -64,7 +64,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/cisco-sd-wan-262-what-happens-when-your.html",
     "status": "LIVE",
     "publishAt": "2026-12-10T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "Cisco SDWAN",
@@ -79,7 +79,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/zscaler-zpa-private-app-access-with.html",
     "status": "LIVE",
     "publishAt": "2026-12-11T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "Zero Trust",
@@ -94,7 +94,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/google-cloud-ncc-reach-every-vpc-from.html",
     "status": "LIVE",
     "publishAt": "2026-12-12T08:30:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "Google Cloud",
@@ -109,7 +109,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/your-virtual-lab-said-ok-will-real.html",
     "status": "LIVE",
     "publishAt": "2026-12-13T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "Cisco Dev Net",
@@ -124,7 +124,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/cisco-aci-epg-to-esg-microsegment-live.html",
     "status": "LIVE",
     "publishAt": "2026-12-14T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "Cisco ACI",
@@ -139,7 +139,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/aws-interconnect-multicloud-private.html",
     "status": "LIVE",
     "publishAt": "2026-12-15T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "AWS",
@@ -154,7 +154,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/vcf-91-vlan-extension-move-workloads.html",
     "status": "LIVE",
     "publishAt": "2026-12-16T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "VMware",
@@ -169,7 +169,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/azure-route-server-route-maps-stop.html",
     "status": "LIVE",
     "publishAt": "2026-12-17T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "Azure",
@@ -184,7 +184,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/zero-trust-branch-stop-one-hacked.html",
     "status": "LIVE",
     "publishAt": "2026-12-18T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "Zero Trust",
@@ -199,7 +199,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/evpn-subnet-slicing-why-your-smallest.html",
     "status": "LIVE",
     "publishAt": "2026-12-19T09:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "EVPN",
@@ -214,7 +214,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/cisco-sd-wan-enhanced-aar-leave-dying.html",
     "status": "LIVE",
     "publishAt": "2026-12-20T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "SDWAN",
@@ -229,7 +229,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/vmware-nsx-vpc-four-gates.html",
     "status": "SCHEDULED",
     "publishAt": "2026-12-22T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "VMware NSX",
@@ -244,7 +244,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/zero-trust-network-service-accounts.html",
     "status": "SCHEDULED",
     "publishAt": "2026-12-23T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "Zero Trust",
@@ -259,7 +259,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/wifi-connected-but-no-internet.html",
     "status": "SCHEDULED",
     "publishAt": "2026-12-23T14:00:00+01:00",
-    "seo": 1
+    "seo": 2
   },
   "old:8023665535745396497": {
     "status": "2014 post",
@@ -268,7 +268,8 @@
       "DHCP",
       "VRF",
       "Cisco"
-    ]
+    ],
+    "hash": "0b73cbfc5fb8129d74f71d217195e6a4b669cdc169956443e8729ae8d445e142"
   },
   "old:6958367721901320769": {
     "status": "2014 post",
@@ -277,7 +278,8 @@
       "Spanning Tree",
       "Switching",
       "Cisco"
-    ]
+    ],
+    "hash": "083e445bc333719624cbb943a8a2b381e0d924abbd7ae526b8bb38c17895040b"
   },
   "old:8228709493835698900": {
     "status": "2014 post",
@@ -286,7 +288,8 @@
       "DHCP",
       "Network Security",
       "Switching"
-    ]
+    ],
+    "hash": "d552b59e67f5ff15b13783272ad79201a69228d66702f7021f4c40b3fc85f6e0"
   },
   "old:1241080872081228428": {
     "status": "2014 post",
@@ -295,14 +298,15 @@
       "VRF",
       "Routing",
       "Cisco"
-    ]
+    ],
+    "hash": "0061c00f20e49918afc89918c14a7f75ca583fb938f7b85ab521d10ad2fa46a6"
   },
   "2026-12-24-aws-tgw-pbr.json": {
     "postId": "3812070900495423969",
     "url": "https://network-enthusiast.blogspot.com/2026/12/aws-transit-gateway-policy-routing.html",
     "status": "SCHEDULED",
     "publishAt": "2026-12-24T08:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Expert Guides",
       "AWS",
@@ -317,7 +321,7 @@
     "url": "https://network-enthusiast.blogspot.com/2026/12/why-is-my-computer-so-slow.html",
     "status": "SCHEDULED",
     "publishAt": "2026-12-24T14:00:00+01:00",
-    "seo": 1,
+    "seo": 2,
     "labels": [
       "Computer Help",
       "Slow Computer",
