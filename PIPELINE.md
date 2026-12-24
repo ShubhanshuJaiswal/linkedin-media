@@ -192,8 +192,10 @@ The blog gets a real article, not the LinkedIn text pasted in. The LinkedIn post
 - **Ending**: a "How to start" or checks section and `## The bottom line` with a clear recommendation. No LinkedIn-style closing question.
 - **Links**: 1-2 links in the text to related earlier posts, with real URLs from `blog/published.json` (status LIVE only).
 - **Facts**: the same rule as the video and LinkedIn text: every product fact, number and command from a source opened today. General networking
-  explanation and arithmetic are fine; label made-up examples as examples. Never invent experience, tests, customers or results for the owner,
-  and do not write "I" or "in my experience" for him.
+  explanation and arithmetic are fine; label made-up examples as examples. Never invent experience, tests, customers or results for the owner.
+  First person is allowed only for facts in `blog/EXPERIENCE.md`, used exactly by its rules. When the topic matches a row there, add one short
+  "From my own projects" section before the bottom line and the label "From My Projects" (in the post's .json). Otherwise no "I".
+  Posts with "blogOnly": true are not for LinkedIn or Buffer.
 - **Voice**: plain American English, short sentences, no filler, no hype.
 
 ## Blog SEO (owner, 2026-12-21)
