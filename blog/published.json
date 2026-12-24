@@ -329,5 +329,20 @@
       "Mac",
       "Laptop"
     ]
+  },
+  "2026-12-25-sdwan-api-sessions.json": {
+    "postId": "5937138263592282875",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/cisco-sd-wan-api-sessions.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-25T08:00:00+01:00",
+    "seo": 2,
+    "labels": [
+      "Expert Guides",
+      "Cisco SDWAN",
+      "Dev Net",
+      "Network Automation",
+      "Net Dev Ops",
+      "API"
+    ]
   }
 }
