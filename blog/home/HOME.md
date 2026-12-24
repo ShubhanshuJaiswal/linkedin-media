@@ -67,7 +67,7 @@ The expert posts (PIPELINE.md) are separate; do not touch them.
 - [ ] when to replace your router
 
 ## Queue: computer
-- [ ] why is my computer so slow (14,800)
+- [x] why is my computer so slow (14,800) 2026-12-24
 - [ ] printer offline (6,600)
 - [ ] blue screen of death (18,100)
 - [ ] how to free up disk space (3,600)

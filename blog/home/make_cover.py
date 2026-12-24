@@ -21,6 +21,9 @@ def arcs(c, x, y, k, w=9, n=3, s=17):
     dot(c, x, y, w*.8, k)
 def phone(c, x, y): rr(c, x-42, y-78, 84, 156, 16); f(c, INK); rr(c, x-34, y-64, 68, 128, 6); f(c, WH); arcs(c, x, y+20, OR, 8, 3, 15)
 def laptop(c, x, y): rr(c, x-82, y-62, 164, 106, 10); f(c, INK); c.rectangle(x-72, y-52, 144, 86); f(c, WH); arcs(c, x, y+16, OR, 8, 3, 15); rr(c, x-104, y+48, 208, 18, 9); f(c, DK)
+def slowpc(c, x, y):
+    rr(c, x-82, y-62, 164, 106, 10); f(c, INK); c.rectangle(x-72, y-52, 144, 86); f(c, WH); rr(c, x-104, y+48, 208, 18, 9); f(c, DK)
+    for i in range(8): t = i*math.pi/4; dot(c, x+26*math.cos(t), y-9+26*math.sin(t), 6.5, OR if i < 4 else GR)
 def tv(c, x, y): rr(c, x-98, y-66, 196, 118, 10); f(c, INK); c.rectangle(x-88, y-56, 176, 98); f(c, WH); c.move_to(x-18, y-32); c.line_to(x+24, y-7); c.line_to(x-18, y+18); c.close_path(); f(c, OR); rr(c, x-46, y+62, 92, 12, 6); f(c, INK)
 def console(c, x, y):
     rr(c, x-88, y-42, 176, 88, 44); f(c, INK); c.rectangle(x-60, y-7, 44, 14); f(c, WH); c.rectangle(x-45, y-22, 14, 44); f(c, WH)
@@ -69,8 +72,8 @@ def spark(c, x, y):
         for i in range(1, 9): t = -math.pi/2+i*math.pi/4; q = r if i % 2 == 0 else r*.3; c.line_to(a+q*math.cos(t), b+q*math.sin(t))
         c.close_path(); f(c, OR)
 def satellite(c, x, y): c.save(); c.translate(x, y-8); c.rotate(-.5); [(c.rectangle(d, -24, 52, 48), f(c, OR)) for d in (-88, 36)]; rr(c, -26, -32, 52, 64, 8); f(c, DK); c.restore(); arcs(c, x, y+78, OR, 7, 2, 15)
-NODES = {k: globals()[k] for k in "phone laptop tv console router modem globe extender house wall lock gauge cable printer battery plug disk heat speaker gear apps key shield spark satellite".split()}
-NAMES = dict(phone="Phone", laptop="Computer", tv="TV", console="Console", router="Router", modem="Modem", globe="Internet", extender="Extender", house="Home", wall="Walls", lock="Password", gauge="Speed", cable="Ethernet", printer="Printer", battery="Battery", plug="Charger", disk="Storage", heat="Heat", speaker="Sound", gear="Settings", apps="Apps", key="Passkey", shield="Security", spark="AI", satellite="Satellite")
+NODES = {k: globals()[k] for k in "phone laptop slowpc tv console router modem globe extender house wall lock gauge cable printer battery plug disk heat speaker gear apps key shield spark satellite".split()}
+NAMES = dict(phone="Phone", laptop="Computer", slowpc="Computer", tv="TV", console="Console", router="Router", modem="Modem", globe="Internet", extender="Extender", house="Home", wall="Walls", lock="Password", gauge="Speed", cable="Ethernet", printer="Printer", battery="Battery", plug="Charger", disk="Storage", heat="Heat", speaker="Sound", gear="Settings", apps="Apps", key="Passkey", shield="Security", spark="AI", satellite="Satellite")
 
 def draw(cover, out, series="Home network help"):
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)
