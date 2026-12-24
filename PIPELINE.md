@@ -161,14 +161,16 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    after 60 s (raw.githubusercontent can lag right after a push).
 
 ## Blogger cross-post (owner, 2026-12-21)
-The same blog article also goes to https://network-enthusiast.blogspot.com/ at the same 08:00 time. Before the commit in Publish step 1:
-1. Save the final blog text (exactly what goes to LinkedIn, hashtag line last) to `/home/claude/work/blog.txt`.
+A longer blog version of the same topic goes to https://network-enthusiast.blogspot.com/ at the same 08:00 time (owner, 2026-12-24:
+"when you post on blogs, make it like blog"). It is NOT the LinkedIn text; see "Blog article" below. Before the commit in Publish step 1:
+1. Save the final LinkedIn text (hashtag line last) to `/home/claude/work/blog.txt`: only its Sources line and hashtags are used on the blog.
+   Then write the blog article to `/home/claude/work/article.md` and check it with `python3 pipeline/blog_body.py /home/claude/work/article.md`.
 2. Blog SEO (owner, 2026-12-21; see "Blog SEO" below): pick the primary keyword and 2-4 secondary keywords from
    `blog/KEYWORDS.md`, write the title, a 140-160 character search description, a short URL phrase and 3-4 FAQ pairs
    in /home/claude/work/faq.txt ("Q: ..." line, "A: ..." line, blank line between pairs).
    Title: the topic and the stake in plain words, 50-70 characters, no emoji, no hashtags, STARTING WITH THE PRIMARY KEYWORD
    as people search it (e.g. "Private Service Connect Interfaces: Fence Managed Service Egress to One Subnet").
-3. From the repo root: `python3 pipeline/blog_post.py --text /home/claude/work/blog.txt --date <posting-date> --slug <slug>
+3. From the repo root: `python3 pipeline/blog_post.py --article /home/claude/work/article.md --text /home/claude/work/blog.txt --date <posting-date> --slug <slug>
    --title "<title>" --image final/blog_image.jpg --alt "<the Buffer image alt text>" --keyword "<primary>"
    --keywords "<secondary 1>, <secondary 2>" --description "<140-160 chars>" --url-slug "<primary keyword + 1-3 words>"
    --faq /home/claude/work/faq.txt --source-links /home/claude/work/sources.txt` (use `--time` if the LinkedIn blog slot moved).
@@ -181,6 +183,19 @@ The same blog article also goes to https://network-enthusiast.blogspot.com/ at t
    secrets are not set, or fails, report it in the summary (setup steps: blog/README.md); the post stays queued and goes
    out on a later run.
 
+## Blog article (owner, 2026-12-24)
+The blog gets a real article, not the LinkedIn text pasted in. The LinkedIn post stays short and unchanged. Read two recent posts in
+`blog/posts/` (for example 2026-12-20-sdwan-eaar and 2026-12-24-aws-tgw-pbr) for the style, then write 600-900 words:
+- **Opening**: two short paragraphs that set up the problem a reader recognizes, then say what the article covers. The answer comes early.
+- **Body**: 5-8 `##` headings, mostly the questions an engineer would ask. Explain in full sentences and say why something matters.
+  Lists only for real lists or steps. Include a comparison table and one worked example with concrete numbers or commands.
+- **Ending**: a "How to start" or checks section and `## The bottom line` with a clear recommendation. No LinkedIn-style closing question.
+- **Links**: 1-2 links in the text to related earlier posts, with real URLs from `blog/published.json` (status LIVE only).
+- **Facts**: the same rule as the video and LinkedIn text: every product fact, number and command from a source opened today. General networking
+  explanation and arithmetic are fine; label made-up examples as examples. Never invent experience, tests, customers or results for the owner,
+  and do not write "I" or "in my experience" for him.
+- **Voice**: plain American English, short sentences, no filler, no hype.
+
 ## Blog SEO (owner, 2026-12-21)
 Goal: the Network Enthusiast posts get found on Google by engineers searching for the technology.
 - **US audience (owner, 2026-12-23)**: write for US network engineers. American spelling, US search volumes (first table in
@@ -190,9 +205,8 @@ Goal: the Network Enthusiast posts get found on Google by engineers searching fo
   matches the post and has the most searches (prefer the short form people type: "ZTNA", "PrivateLink", "ExpressRoute",
   "Cisco SD-WAN", "Cisco ACI"). If the topic is not in the file, use the term the vendor docs use in their titles.
 - **Title** starts with the primary keyword; 50-70 characters; states the stake.
-- **The LinkedIn text stays exactly as posted** (it is the article body). The SEO extras live around it: the title,
-  `--description`, `--url-slug`, `--keywords` and the FAQ. The primary keyword should appear naturally in the first
-  sentence of the article and in one heading; write the LinkedIn text that way from the start, never stuff keywords.
+- **The LinkedIn text stays exactly as posted on LinkedIn**; the blog has its own article (above). The primary keyword should appear
+  naturally in the first two paragraphs and in one heading. Never stuff keywords.
 - **FAQ**: 3-4 questions an engineer would type into Google about this topic ("Does ZPA need inbound firewall ports?"),
   each answered in 1-3 factual sentences from today's sources (same accuracy rules as the post).
 - **Linked sources (2026-12-24 audit)**: the blog copy must link its sources. Write /home/claude/work/sources.txt with one line per

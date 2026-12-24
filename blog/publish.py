@@ -16,7 +16,7 @@ API = "https://www.googleapis.com/blogger/v3"
 BLOG_URL = os.environ.get("BLOG_URL", "https://network-enthusiast.blogspot.com/")
 MAX_AGE_DAYS = 7
 PAUSE_S = 30  # older unpublished posts are skipped, not flooded onto the blog
-SEO_VERSION = 2  # bump to re-apply enrich() to every published post once
+SEO_VERSION = 3  # bump to re-apply enrich() to every published post once
 RAW = "https://raw.githubusercontent.com/ShubhanshuJaiswal/linkedin-media/main/"
 AUTHOR = "Shubhanshu Jaiswal"
 PERSON = {"@type": "Person", "name": AUTHOR, "url": BLOG_URL.rstrip("/") + "/p/about.html",
@@ -90,11 +90,25 @@ def call(method, url, token=None, body=None, form=None):
         raise ApiError(e.code, f"{method} {url.split('?')[0]} -> HTTP {e.code}: {e.read().decode()[:500]}")
 
 
+def digest(name):
+    """Fingerprint of a post's text, so an edited file is sent to Blogger again."""
+    f = HERE / "posts" / name
+    if not f.exists():
+        return None
+    p = json.loads(f.read_text(encoding="utf-8"))
+    return hashlib.sha256(json.dumps([p["content"], p.get("faq", [])], ensure_ascii=False).encode()).hexdigest()
+
+
+def seo_todo(ledger):
+    """Published posts to update in place: SEO_VERSION changed, or the text in blog/posts/ was edited."""
+    return [(n, r) for n, r in sorted(ledger.items())
+            if r.get("postId") and r.get("status") in ("LIVE", "SCHEDULED") and digest(n)
+            and (r.get("seo", 0) < SEO_VERSION or r.get("hash") != digest(n))]
+
+
 def refresh_seo(bid, token, ledger):
-    """Apply enrich() once to posts published before it existed (or before SEO_VERSION changed)."""
-    todo = [(n, r) for n, r in sorted(ledger.items())
-            if r.get("postId") and r.get("status") in ("LIVE", "SCHEDULED") and r.get("seo", 0) < SEO_VERSION]
-    for i, (name, rec) in enumerate(todo):
+    """Send enrich()ed content again for the posts in seo_todo()."""
+    for i, (name, rec) in enumerate(seo_todo(ledger)):
         try:
             post = json.loads((HERE / "posts" / name).read_text(encoding="utf-8"))
         except FileNotFoundError:
@@ -109,7 +123,7 @@ def refresh_seo(bid, token, ledger):
             if e.code == 429:
                 break
             continue
-        rec["seo"] = SEO_VERSION
+        rec["seo"], rec["hash"] = SEO_VERSION, digest(name)
         LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
         print(f"{name}: SEO update applied")
 
@@ -224,8 +238,7 @@ def main():
             continue
         pending.append((p, post, when))
 
-    needs_seo = any(r.get("postId") and r.get("status") in ("LIVE", "SCHEDULED")
-                    and r.get("seo", 0) < SEO_VERSION for r in ledger.values())
+    needs_seo = bool(seo_todo(ledger))
     if not pending and not needs_seo and not expert_todo(ledger) and not old_todo(ledger) and not rewritten_todo(ledger) and not page_todo()[0]:
         print("Nothing to publish.")
     elif not (cid and secret and refresh):
@@ -277,7 +290,7 @@ def main():
                 except ApiError as e:
                     print(f"::warning::{p.name}: published, but the title is still '{url_title}': {e}")
             ledger[p.name] = {"postId": done.get("id"), "url": done.get("url"),
-                              "status": done.get("status"), "publishAt": post["publishAt"], "seo": SEO_VERSION,
+                              "status": done.get("status"), "publishAt": post["publishAt"], "seo": SEO_VERSION, "hash": digest(p.name),
                               "labels": post.get("labels", [])}
             LEDGER.write_text(json.dumps(ledger, indent=2) + "\n")
             print(f"{p.name}: {done.get('status')} {done.get('url')}")

@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Turn the day's LinkedIn blog text into a Blogger post queued in blog/posts/.
 
+The article itself is a separate, longer text written for the blog (--article, light Markdown, see blog_body.py).
+The LinkedIn text (--text) only supplies the Sources line and the hashtags (labels).
+
 Usage (from the repo root):
-  python3 pipeline/blog_post.py --text posts.md --date 2026-12-22 --slug aws-sse-connect \
+  python3 pipeline/blog_post.py --article article.md --text posts.md --date 2026-12-22 --slug aws-sse-connect \
       --title "How AWS ... " --image final/blog_image.jpg [--alt "..."] \
       [--keyword "aws privatelink" --keywords "a, b, c" --description "..." --url-slug "..." --faq faq.txt]
 
@@ -18,6 +21,8 @@ import argparse, html, json, re, shutil, sys, unicodedata
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+import blog_body
 
 REPO = Path(__file__).resolve().parent.parent
 RAW = "https://raw.githubusercontent.com/ShubhanshuJaiswal/linkedin-media/main/"
@@ -88,7 +93,8 @@ def link_sources(content, path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--text", required=True)
+    ap.add_argument("--article", required=True, help="the blog version, 600-900 words of light Markdown (see blog_body.py)")
+    ap.add_argument("--text", required=True, help="the LinkedIn text: only its Sources line and hashtags are used")
     ap.add_argument("--date", required=True, help="posting date YYYY-MM-DD")
     ap.add_argument("--slug", required=True)
     ap.add_argument("--title", required=True)
@@ -108,6 +114,14 @@ def main():
         sys.exit("title longer than 100 characters")
     body = blog_section(Path(a.text).read_text(encoding="utf-8"))
     body_html, labels = to_html(body)
+    article = Path(a.article).read_text(encoding="utf-8")
+    bad = blog_body.problems(article)
+    if bad:
+        sys.exit("--article is not ready: " + "; ".join(bad))
+    sources = [l for l in body_html.splitlines() if l.startswith("<p><strong>Sources:")]
+    if not sources:
+        sys.exit("no 'Sources:' line in --text")
+    body_html = blog_body.to_html(article) + "\n" + sources[-1]
     if not labels:
         sys.exit("no hashtag line found: the blog text must end with its hashtags")
 
