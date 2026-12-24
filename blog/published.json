@@ -55,13 +55,14 @@
     "seo": 3,
     "labels": [
       "Expert Guides",
+      "From My Projects",
       "Azure",
       "Virtual WAN",
       "Cloud Networking",
       "Network Security",
       "Network Engineering"
     ],
-    "hash": "4c5b7cecc846252f9945940c7a129dbf25094375153088b256d2836afd40a046"
+    "hash": "2fc3b71b46fb75e243053ab6afe864cbbaaa83bbb567e122d73bae789da288ee"
   },
   "2026-12-10-sdwan-resilient-data-plane.json": {
     "postId": "1904467802002675242",
@@ -71,13 +72,14 @@
     "seo": 3,
     "labels": [
       "Expert Guides",
+      "From My Projects",
       "Cisco SDWAN",
       "SDWAN",
       "Network Engineering",
       "Post Quantum",
       "Network Resilience"
     ],
-    "hash": "9210178e08a51f233512e2e1f2f26e6a30675a079eb6bbbd03907aeb6f68c268"
+    "hash": "64ba3d52b7772372e9ec8b9aab6876d572c833e31901effe16cad3a66077d637"
   },
   "2026-12-11-zpa-inside-out.json": {
     "postId": "276780780317067451",
@@ -135,13 +137,14 @@
     "seo": 3,
     "labels": [
       "Expert Guides",
+      "From My Projects",
       "Cisco ACI",
       "Data Center",
       "Microsegmentation",
       "Network Security",
       "Zero Trust"
     ],
-    "hash": "937bd848c16bdf194d9d922d40e079344a2e138250b4a89782b7e82f37202a3a"
+    "hash": "b6a6f7ca90e814969481c0a326d1df16da6ceea4859f845730f3ed463f174a04"
   },
   "2026-12-15-aws-interconnect-multicloud.json": {
     "postId": "7345882091777485388",
@@ -231,13 +234,14 @@
     "seo": 3,
     "labels": [
       "Expert Guides",
+      "From My Projects",
       "SDWAN",
       "Cisco",
       "Network Design",
       "WAN",
       "Network Engineering"
     ],
-    "hash": "835cfe1c560a1a7d9884543533d2cc9f1590fbde16ff40ee48394e4377a62308"
+    "hash": "349117c4b6be73ae3cedab836d5ea02cb0db24f4347b3d405f940cd24494e5d2"
   },
   "2026-12-22-nsx-vpc-four-gates.json": {
     "postId": "1312827326474458742",
@@ -365,5 +369,73 @@
       "API"
     ],
     "hash": "ce02cc344ba1f3f0520a16b98f2a95dfe89bbb809b0c3f9f48e74420dd6628c0"
+  },
+  "2026-12-26-sdwan-brownout-ipsla.json": {
+    "postId": "6440080736294142813",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/sd-wan-brownout-ip-sla.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-26T16:00:00+01:00",
+    "seo": 3,
+    "hash": "051d169ae6606c44114fdb60ce6fde4e822cdcb613afdf84c0f659085e981acf",
+    "labels": [
+      "Expert Guides",
+      "From My Projects",
+      "Aruba EdgeConnect",
+      "SD-WAN",
+      "Zscaler",
+      "IP SLA",
+      "WAN"
+    ]
+  },
+  "2026-12-28-ecmp-unequal-links.json": {
+    "postId": "8032371995694394070",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/ecmp-routing-unequal-links.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-28T16:00:00+01:00",
+    "seo": 3,
+    "hash": "64d941af8601633753e1de839ecf75d38549856c4e5139233cbb7404e7ff245d",
+    "labels": [
+      "Expert Guides",
+      "From My Projects",
+      "Routing",
+      "ECMP",
+      "VRRP",
+      "IPsec",
+      "SD-WAN"
+    ]
+  },
+  "2026-12-30-microbursts-850-mbps.json": {
+    "postId": "935123387960333625",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/packet-loss-microbursts-wan.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-30T16:00:00+01:00",
+    "seo": 3,
+    "hash": "98bbba6eb35c2f0815037313f79bdfe4c142e1a59fbacf555050a9c0bede8940",
+    "labels": [
+      "Expert Guides",
+      "From My Projects",
+      "WAN",
+      "QoS",
+      "Troubleshooting",
+      "Cisco",
+      "SD-WAN"
+    ]
+  },
+  "2027-01-02-sdwan-migration-220-sites.json": {
+    "postId": "513012625110972474",
+    "url": "https://network-enthusiast.blogspot.com/2027/01/sd-wan-migration-checklist.html",
+    "status": "SCHEDULED",
+    "publishAt": "2027-01-02T16:00:00+01:00",
+    "seo": 3,
+    "hash": "6cb31ff58f76e3ac72af77308711c896a83da53254154a552af417eb2872e69f",
+    "labels": [
+      "Expert Guides",
+      "From My Projects",
+      "Cisco SD-WAN",
+      "SD-WAN",
+      "Viptela",
+      "Network Design",
+      "WAN"
+    ]
   }
 }
