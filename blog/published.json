@@ -452,5 +452,21 @@
       "iOS 27",
       "Apple Intelligence"
     ]
+  },
+  "2026-12-26-azure-nsp.json": {
+    "postId": "121131822769224435",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/azure-network-security-perimeter.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-26T08:00:00+01:00",
+    "seo": 3,
+    "hash": "9ffb7b8d1aaa0044f2bb27c1cfe45497b170b756e867cefde30400f103f08ba6",
+    "labels": [
+      "Expert Guides",
+      "Azure",
+      "Network Security",
+      "Zero Trust",
+      "Cloud Networking",
+      "Azure Private Link"
+    ]
   }
 }
