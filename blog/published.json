@@ -437,5 +437,20 @@
       "Network Design",
       "WAN"
     ]
+  },
+  "2026-12-25-home-what-is-siri-ai.json": {
+    "postId": "7073442386889554239",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/what-is-siri-ai.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-25T14:00:00+01:00",
+    "seo": 3,
+    "hash": "c4f4c1db9cf6a1556ff7328d48ea832bc5a914d0e7c832afa05c5b650b72a0f8",
+    "labels": [
+      "New Tech Explained",
+      "Siri AI",
+      "iPhone",
+      "iOS 27",
+      "Apple Intelligence"
+    ]
   }
 }
