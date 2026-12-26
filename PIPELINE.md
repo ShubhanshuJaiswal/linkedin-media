@@ -138,6 +138,9 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    draws a symbolic session table that fills, keeps one reused cell lit, or turns the least recently used cell coral; see examples/script_sdwanapi.py).
    `nsp` (Azure Network Security Perimeter: perimeter zone around PaaS members, profile, log workspace, outside callers (CIDR / service tag /
    Private Link) and outbound destinations (allowed FQDN / any host); kinds paas, prof, logw, ext, stag, plink plus all sse kinds; see examples/script_nsp.py).
+   `acipbr` (Cisco ACI policy-based redirect / service graph: spines, consumer / service / provider leaves, client and web EPG endpoints, firewalls
+   under the service leaf; kinds spine, sleaf plus all sse / aci / evpn kinds (fw for the service node); flows with [x,y] waypoints for leaf -> firewall -> leaf;
+   keep pairs of marks under neighbouring firewalls apart (put the second beside, e.g. x 2.9, y -0.15); see examples/script_acipbr.py).
    Open-loop style (owner's house style since 2026-12-10; skill open-loop-reels): per scene, `q=[[sentence, x, y]]` pops a red "?"
    with a loop arc at HUD pixel x,y (1280x720) where a question opens; `mech=[sentence, "NAME", seconds]` shows the big named-mechanism
    card (waits for the hook headline in scene 0; keep it short so it doesn't hide the "?" pop); `kw=[word per sentence]` highlights
