@@ -484,5 +484,22 @@
       "Microsoft Edge",
       "Safari"
     ]
+  },
+  "2026-12-27-aci-pbr.json": {
+    "postId": "8549604944381387707",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/cisco-aci-policy-based-redirect.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-27T08:00:00+01:00",
+    "seo": 3,
+    "hash": "0665b81cc823dd9db22ae847e420bf17c95d8736f5405c862e03cbec44d725da",
+    "labels": [
+      "Expert Guides",
+      "From My Projects",
+      "Cisco ACI",
+      "Data Center",
+      "Network Security",
+      "CCIE",
+      "Network Engineering"
+    ]
   }
 }
