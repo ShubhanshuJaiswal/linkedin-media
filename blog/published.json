@@ -468,5 +468,21 @@
       "Cloud Networking",
       "Azure Private Link"
     ]
+  },
+  "2026-12-26-home-how-to-clear-cache-and-cookies.json": {
+    "postId": "7177637993514256407",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/how-to-clear-cache-and-cookies.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-26T14:00:00+01:00",
+    "seo": 3,
+    "hash": "767124d061a537257e717f791375ff2179af7d7818c270e241fcd4088dd52508",
+    "labels": [
+      "Computer Help",
+      "Clear Cache",
+      "Cookies",
+      "Chrome",
+      "Microsoft Edge",
+      "Safari"
+    ]
   }
 }
