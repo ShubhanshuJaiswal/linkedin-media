@@ -516,5 +516,21 @@
       "Speed Test",
       "Router"
     ]
+  },
+  "2026-12-28-bgp-rpki-hijack.json": {
+    "postId": "3294742102657339632",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/rpki-route-origin-validation.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-28T08:00:00+01:00",
+    "seo": 3,
+    "hash": "8463bbff018cadf4b90f7b24e06c7eb85794f1ffa07a30c7067f67f1969515b5",
+    "labels": [
+      "Expert Guides",
+      "BGP",
+      "RPKI",
+      "Network Security",
+      "CCIE",
+      "Network Engineering"
+    ]
   }
 }
