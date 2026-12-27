@@ -25,6 +25,17 @@ For a topic not listed, run ONE free Uplika research_google_keywords call with c
 | viptela | 390 |
 | cisco apic | 320 |
 
+## BGP security (US searches/month, Google Keyword Planner via Uplika, 2026-12-27)
+| Keyword | US searches/month |
+|---|---|
+| rpki | 480 |
+| bgp hijacking | 170 |
+| routinator | 110 |
+| bgp rpki | 70 |
+| rpki roa | 70 |
+| bgp route leak | 40 |
+| route origin validation | 10 |
+
 ## Topics competitors cover (US searches/month)
 From competitor sitemaps, checked with US search volumes on 2026-12-24. Cover the topic in our own words: never copy a competitor's text, titles or structure.
 Sites read: NetworkLessons, Study-CCNA, NetworkAcademy, ipSpace, NWKT, LookingPoint and others.

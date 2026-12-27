@@ -141,6 +141,9 @@ cd /home/claude/tts && curl -sL -o kokoro-v1.0.onnx https://github.com/thewh1tea
    `acipbr` (Cisco ACI policy-based redirect / service graph: spines, consumer / service / provider leaves, client and web EPG endpoints, firewalls
    under the service leaf; kinds spine, sleaf plus all sse / aci / evpn kinds (fw for the service node); flows with [x,y] waypoints for leaf -> firewall -> leaf;
    keep pairs of marks under neighbouring firewalls apart (put the second beside, e.g. x 2.9, y -0.15); see examples/script_acipbr.py).
+   `bgprpki` (BGP route origin validation / hijack view: forged-origin announcer, fake server, a transit that drops RPKI invalids and one that
+   does not, the ROA object, the real prefix / server, users following the longest match; kinds hij, fakep, rov, nrov, roa, pool, miner plus all
+   sse kinds; marks default s .27*1.3 reads well; see examples/script_bgprpki.py).
    Open-loop style (owner's house style since 2026-12-10; skill open-loop-reels): per scene, `q=[[sentence, x, y]]` pops a red "?"
    with a loop arc at HUD pixel x,y (1280x720) where a question opens; `mech=[sentence, "NAME", seconds]` shows the big named-mechanism
    card (waits for the hook headline in scene 0; keep it short so it doesn't hide the "?" pop); `kw=[word per sentence]` highlights
