@@ -501,5 +501,20 @@
       "CCIE",
       "Network Engineering"
     ]
+  },
+  "2026-12-27-home-why-is-my-internet-so-slow.json": {
+    "postId": "889712926770060050",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/why-is-my-internet-so-slow.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-27T14:00:00+01:00",
+    "seo": 3,
+    "hash": "5dd213e2162a928b63e16475149a1531414d9d48dd48439e8e839a5b891f3823",
+    "labels": [
+      "Home Networking",
+      "Slow Internet",
+      "WiFi",
+      "Speed Test",
+      "Router"
+    ]
   }
 }
