@@ -548,5 +548,22 @@
       "Speed Test",
       "Streaming"
     ]
+  },
+  "2026-12-29-sdwan-zscaler-sig-fallback.json": {
+    "postId": "3373166867024516123",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/cisco-sd-wan-zscaler-tunnels.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-29T08:00:00+01:00",
+    "seo": 3,
+    "hash": "b342751b2aae7cf8564ef18be7b1c5b69f4a280f131b3c6835756478ee534b61",
+    "labels": [
+      "Expert Guides",
+      "From My Projects",
+      "Cisco SDWAN",
+      "Zscaler",
+      "SASE",
+      "Network Engineering",
+      "CCIE"
+    ]
   }
 }
