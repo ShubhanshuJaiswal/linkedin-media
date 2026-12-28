@@ -1,9 +1,11 @@
 # Daily LinkedIn pipeline (Shubhanshu Sharad Jaiswal)
 
 Every evening a scheduled run makes the NEXT day's two LinkedIn posts and queues them in Buffer.
-**Alternate days (owner, 2026-12-28):** LinkedIn posts (and their Blogger cross-post) go out every OTHER day. The run still fires every
-evening, but skips without building when the day before the posting date already has LinkedIn posts in Buffer (fallback: newest topics.md row).
-Rotation rules below that say "days" count posts (e.g. "any 7 days" = any 7 posts).
+**Owner's rules (2026-12-28): Network Enthusiast blog DAILY, LinkedIn on ALTERNATE days, NO video.** Every evening run makes the next day's
+blog article (Blogger cross-post below) and its image. Only when neither the posting date nor the day before has LinkedIn posts in Buffer does it
+also queue ONE LinkedIn post at 08:00 (blog text + image). No LinkedIn video: skip HOOK, voice (tts_all.py), render_all.sh, the video post text,
+the 17:30 post and "The first 5 seconds"; make the image with `bash /home/claude/work/image_only.sh` (estimated timing, no voice). The video
+sections below are kept only as reference. topics.md rows end with "LinkedIn: yes" or "LinkedIn: no".
 Owner: CCIE Data Center, NSX, Cisco SD-WAN architect. Posts go to his personal profile, fully automatic.
 
 ## What gets posted (Europe/Amsterdam)
@@ -14,8 +16,8 @@ If today already has posts, use tomorrow as usual.
 
 | Time  | Post | Media |
 |-------|------|-------|
-| 08:00 | Blog post: 1,800-2,500 chars of text, ends with a question, short "Sources:" line, 3-5 hashtags | `blog.jpg` 1080x1350 before/after image |
-| 17:30 | Video post: one-line hook, chapter timestamps (from timing.json), Sources line, hashtags | `video.mp4` 1280x720, 4:30-5:30 |
+| 08:00 | Blog post (alternate days): 1,800-2,500 chars of text, ends with a question, short "Sources:" line, 3-5 hashtags | `blog.jpg` 1080x1350 before/after image |
+| (none) | No LinkedIn video since 2026-12-28 | - |
 
 Buffer: organization `6b1674c1fb2f1e9eb3bb1798`, LinkedIn channel `6b16b2cd5ead0a865d44b79f`.
 Free plan: no LinkedIn first comment (put sources in the body), max 10 queued posts.
