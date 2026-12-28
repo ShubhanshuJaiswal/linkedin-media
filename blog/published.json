@@ -45,7 +45,7 @@
       "Cloud Networking",
       "Network Engineering"
     ],
-    "hash": "a0ee3effc661c8f21e49f99d9d54eab1571374e20b7f6b274be49c4124f70f03"
+    "hash": "ee384f0849d8f5a0f488cba3ed76d22d5473b8518a18852947199ea2c983c0d8"
   },
   "2026-12-09-azure-vwan-routing-intent.json": {
     "postId": "8352339529115767691",
@@ -62,7 +62,7 @@
       "Network Security",
       "Network Engineering"
     ],
-    "hash": "e4805bdcb34f4e814cc9dacb2ef1e3975426e4d7c527fee1f2cd3c7b7349b379"
+    "hash": "035024337aff98a9ad6b4b33f6655341e065348890c521b1d72b181daea6b9f8"
   },
   "2026-12-10-sdwan-resilient-data-plane.json": {
     "postId": "1904467802002675242",
@@ -281,7 +281,7 @@
     "status": "SCHEDULED",
     "publishAt": "2026-12-23T14:00:00+01:00",
     "seo": 3,
-    "hash": "7b760f2c778be840ddc702442718dcb66afcda979e1ebf82febb981a65f16a53"
+    "hash": "17d48c78c76a502424e76a3cfb7c01ff7fa629b45facaa040e69db7fdfafd6d3"
   },
   "old:8023665535745396497": {
     "status": "2014 post",
