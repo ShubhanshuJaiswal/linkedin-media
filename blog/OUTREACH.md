@@ -23,8 +23,23 @@ Status: suggested, sent, followed up, accepted, live, declined, rejected, do not
 | 2026-12-24 | Confessions, Answered | Blogarama | directory | blog listing | list article | - | rejected: shows casino-backlink advertising |
 | 2026-12-24 | Finance in Everyday Life | Six Figures Under | guest article | saving money | search: guest guidelines | - | rejected: closed to guest posts |
 | 2026-12-24 | Finance in Everyday Life | MoneyPantry | guest article | saving money | search: guest guidelines | - | rejected: closed since 2021 |
+| 2026-12-28 | Finance in Everyday Life | National Council on Aging (NCOA) | guest article | missed RMD fix; overdraft fees on a fixed income; trusted contact | search: guest guidelines | 8 | suggested |
+| 2026-12-28 | Network Enthusiast | RIPE Labs | guest article | routing checks before SD-WAN migration; fail-open validator test; underlay checks | search: guest guidelines | 8 | suggested; not fully AI-written, so he writes it from the outline |
+| 2026-12-28 | Confessions, Answered | ooh.directory | directory | blog listing (free) | search: directories | 6 | suggested; form only, long backlog, listing not guaranteed |
+| 2026-12-28 | One Small Habit a Day | Ness Labs | guest article | habits | search: guest guidelines | 4 | to check: wants experts, takes very few guests a year |
+| 2026-12-28 | Finance in Everyday Life | Personal Finance Blogs | directory | blog listing | search | - | to check: how blogs are added, and whether it is still active |
+| 2026-12-28 | Network Enthusiast | APNIC Blog | guest article | routing | search: guest guidelines | - | to check: active, but no submission page found |
+| 2026-12-28 | Network Enthusiast | NetworkAcademy.io | guest article | short lesson or blog post | search: guest guidelines | - | to check: takes submissions; recent posts and links policy not read |
+| 2026-12-28 | Finance in Everyday Life | The White Coat Investor | guest article | personal finance | search: guest guidelines | - | rejected: bans AI-written text; wants industry experts or its own regular readers |
+| 2026-12-28 | Finance in Everyday Life | The Wallet Moth | guest article | frugal living, budgeting | search: guest guidelines | - | rejected: no post dates, no sign of a post in the last 60 days |
+| 2026-12-28 | Confessions, Answered | Greater Good Magazine | guest article | psychology research | search: pitch guidelines | - | rejected: rarely takes pitches; wants researchers, journalists or subject experts |
+| 2026-12-28 | Confessions, Answered | Happiful | guest article | relationships | search: pitch guidelines | - | rejected: closed to unsolicited pitches |
+| 2026-12-28 | Confessions, Answered | Today's Caregiver | guest article | caregiving, family | search: guest guidelines | - | rejected: current-issue link still points to fall 2021 |
+| 2026-12-28 | Confessions, Answered | Green Child Magazine | guest article | parental burnout | search: guest guidelines | - | rejected: at capacity for the rest of 2026; natural-parenting focus |
+| 2026-12-28 | Confessions, Answered | Blogroll.org | directory | blog listing | search: directories | - | rejected: submissions closed |
 
 Authority was not checked for any site logged on 2026-12-24: the one free checker tried did not load.
+Authority was not checked on 2026-12-28 either. The free Tranco list opened without a login, but it ranks popularity, not authority: ncoa.org about 24,400 and ripe.net about 3,600 (lower is more popular).
 
 ## What works (December 2026)
 
