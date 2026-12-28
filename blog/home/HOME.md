@@ -38,7 +38,7 @@ The expert posts (PIPELINE.md) are separate; do not touch them.
 ## Queue: wifi
 - [x] wifi connected but no internet (5,400) 2026-12-23
 - [x] why is my wifi so slow / why is my internet so slow (4,400 / 9,900) 2026-12-27
-- [ ] what is a good internet speed (14,800)
+- [x] what is a good internet speed (14,800) 2026-12-28
 - [ ] what is port forwarding, and when to leave it off (9,900)
 - [ ] how to change your dns server (4,400)
 - [ ] how to change wifi password (9,900)
