@@ -1,6 +1,9 @@
 # Daily LinkedIn pipeline (Shubhanshu Sharad Jaiswal)
 
 Every evening a scheduled run makes the NEXT day's two LinkedIn posts and queues them in Buffer.
+**Alternate days (owner, 2026-12-28):** LinkedIn posts (and their Blogger cross-post) go out every OTHER day. The run still fires every
+evening, but skips without building when the day before the posting date already has LinkedIn posts in Buffer (fallback: newest topics.md row).
+Rotation rules below that say "days" count posts (e.g. "any 7 days" = any 7 posts).
 Owner: CCIE Data Center, NSX, Cisco SD-WAN architect. Posts go to his personal profile, fully automatic.
 
 ## What gets posted (Europe/Amsterdam)
