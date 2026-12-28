@@ -532,5 +532,21 @@
       "CCIE",
       "Network Engineering"
     ]
+  },
+  "2026-12-28-home-what-is-a-good-internet-speed.json": {
+    "postId": "8279653760912131626",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/what-is-good-internet-speed.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-28T14:00:00+01:00",
+    "seo": 3,
+    "hash": "9d95ecc8c73a1f4c5da55282056ad97ddcc61617a5a82fd4352e94a2013d3db9",
+    "labels": [
+      "Home Networking",
+      "Internet Speed",
+      "WiFi",
+      "Internet Plans",
+      "Speed Test",
+      "Streaming"
+    ]
   }
 }
