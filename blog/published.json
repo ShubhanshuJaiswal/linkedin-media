@@ -581,5 +581,21 @@
       "Mac",
       "Bluetooth"
     ]
+  },
+  "2026-12-30-gcp-private-nat.json": {
+    "postId": "4611743772273201972",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/cloud-nat-overlapping-subnets.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-30T08:00:00+01:00",
+    "seo": 3,
+    "hash": "4d63e64ba95a581b237d6387f1177ca1a463369bbcb4488787e879f45d4f1534",
+    "labels": [
+      "Expert Guides",
+      "Google Cloud",
+      "Cloud Networking",
+      "NAT",
+      "Hybrid Cloud",
+      "Network Engineering"
+    ]
   }
 }
