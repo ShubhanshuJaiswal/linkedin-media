@@ -75,8 +75,17 @@ def satellite(c, x, y): c.save(); c.translate(x, y-8); c.rotate(-.5); [(c.rectan
 def cookie(c, x, y):
     dot(c, x, y, 72, OR); dot(c, x+58, y-52, 30, CR); dot(c, x+76, y-14, 15, CR)
     for a, b, r in ((-34, -26, 11), (6, -34, 9), (-6, 6, 12), (-38, 24, 9), (34, 10, 10), (12, 42, 11)): dot(c, x+a, y+b, r, DK)
-NODES = {k: globals()[k] for k in "phone laptop slowpc tv console router modem globe extender house wall lock gauge cable printer battery plug disk heat speaker gear apps key shield spark satellite cookie".split()}
-NAMES = dict(phone="Phone", laptop="Computer", slowpc="Computer", tv="TV", console="Console", router="Router", modem="Modem", globe="Internet", extender="Extender", house="Home", wall="Walls", lock="Password", gauge="Speed", cable="Ethernet", printer="Printer", battery="Battery", plug="Charger", disk="Storage", heat="Heat", speaker="Sound", gear="Settings", apps="Apps", key="Passkey", shield="Security", spark="AI", satellite="Satellite", cookie="Cookies")
+def keyboard(c, x, y):
+    rr(c, x-104, y-46, 208, 96, 14); f(c, INK)
+    for r in range(2):
+        for i in range(7): rr(c, x-91+i*27, y-33+r*26, 20, 19, 4); f(c, OR if (r, i) == (0, 4) else WH)
+    rr(c, x-91, y+19, 20, 19, 4); f(c, WH); rr(c, x-64, y+19, 128, 19, 4); f(c, WH); rr(c, x+71, y+19, 20, 19, 4); f(c, WH)
+def screen(c, x, y):
+    rr(c, x-92, y-68, 184, 118, 10); f(c, INK); c.rectangle(x-82, y-58, 164, 98); f(c, WH); c.rectangle(x-14, y+50, 28, 18); f(c, DK); rr(c, x-50, y+66, 100, 12, 6); f(c, DK)
+    for d, w in ((-36, 118), (-10, 84)): rr(c, x-64, y+d, w, 11, 5); f(c, GR)
+    rr(c, x-64, y+13, 8, 20, 3); f(c, OR)
+NODES = {k: globals()[k] for k in "phone laptop slowpc tv console router modem globe extender house wall lock gauge cable printer battery plug disk heat speaker gear apps key shield spark satellite cookie keyboard screen".split()}
+NAMES = dict(phone="Phone", laptop="Computer", slowpc="Computer", tv="TV", console="Console", router="Router", modem="Modem", globe="Internet", extender="Extender", house="Home", wall="Walls", lock="Password", gauge="Speed", cable="Ethernet", printer="Printer", battery="Battery", plug="Charger", disk="Storage", heat="Heat", speaker="Sound", gear="Settings", apps="Apps", key="Passkey", shield="Security", spark="AI", satellite="Satellite", cookie="Cookies", keyboard="Keyboard", screen="Screen")
 
 def draw(cover, out, series="Home network help"):
     s = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(s)

@@ -71,7 +71,7 @@ The expert posts (PIPELINE.md) are separate; do not touch them.
 ## Queue: computer
 - [x] why is my computer so slow (14,800) 2026-12-24
 - [x] how to clear cache and cookies in Chrome, Edge and Safari (165,000 / 40,500) 2026-12-26
-- [ ] keyboard not working (9,900; laptop: 5,400)
+- [x] keyboard not working (9,900; laptop: 5,400) 2026-12-29
 - [ ] printer offline (6,600)
 - [ ] laptop won't connect to wifi (1,600)
 - [ ] bluetooth not working (1,000)
