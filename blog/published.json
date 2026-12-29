@@ -565,5 +565,21 @@
       "Network Engineering",
       "CCIE"
     ]
+  },
+  "2026-12-29-home-keyboard-not-working.json": {
+    "postId": "986399722109630777",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/keyboard-not-working.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-29T14:00:00+01:00",
+    "seo": 3,
+    "hash": "8d6ed4ccc43db6b941adb5230a7718e0061dd5d9cbb4673f4a515afff3bd8fc7",
+    "labels": [
+      "Computer Help",
+      "Keyboard",
+      "Laptop",
+      "Windows 11",
+      "Mac",
+      "Bluetooth"
+    ]
   }
 }
