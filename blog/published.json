@@ -613,5 +613,22 @@
       "WiFi Security",
       "WiFi"
     ]
+  },
+  "2026-12-31-spine-leaf-failure.json": {
+    "postId": "1610502685221254539",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/spine-and-leaf-architecture-sizing.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-31T08:00:00+01:00",
+    "seo": 3,
+    "hash": "132af0629aaa561adc82bc89d53718bd1ab80156420f42a571213f9b897f7bf5",
+    "labels": [
+      "Expert Guides",
+      "From My Projects",
+      "Data Center",
+      "Spine Leaf",
+      "Cisco Nexus",
+      "Network Design",
+      "CCIE"
+    ]
   }
 }
