@@ -597,5 +597,21 @@
       "Hybrid Cloud",
       "Network Engineering"
     ]
+  },
+  "2026-12-30-home-what-is-port-forwarding.json": {
+    "postId": "6314999275892257964",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/what-is-port-forwarding.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-30T14:00:00+01:00",
+    "seo": 3,
+    "hash": "6d9644f23aeb45b38a3a059a72d71311516659556620c023b81614145f897be9",
+    "labels": [
+      "Home Networking",
+      "Port Forwarding",
+      "Router",
+      "UPnP",
+      "WiFi Security",
+      "WiFi"
+    ]
   }
 }
