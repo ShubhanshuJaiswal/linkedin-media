@@ -750,6 +750,8 @@ const SKIND = {
   script: { c: 0x4f6fd0, w: 2.85, h: .62 }, mgr: { c: 0x9a6c16, w: 3.0, h: .8 }, vault: { c: 0x7a4fc9, w: 2.85, h: .62 },
   // acipbr kinds (Cisco ACI policy-based redirect): spine switch, ACI leaf (reuse leaf), L4-L7 service node (reuse fw)
   spine: { c: 0x9a6c16, w: 2.1, h: .62 }, sleaf: { c: 0x1d8f7e, w: 2.4, h: .62 },
+  // compact spine for fabrics with many spines (e.g. 8 spines across the frame; spine-and-leaf sizing)
+  spn: { c: 0x9a6c16, w: 1.2, h: .56 },
   pvm: { c: 0x7a4fc9, w: 2.5, h: .7 }, natt: { c: 0xb07d1c, w: 2.75, h: .7 }, dnsz: { c: 0x9a6c16, w: 2.4, h: .6 }
 };
 B.sse = (p) => {
