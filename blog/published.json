@@ -630,5 +630,21 @@
       "Network Design",
       "CCIE"
     ]
+  },
+  "2026-12-31-home-printer-offline.json": {
+    "postId": "4798646778510927039",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/printer-offline.html",
+    "status": "SCHEDULED",
+    "publishAt": "2026-12-31T14:00:00+01:00",
+    "seo": 3,
+    "hash": "a0d6ac6e61e1728adc502588e585f54bf3e76abe2690411eba4088339ba20c67",
+    "labels": [
+      "Computer Help",
+      "Printer",
+      "Printer Offline",
+      "Windows 11",
+      "Mac",
+      "WiFi"
+    ]
   }
 }
