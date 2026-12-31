@@ -10,9 +10,9 @@ Status: suggested, sent, followed up, accepted, live, declined, rejected, do not
 | 2026-12-24 | Network Enthusiast | ARIN Blog | guest article | IPv6 at branches; DHCP option 108; RPKI for enterprises | search: guest guidelines | 9 | sent 2026-12-24; follow up once from 2026-12-29 |
 | 2026-12-24 | One Small Habit a Day | Develop Good Habits | guest article | resetting after a missed day; bad-day version; when to quit | search: guest guidelines | 7 | sent 2026-12-24; follow up once from 2026-12-29 |
 | 2026-12-24 | Network Enthusiast | IEEE ComSoc Technology Blog | guest article | link degradation; post-quantum WAN keys; campus EVPN scale | search: guest guidelines | 6 | sent 2026-12-24; follow up once from 2026-12-29 |
-| 2026-12-24 | Network Enthusiast | The NetOps Expert (Broadcom) | podcast | guest spot | search: podcasts | - | to check: vendor podcast, guest page not read yet |
-| 2026-12-24 | Finance in Everyday Life | The Financial Diet | guest article | first-person money stories | list article | - | to check: takes pitches; recent posts not read |
-| 2026-12-24 | Finance in Everyday Life | Wealthtender | directory | free basic listing | search: directories | - | to check: sign-up steps and activity |
+| 2026-12-24 | Network Enthusiast | The NetOps Expert (Broadcom) | podcast | guest spot | search: podcasts | - | to check: guest page read 2026-12-31, asks for a topic but no form seen; vendor podcast |
+| 2026-12-24 | Finance in Everyday Life | The Financial Diet | guest article | first-person money stories | list article | 7 | suggested 2026-12-31 (score 7); overdraft shortfall, side hustle mileage log, first emergency fund goal; newest post 2026-12-28 |
+| 2026-12-24 | Finance in Everyday Life | Wealthtender | directory | free basic listing | search: directories | - | to check: free listing offered, but who qualifies and the sign-up steps are not shown; directory page last changed 2023 |
 | 2026-12-24 | Confessions, Answered | I Grow Strong Again | guest essay | grief and identity | search: essay calls | - | to check: monthly calls, first-person essays, so only if he has his own story |
 | 2026-12-24 | One Small Habit a Day | Tiny Buddha | guest essay | first-person essay | search: guest guidelines | - | to check: wants a finished personal essay, not a pitch |
 | 2026-12-24 | One Small Habit a Day | Everyday Power | guest article | habits | search: guest guidelines | - | to check: takes a perpetual transferable license |
@@ -29,7 +29,7 @@ Status: suggested, sent, followed up, accepted, live, declined, rejected, do not
 | 2026-12-28 | One Small Habit a Day | Ness Labs | guest article | habits | search: guest guidelines | 4 | to check: wants experts, takes very few guests a year |
 | 2026-12-28 | Finance in Everyday Life | Personal Finance Blogs | directory | blog listing | search | - | to check: how blogs are added, and whether it is still active |
 | 2026-12-28 | Network Enthusiast | APNIC Blog | guest article | routing | search: guest guidelines | - | to check: active, but no submission page found |
-| 2026-12-28 | Network Enthusiast | NetworkAcademy.io | guest article | short lesson or blog post | search: guest guidelines | - | to check: takes submissions; recent posts and links policy not read |
+| 2026-12-28 | Network Enthusiast | NetworkAcademy.io | guest article | short lesson or blog post | search: guest guidelines | - | rejected 2026-12-31: takes submissions, but no post dates or author names shown |
 | 2026-12-28 | Finance in Everyday Life | The White Coat Investor | guest article | personal finance | search: guest guidelines | - | rejected: bans AI-written text; wants industry experts or its own regular readers |
 | 2026-12-28 | Finance in Everyday Life | The Wallet Moth | guest article | frugal living, budgeting | search: guest guidelines | - | rejected: no post dates, no sign of a post in the last 60 days |
 | 2026-12-28 | Confessions, Answered | Greater Good Magazine | guest article | psychology research | search: pitch guidelines | - | rejected: rarely takes pitches; wants researchers, journalists or subject experts |
@@ -37,9 +37,18 @@ Status: suggested, sent, followed up, accepted, live, declined, rejected, do not
 | 2026-12-28 | Confessions, Answered | Today's Caregiver | guest article | caregiving, family | search: guest guidelines | - | rejected: current-issue link still points to fall 2021 |
 | 2026-12-28 | Confessions, Answered | Green Child Magazine | guest article | parental burnout | search: guest guidelines | - | rejected: at capacity for the rest of 2026; natural-parenting focus |
 | 2026-12-28 | Confessions, Answered | Blogroll.org | directory | blog listing | search: directories | - | rejected: submissions closed |
+| 2026-12-31 | Confessions, Answered | Marriage.com | guest article | relationships, cold feet | search: guest guidelines | - | to check: free, takes non-expert stories; no post dates seen, contributions page not read |
+| 2026-12-31 | Confessions, Answered | Digitalmehmet blog directory | directory | blog listing (free) | search: directories | - | to check: announced May 2025; application page not reachable |
+| 2026-12-31 | Confessions, Answered | IndieBlog.page | directory | blog listing (free) | list article | - | to check: rules not read |
+| 2026-12-31 | Confessions, Answered | Minifeed | directory | blog listing (free) | list article | - | rejected: blogs must be written by a human, and his posts are drafted with AI help |
+| 2026-12-31 | Confessions, Answered | Severance Magazine | guest essay | family secrets | search: guest guidelines | - | rejected: only for adoptees, donor-conceived people and DNA surprises |
+| 2026-12-31 | Confessions, Answered | DailyCaring | guest article | caregiving | search: guest guidelines | - | rejected: guest article page now shows only an advertising notice |
+| 2026-12-31 | Confessions, Answered | Psyche | guest article | everyday psychology | search: pitch guidelines | - | rejected: a December 2026 call list says pitches are closed |
+| 2026-12-31 | One Small Habit a Day | Experience Life | guest article | habits, wellness | search: pitch guidelines | 4 | rejected: guidelines still show 2025 themes; long magazine features, low chance for a small blog |
 
 Authority was not checked for any site logged on 2026-12-24: the one free checker tried did not load.
 Authority was not checked on 2026-12-28 either. The free Tranco list opened without a login, but it ranks popularity, not authority: ncoa.org about 24,400 and ripe.net about 3,600 (lower is more popular).
+Authority was not checked on 2026-12-31: the web-call limit was used up on finding and reading sites.
 
 ## What works (December 2026)
 
