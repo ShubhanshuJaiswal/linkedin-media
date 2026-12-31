@@ -40,7 +40,7 @@ Status: suggested, sent, followed up, accepted, live, declined, rejected, do not
 | 2026-12-31 | Confessions, Answered | Marriage.com | guest article | relationships, cold feet | search: guest guidelines | - | to check: free, takes non-expert stories; no post dates seen, contributions page not read |
 | 2026-12-31 | Confessions, Answered | Digitalmehmet blog directory | directory | blog listing (free) | search: directories | - | to check: announced May 2025; application page not reachable |
 | 2026-12-31 | Confessions, Answered | IndieBlog.page | directory | blog listing (free) | list article | - | to check: rules not read |
-| 2026-12-31 | Confessions, Answered | Minifeed | directory | blog listing (free) | list article | - | rejected: blogs must be written by a human, and his posts are drafted with AI help |
+| 2026-12-31 | Confessions, Answered | Minifeed | directory | blog listing (free) | list article | - | rejected: accepts only fully human-written blogs |
 | 2026-12-31 | Confessions, Answered | Severance Magazine | guest essay | family secrets | search: guest guidelines | - | rejected: only for adoptees, donor-conceived people and DNA surprises |
 | 2026-12-31 | Confessions, Answered | DailyCaring | guest article | caregiving | search: guest guidelines | - | rejected: guest article page now shows only an advertising notice |
 | 2026-12-31 | Confessions, Answered | Psyche | guest article | everyday psychology | search: pitch guidelines | - | rejected: a December 2026 call list says pitches are closed |
