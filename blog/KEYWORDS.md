@@ -36,6 +36,16 @@ For a topic not listed, run ONE free Uplika research_google_keywords call with c
 | bgp route leak | 40 |
 | route origin validation | 10 |
 
+## AWS Network Firewall (US searches/month, Google Keyword Planner via Uplika, 2026-12-31)
+| Keyword | US searches/month |
+|---|---|
+| aws network firewall | 1,000 | 2027-01-01 Network Firewall proxy |
+| aws nat gateway | 1,000 |
+| nat gateway | 4,400 |
+| aws network firewall pricing | 170 |
+| aws network firewall proxy | 110 |
+| aws firewall manager | 390 |
+
 ## Topics competitors cover (US searches/month)
 From competitor sitemaps, checked with US search volumes on 2026-12-24. Cover the topic in our own words: never copy a competitor's text, titles or structure.
 Sites read: NetworkLessons, Study-CCNA, NetworkAcademy, ipSpace, NWKT, LookingPoint and others.
