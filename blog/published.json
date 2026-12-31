@@ -646,5 +646,20 @@
       "Mac",
       "WiFi"
     ]
+  },
+  "2027-01-01-aws-network-firewall-proxy.json": {
+    "postId": "2496006206684059147",
+    "url": "https://network-enthusiast.blogspot.com/2026/12/aws-network-firewall-proxy-egress.html",
+    "status": "SCHEDULED",
+    "publishAt": "2027-01-01T08:00:00+01:00",
+    "seo": 3,
+    "hash": "4680134d10b12fe023ecdda92cdc086e90cdd0775f906baee85843cf351e6d40",
+    "labels": [
+      "Expert Guides",
+      "AWS",
+      "Cloud Networking",
+      "Network Security",
+      "CCIE"
+    ]
   }
 }
