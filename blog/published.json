@@ -661,5 +661,21 @@
       "Network Security",
       "CCIE"
     ]
+  },
+  "2027-01-01-home-what-is-a-passkey.json": {
+    "postId": "8317465851952222599",
+    "url": "https://network-enthusiast.blogspot.com/2027/01/what-is-passkey.html",
+    "status": "SCHEDULED",
+    "publishAt": "2027-01-01T14:00:00+01:00",
+    "seo": 3,
+    "hash": "dcba452085d335cfb01c4dafd3d1c85dec3423cb48fefdc9312c02996416d240",
+    "labels": [
+      "New Tech Explained",
+      "Passkey",
+      "Passwords",
+      "Online Security",
+      "iPhone",
+      "Android"
+    ]
   }
 }
