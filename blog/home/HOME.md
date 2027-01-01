@@ -91,7 +91,7 @@ The expert posts (PIPELINE.md) are separate; do not touch them.
 
 ## Queue: new
 - [x] what is siri ai, news: iOS 27.3 (siri ai 18,100; what is siri ai 1,000) 2026-12-25
-- [ ] what is a passkey (33,100)
+- [x] what is a passkey (33,100) 2027-01-01
 - [ ] wifi 6 vs wifi 7 (8,100; what is wifi 7: 5,400)
 - [ ] windows 10 end of support: what to do now (9,900)
 - [ ] what is copilot (27,100)
