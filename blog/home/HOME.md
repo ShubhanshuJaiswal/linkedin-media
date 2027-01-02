@@ -73,7 +73,7 @@ The expert posts (PIPELINE.md) are separate; do not touch them.
 - [x] how to clear cache and cookies in Chrome, Edge and Safari (165,000 / 40,500) 2026-12-26
 - [x] keyboard not working (9,900; laptop: 5,400) 2026-12-29
 - [x] printer offline (6,600; how to get printer back online: 9,900) 2026-12-31
-- [ ] laptop won't connect to wifi (1,600)
+- [x] laptop won't connect to wifi (1,600) 2027-01-02
 - [ ] bluetooth not working (1,000)
 - [ ] blue screen of death (18,100)
 - [ ] how to free up disk space (3,600)
