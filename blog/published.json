@@ -677,5 +677,21 @@
       "iPhone",
       "Android"
     ]
+  },
+  "2027-01-02-home-laptop-wont-connect-to-wifi.json": {
+    "postId": "8480994009573658499",
+    "url": "https://network-enthusiast.blogspot.com/2027/01/laptop-wont-connect-to-wifi.html",
+    "status": "SCHEDULED",
+    "publishAt": "2027-01-02T14:00:00+01:00",
+    "seo": 3,
+    "hash": "e4fb3d478863f5a8299a6cb1cb4789d803300f283e93a23bbe6bb71552e04064",
+    "labels": [
+      "Computer Help",
+      "Laptop",
+      "WiFi",
+      "Windows 11",
+      "Mac",
+      "Internet Problems"
+    ]
   }
 }
